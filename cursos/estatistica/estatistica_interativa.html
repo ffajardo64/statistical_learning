@@ -1,0 +1,3329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LECON / Ufes — Laboratório Interativo de Estatística</title>
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE TEMA E RESET BÁSICO
+       Cores inspiradas na identidade institucional (azul-marinho acadêmico e âmbar)
+       com alto contraste (WCAG AA/AAA) para leitura confortável.
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2f7;
+      --primary: #0f3460;       /* Azul institucional escuro */
+      --primary-light: #1e56a0; /* Azul médio para hover e detalhes */
+      --accent: #d97706;        /* Âmbar para destaques e alertas didáticos */
+      --accent-bg: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 10px;
+      --shadow: 0 4px 12px rgba(15, 52, 96, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       2. CABEÇALHO E NAVEGAÇÃO
+       ========================================================================== */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      border-color: #ffffff;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT PRINCIPAL E SEÇÕES (SPA POR ABAS)
+       ========================================================================== */
+    main {
+      max-width: 1140px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. PÁGINA INICIAL (HERO E CARTÕES DE ATIVIDADES)
+       ========================================================================== */
+    .hero {
+      background: var(--bg-card);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 820px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .activity-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-subtle);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      align-self: flex-start;
+    }
+
+    .activity-card h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .activity-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ==========================================================================
+       5. BOTÕES, CONTROLES E PAINÉIS DE SIMULAÇÃO
+       ========================================================================== */
+    .btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background-color: #b45309;
+    }
+
+    .activity-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .activity-header h2 {
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    .concept-box {
+      background: var(--bg-card);
+      border-left: 5px solid var(--primary-light);
+      padding: 1.1rem 1.4rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .concept-box h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .controls-panel, .visual-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .control-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .control-group label span.val-display {
+      color: var(--primary-light);
+      font-family: monospace;
+      font-size: 0.98rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+      background: var(--bg-subtle);
+      padding: 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: monospace;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ==========================================================================
+       6. BLOCO DE DESAFIO REFLEXIVO (QUIZ INTERATIVO POR ATIVIDADE)
+       ========================================================================== */
+    .challenge-box {
+      margin-top: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .challenge-box h3 {
+      color: #92400e;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .quiz-option:hover {
+      background: var(--bg-subtle);
+    }
+
+    .quiz-option input {
+      margin-top: 0.25rem;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: var(--success-bg);
+      border-left: 4px solid var(--success);
+      color: #14532d;
+    }
+
+    .feedback-box.incorrect {
+      display: block;
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger);
+      color: #7f1d1d;
+    }
+
+    /* ==========================================================================
+       7. RODAPÉ
+       ========================================================================== */
+    footer {
+      background: #1e293b;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.25rem;
+      margin-top: 3rem;
+      font-size: 0.88rem;
+    }
+  </style>
+
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+    </script>
+    <script type="text/javascript"
+      src="http://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+    </script>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CABEÇALHO E MENU DE NAVEGAÇÃO
+       ======================================================================== -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <span class="brand-title">LECON / Ufes — Estatística Interativa</span>
+        <span class="brand-sub">Laboratório de Estatística e Computação Natural • Departamento de Estatística</span>
+      </div>
+      <nav id="main-nav">
+        <button class="nav-btn active" data-target="home">Início</button>
+        <button class="nav-btn" data-target="act-lgn">1. Lei dos Grandes Números</button>
+        <button class="nav-btn" data-target="act-tcl">2. Teorema Central do Limite</button>
+        <button class="nav-btn" data-target="act-ic">3. Normal e Intervalo de Confiança</button>
+        <button class="nav-btn" data-target="act-th">4. Testes de Hipóteses</button>
+        <button class="nav-btn" data-target="act-reg">5. Regressão Linear</button>
+        <button class="nav-btn" data-target="act-galton">6. Tábua de Galton (TCL)</button>
+        <button class="nav-btn" data-target="act-bday">7. Paradoxo do Aniversário</button>
+        <button class="nav-btn" data-target="act-monty">8. Problema de Monty Hall</button>
+        <button class="nav-btn" data-target="act-gloves">9. Tamanho de Luvas (Normal)</button>
+        <button class="nav-btn" data-target="sobre">Sobre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SEÇÃO 0: PÁGINA INICIAL
+         ====================================================================== -->
+    <section id="home" class="view-section active">
+      <div class="hero">
+        <h1>Aprenda Estatística Experimentando</h1>
+        <p>
+          Bem-vindo ao ambiente didático interativo desenvolvido no âmbito do <strong>LECON (Laboratório de Estatística e Computação Natural)</strong> da <strong>Universidade Federal do Espírito Santo (Ufes)</strong>.
+          Explore os módulos abaixo alterando parâmetros em tempo real, observando simulações estocásticas e testando sua intuição com desafios práticos.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="activity-card">
+          <div>
+            <span class="badge">Probabilidade & Convergência</span>
+            <h2>1. Lei dos Grandes Números</h2>
+            <p>Simule lançamentos sucessivos de uma moeda viciada ou honesta e observe como a frequência relativa converge para a probabilidade teórica $p$.</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-lgn')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Distribuições Amostrais</span>
+            <h2>2. Teorema Central do Limite</h2>
+            <p>Escolha populações assimétricas ou uniformes e veja a distribuição das médias amostrais assumir o formato de sino à medida que $n$ cresce.</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-tcl')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Estimação por Intervalo</span>
+            <h2>3. Normal e Intervalo de Confiança</h2>
+            <p>Gere dezenas de amostras simultâneas e visualize na prática o que significa um nível de confiança de 90%, 95% ou 99%.</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-ic')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Inferência Estatística</span>
+            <h2>4. Testes de Hipóteses e Erros</h2>
+            <p>Manipule o tamanho de efeito, o tamanho amostral e o nível de significância $\alpha$ para visualizar o compromisso entre Erro Tipo I ($\alpha$), Erro Tipo II ($\beta$) e Poder.</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-th')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Modelagem Estatística</span>
+            <h2>5. Regressão Linear Simples</h2>
+            <p>Clique no gráfico para adicionar pontos, crie outliers e compare sua reta ajustada visualmente com o método dos Mínimos Quadrados Ordinários (MQO).</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-reg')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Binomial, Pascal & Normal</span>
+            <h2>6. Tábua de Galton Interativa</h2>
+            <p>Solte bolinhas por uma pirâmide de pinos, ajuste a média esperada e veja como a soma de pequenos desvios forma o sino da Normal.</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-galton')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Probabilidade & Combinatória</span>
+            <h2>7. Paradoxo do Aniversário</h2>
+            <p>Descubra por que bastam 23 pessoas em uma sala para que a chance de haver aniversários coincidentes ultrapasse 50%.</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-bday')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Probabilidade Condicional & Bayes</span>
+            <h2>8. O Problema de Monty Hall</h2>
+            <p>Escolha uma das três portas, veja o apresentador revelar uma cabra e descubra por que trocar de porta dobra suas chances de ganhar o prêmio.</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-monty')">Explorar Atividade →</button>
+        </article>
+
+        <article class="activity-card">
+          <div>
+            <span class="badge">Distribuição Normal & Antropometria</span>
+            <h2>9. Que tamanho de luvas vou fabricar?</h2>
+            <p>Registre a medida do palmo da mão direita de homens e mulheres, compare as duas curvas Normais e planeje a grade de produção (P, M e G).</p>
+          </div>
+          <button class="btn" onclick="navigateTo('act-gloves')">Explorar Atividade →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ATIVIDADE 1: LEI DOS GRANDES NÚMEROS (LGN)
+         ====================================================================== -->
+    <section id="act-lgn" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: Lei Fraca dos Grandes Números</span>
+        <h2>1. Lei dos Grandes Números (Lançamento de Moeda)</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          A <strong>Lei dos Grandes Números</strong> garante que, ao repetir um experimento aleatório independente muitas vezes, a média dos resultados observados (aqui, a proporção acumulada de "Caras") aproxima-se cada vez mais do valor esperado teórico ($p$). No início, pequenas sequências geram fortes oscilações; no longo prazo, o ruído aleatório se dissipa.
+        </p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="lgn-p">Probabilidade teórica de Cara ($p$): <span id="lgn-p-val" class="val-display">0.50</span></label>
+            <input type="range" id="lgn-p" min="0.05" max="0.95" step="0.05" value="0.50" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" onclick="lgnStep(1)">+1 Lançamento</button>
+            <button class="btn" onclick="lgnStep(20)">+20 Lançamentos</button>
+            <button class="btn" onclick="lgnStep(200)">+200 Lançamentos</button>
+            <button class="btn btn-secondary" onclick="lgnReset()">Reiniciar Simulação</button>
+          </div>
+        </div>
+
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Lançamentos ($n$)</div>
+              <div class="stat-value" id="lgn-n">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Total de Caras</div>
+              <div class="stat-value" id="lgn-heads">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Proporção ($\hat{p}$)</div>
+              <div class="stat-value" id="lgn-prop">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Erro $|\hat{p} - p|$</div>
+              <div class="stat-value" id="lgn-err">—</div>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-lgn" width="720" height="340"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Suponha que uma moeda honesta ($p = 0{,}50$) foi lançada 10 vezes e resultou em <strong>8 Caras</strong> ($\hat{p} = 0{,}80$). De acordo com a Lei dos Grandes Números, o que deve acontecer nos próximos 1.000 lançamentos?
+        </p>
+        <div class="quiz-options" id="quiz-lgn">
+          <label class="quiz-option">
+            <input type="radio" name="q-lgn" value="a" />
+            <span>A moeda passará a dar mais Coroas do que Caras para "compensar" o excesso inicial de Caras.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-lgn" value="b" />
+            <span>Os próximos lançamentos continuam tendo probabilidade 0,50, mas o peso dos 8 sucessos iniciais se dilui no total, puxando $\hat{p}$ para perto de 0,50.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-lgn" value="c" />
+            <span>A diferença absoluta entre o número de Caras e Coras sempre converge para zero.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('lgn', 'b')">Verificar Resposta</button>
+        <div id="fb-lgn" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ATIVIDADE 2: TEOREMA CENTRAL DO LIMITE (TCL)
+         ====================================================================== -->
+    <section id="act-tcl" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: Teorema Central do Limite</span>
+        <h2>2. Teorema Central do Limite (TCL)</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          O <strong>Teorema Central do Limite</strong> afirma que, independentemente do formato da distribuição original da população (mesmo que seja fortemente assimétrica, como a Exponencial, ou achatada, como a Uniforme), a distribuição das <strong>médias amostrais</strong> ($\bar{X}$) aproxima-se de uma distribuição Normal à medida que o tamanho da amostra ($n$) aumenta, com média $\mu$ e desvio padrão $\sigma / \sqrt{n}$.
+        </p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="tcl-dist">Distribuição da População:</label>
+            <select id="tcl-dist" onchange="tclReset()">
+              <option value="uniform">Uniforme Contínua [0, 10]</option>
+              <option value="exponential" selected>Exponencial (Assimétrica à direita)</option>
+              <option value="bimodal">Bimodal (Em forma de U)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="tcl-n">Tamanho de cada amostra ($n$): <span id="tcl-n-val" class="val-display">5</span></label>
+            <input type="range" id="tcl-n" min="1" max="50" step="1" value="5" oninput="document.getElementById('tcl-n-val').textContent=this.value; tclReset();" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" onclick="tclSimulate(1)">+1 Amostra</button>
+            <button class="btn" onclick="tclSimulate(100)">+100 Amostras</button>
+            <button class="btn" onclick="tclSimulate(1000)">+1000 Amostras</button>
+            <button class="btn btn-secondary" onclick="tclReset()">Limpar Histograma</button>
+          </div>
+        </div>
+
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Amostras Simuladas</div>
+              <div class="stat-value" id="tcl-reps">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Média Teórica ($\mu$)</div>
+              <div class="stat-value" id="tcl-mu">5.00</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Média das Médias</div>
+              <div class="stat-value" id="tcl-obs-mean">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Erro Padrão ($\sigma/\sqrt{n}$)</div>
+              <div class="stat-value" id="tcl-se">—</div>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-tcl" width="720" height="360"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Selecione a distribuição <strong>Exponencial</strong>. Compare o histograma das médias amostrais quando $n = 2$ com o histograma quando $n = 30$ (simulando 1.000 amostras em cada caso). O que acontece com a dispersão (largura) e com a simetria do histograma?
+        </p>
+        <div class="quiz-options" id="quiz-tcl">
+          <label class="quiz-option">
+            <input type="radio" name="q-tcl" value="a" />
+            <span>Para $n = 30$, o histograma fica mais largo e mantém a forte assimetria da Exponencial.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-tcl" value="b" />
+            <span>Para $n = 30$, o histograma fica visivelmente mais estreito (menor erro padrão) e simétrico em torno de $\mu = 5{,}00$.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-tcl" value="c" />
+            <span>O formato do histograma depende apenas do número de simulações, não do tamanho amostral $n$.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('tcl', 'b')">Verificar Resposta</button>
+        <div id="fb-tcl" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ATIVIDADE 3: DISTRIBUIÇÃO NORMAL E INTERVALOS DE CONFIANÇA
+         ====================================================================== -->
+    <section id="act-ic" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: Estimação Intervalar e Cobertura</span>
+        <h2>3. Distribuição Normal e Intervalos de Confiança</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          Um <strong>Intervalo de Confiança (IC)</strong> de $(1-\alpha)100\%$ para a média populacional $\mu$ (com $\sigma$ conhecido, $\bar{X} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$) é uma faixa aleatória que varia de amostra para amostra. Dizer que temos "95% de confiança" significa que, se repetirmos o procedimento de amostragem muitas vezes, aproximadamente <strong>95% dos intervalos construídos conterão o verdadeiro parâmetro $\mu$</strong>.
+        </p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="ic-conf">Nível de Confiança: <span id="ic-conf-val" class="val-display">95%</span></label>
+            <select id="ic-conf" onchange="document.getElementById('ic-conf-val').textContent=this.options[this.selectedIndex].text; icGenerate();">
+              <option value="1.64485">90%</option>
+              <option value="1.95996" selected>95%</option>
+              <option value="2.57583">99%</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="ic-n">Tamanho da amostra ($n$): <span id="ic-n-val" class="val-display">25</span></label>
+            <input type="range" id="ic-n" min="5" max="100" step="5" value="25" oninput="document.getElementById('ic-n-val').textContent=this.value; icGenerate();" />
+          </div>
+
+          <div class="control-group">
+            <label for="ic-sigma">Desvio Padrão Populacional ($\sigma$): <span id="ic-sigma-val" class="val-display">15</span></label>
+            <input type="range" id="ic-sigma" min="5" max="30" step="1" value="15" oninput="document.getElementById('ic-sigma-val').textContent=this.value; icGenerate();" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" onclick="icGenerate()">Sortear 40 Novas Amostras</button>
+          </div>
+        </div>
+
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Média Verdadeira ($\mu$)</div>
+              <div class="stat-value">100.0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Total de Intervalos</div>
+              <div class="stat-value" id="ic-total">40</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Contêm $\mu$ (Verdes)</div>
+              <div class="stat-value" id="ic-hits" style="color: var(--success);">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Taxa de Cobertura</div>
+              <div class="stat-value" id="ic-rate">—</div>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-ic" width="720" height="400"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Mantendo $\sigma = 15$ fixo, o que acontece com a <strong>largura</strong> dos intervalos de confiança quando aumentamos o nível de confiança de 90% para 99%? E o que ocorre se aumentarmos o tamanho da amostra $n$ de 25 para 100?
+        </p>
+        <div class="quiz-options" id="quiz-ic">
+          <label class="quiz-option">
+            <input type="radio" name="q-ic" value="a" />
+            <span>Aumentar a confiança para 99% alarga o intervalo (maior margem de erro); aumentar $n$ para 100 estreita o intervalo (maior precisão).</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-ic" value="b" />
+            <span>Ambos os ajustes estreitam o intervalo de confiança.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-ic" value="c" />
+            <span>Aumentar a confiança para 99% estreita o intervalo porque temos mais certeza do resultado.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('ic', 'a')">Verificar Resposta</button>
+        <div id="fb-ic" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ATIVIDADE 4: TESTES DE HIPÓTESES E ERROS TIPO I E II
+         ====================================================================== -->
+    <section id="act-th" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: Significância, Erro Tipo I, Erro Tipo II e Poder</span>
+        <h2>4. Testes de Hipóteses: Erro Tipo I ($\alpha$) e Erro Tipo II ($\beta$)</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          Considere um teste unilateral à direita para a média: $H_0: \mu = 0$ versus $H_1: \mu = \delta > 0$ (com $\sigma = 1$ conhecido). A linha tracejada vertical marca o <strong>valor crítico</strong> determinado pelo nível de significância $\alpha$.
+          <br>• <strong>Erro Tipo I ($\alpha$, área vermelha):</strong> rejeitar $H_0$ quando ela é verdadeira.
+          <br>• <strong>Erro Tipo II ($\beta$, área laranja):</strong> não rejeitar $H_0$ quando $H_1$ é verdadeira.
+          <br>• <strong>Poder do Teste ($1 - \beta$, área verde):</strong> probabilidade de detectar corretamente um efeito real.
+        </p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="th-alpha">Nível de Significância ($\alpha$): <span id="th-alpha-val" class="val-display">0.05</span></label>
+            <input type="range" id="th-alpha" min="0.01" max="0.20" step="0.01" value="0.05" oninput="thUpdate()" />
+          </div>
+
+          <div class="control-group">
+            <label for="th-delta">Tamanho de Efeito ($\delta = \mu_1 - \mu_0$): <span id="th-delta-val" class="val-display">0.50</span></label>
+            <input type="range" id="th-delta" min="0.10" max="1.50" step="0.05" value="0.50" oninput="thUpdate()" />
+          </div>
+
+          <div class="control-group">
+            <label for="th-n">Tamanho da Amostra ($n$): <span id="th-n-val" class="val-display">25</span></label>
+            <input type="range" id="th-n" min="5" max="100" step="5" value="25" oninput="thUpdate()" />
+          </div>
+        </div>
+
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Erro Tipo I ($\alpha$)</div>
+              <div class="stat-value" id="th-stat-alpha" style="color: var(--danger);">5.0%</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Erro Tipo II ($\beta$)</div>
+              <div class="stat-value" id="th-stat-beta" style="color: var(--accent);">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Poder ($1 - \beta$)</div>
+              <div class="stat-value" id="th-stat-power" style="color: var(--success);">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Valor Crítico ($\bar{x}_c$)</div>
+              <div class="stat-value" id="th-stat-crit">—</div>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-th" width="720" height="350"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Fixe o tamanho de efeito em $\delta = 0{,}30$ e o tamanho amostral em $n = 25$. Se um pesquisador decidir tornar o teste mais rigoroso reduzindo $\alpha$ de $0{,}05$ para $0{,}01$ (sem alterar $n$), o que acontece com o Erro Tipo II ($\beta$) e com o Poder do teste?
+        </p>
+        <div class="quiz-options" id="quiz-th">
+          <label class="quiz-option">
+            <input type="radio" name="q-th" value="a" />
+            <span>O Erro Tipo II ($\beta$) diminui e o Poder aumenta.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-th" value="b" />
+            <span>O Erro Tipo II ($\beta$) aumenta e o Poder ($1-\beta$) diminui, pois a linha crítica se desloca para a direita.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-th" value="c" />
+            <span>$\alpha$ e $\beta$ são independentes, então $\beta$ não sofre alteração.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('th', 'b')">Verificar Resposta</button>
+        <div id="fb-th" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ATIVIDADE 5: REGRESSÃO LINEAR SIMPLES (MQO)
+         ====================================================================== -->
+    <section id="act-reg" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: Mínimos Quadrados Ordinários e Outliers</span>
+        <h2>5. Regressão Linear Simples Interativa</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          Na <strong>Regressão Linear Simples</strong> ($Y = \beta_0 + \beta_1 X + \varepsilon$), buscamos a reta que melhor resume a relação linear entre duas variáveis quantitativas. O método dos <strong>Mínimos Quadrados Ordinários (MQO)</strong> encontra os coeficientes $\hat{\beta}_0$ e $\hat{\beta}_1$ que minimizam a soma dos quadrados dos resíduos ($\sum (y_i - \hat{y}_i)^2$).
+          <br><strong>Experimente:</strong> Clique diretamente no plano cartesiano abaixo para adicionar pontos (inclusive pontos discrepantes/outliers) e veja como a reta azul de MQO se ajusta instantaneamente. Você também pode tentar ajustar a reta vermelha manualmente!
+        </p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label>
+              <input type="checkbox" id="reg-show-manual" onchange="regDraw()" />
+              <span>Mostrar minha reta manual (vermelha)</span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="reg-b0">Meu Intercepto ($b_0$): <span id="reg-b0-val" class="val-display">2.0</span></label>
+            <input type="range" id="reg-b0" min="-5" max="10" step="0.2" value="2.0" oninput="document.getElementById('reg-b0-val').textContent=parseFloat(this.value).toFixed(1); regDraw();" />
+          </div>
+
+          <div class="control-group">
+            <label for="reg-b1">Minha Inclinação ($b_1$): <span id="reg-b1-val" class="val-display">0.8</span></label>
+            <input type="range" id="reg-b1" min="-2" max="2.5" step="0.05" value="0.8" oninput="document.getElementById('reg-b1-val').textContent=parseFloat(this.value).toFixed(2); regDraw();" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" onclick="regPresetData()">Gerar Dados Lineares</button>
+            <button class="btn btn-secondary" onclick="regUndoPoint()">Desfazer Último Ponto</button>
+            <button class="btn btn-secondary" onclick="regClear()">Limpar Pontos</button>
+          </div>
+        </div>
+
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Equação MQO ($\hat{y}$)</div>
+              <div class="stat-value" id="reg-eq" style="font-size: 0.95rem;">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Correlação ($r$)</div>
+              <div class="stat-value" id="reg-r">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Coef. Determinação ($R^2$)</div>
+              <div class="stat-value" id="reg-r2">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">SQR (MQO / Manual)</div>
+              <div class="stat-value" id="reg-sqr" style="font-size: 0.95rem;">—</div>
+            </div>
+          </div>
+          <div class="canvas-wrapper" style="cursor: crosshair;">
+            <canvas id="canvas-reg" width="720" height="380"></canvas>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Dica: Clique em qualquer lugar dentro da área do gráfico para inserir um novo par $(x_i, y_i)$. As linhas tracejadas verticais representam os resíduos $e_i = y_i - \hat{y}_i$.
+          </p>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Clique em <strong>"Gerar Dados Lineares"</strong>. Em seguida, clique no canto inferior direito do gráfico (próximo de $x = 9{,}5$ e $y = 1{,}0$) para adicionar um único ponto muito afastado na extremidade horizontal (ponto de alavanca / <em>outlier</em>). O que acontece com a inclinação $\hat{\beta}_1$ e com o $R^2$?
+        </p>
+        <div class="quiz-options" id="quiz-reg">
+          <label class="quiz-option">
+            <input type="radio" name="q-reg" value="a" />
+            <span>A reta quase não muda porque há muitos outros pontos na amostra.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-reg" value="b" />
+            <span>O ponto puxa fortemente a reta para baixo (reduzindo $\hat{\beta}_1$) e derruba o $R^2$, pois o MQO penaliza erros ao quadrado.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-reg" value="c" />
+            <span>O $R^2$ sempre aumenta quando adicionamos mais pontos ao modelo.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('reg', 'b')">Verificar Resposta</button>
+        <div id="fb-reg" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     ATIVIDADE 6: TÁBUA DE GALTON E TEOREMA CENTRAL DO LIMITE
+     ====================================================================== -->
+    <section id="act-galton" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: TCL, Distribuição Binomial e Triângulo de Pascal</span>
+        <h2>6. Tábua de Galton Interativa</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          Inventada por Sir Francis Galton, esta tábua ilustra como a soma de muitos pequenos eventos aleatórios gera uma distribuição Normal. Ao bater em cada pino, a bolinha escolhe entre ir para a <strong>esquerda (0)</strong> ou para a <strong>direita (1)</strong> com probabilidade $p$.
+          <br>• <strong>Conexão com o Triângulo de Pascal:</strong> O número de caminhos possíveis até cada compartimento da base corresponde aos coeficientes binomiais $\binom{k}{x}$ do Triângulo de Pascal — há muito mais rotas que levam ao centro do que às bordas!
+          <br>• <strong>Controle da Média ($\mu$):</strong> Como existem $k = 12$ fileiras de pinos, a posição final média é $\mu = 12 \cdot p$. Ao alterar a média desejada no controle abaixo, você muda a probabilidade $p$ de cada pino desviar a bolinha para a direita.
+        </p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="galton-mean">Média do experimento ($\mu$): <span id="galton-mean-val" class="val-display">6.0</span></label>
+            <input type="range" id="galton-mean" min="1.2" max="10.8" step="0.6" value="6.0" oninput="galtonUpdateParams()" />
+            <small style="color: var(--text-muted); display: block; margin-top: 4px;">
+              Equivale a $p = $ <strong id="galton-p-display">0.50</strong> de chance para a direita em $12$ fileiras.
+            </small>
+          </div>
+
+          <div class="control-group">
+            <label for="galton-batch">Quantidade de bolinhas por lote: <span id="galton-batch-val" class="val-display">150</span></label>
+            <input type="range" id="galton-batch" min="10" max="500" step="10" value="150" oninput="document.getElementById('galton-batch-val').textContent=this.value;" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" onclick="galtonDropBatch()">Soltar Lote de Bolinhas</button>
+            <button class="btn btn-secondary" onclick="galtonReset()">Esvaziar Tábua</button>
+          </div>
+        </div>
+
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Total de Bolinhas</div>
+              <div class="stat-value" id="galton-total">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Média Teórica ($\mu$)</div>
+              <div class="stat-value" id="galton-theo-mu">6.00</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Média Observada ($\bar{x}$)</div>
+              <div class="stat-value" id="galton-obs-mu">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Desvio Padrão ($\sigma$)</div>
+              <div class="stat-value" id="galton-theo-sd">1.73</div>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-galton" width="720" height="440"></canvas>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Os números sobre os pinos mostram quantos caminhos diferentes do Triângulo de Pascal levam até aquela posição. A curva laranja representa a aproximação Normal $N(\mu, \sigma^2)$.
+          </p>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Ajuste a <strong>Média do experimento ($\mu$) para 6,0</strong> (tábua simétrica, $p = 0{,}50$) e solte cerca de <strong>500 bolinhas</strong>. Observe os números do Triângulo de Pascal exibidos nos pinos da última fileira. Por que os compartimentos centrais (posições 5, 6 e 7) acumulam muito mais bolinhas do que os compartimentos das extremidades (0 e 12)?
+        </p>
+        <div class="quiz-options" id="quiz-galton">
+          <label class="quiz-option">
+            <input type="radio" name="q-galton" value="a" />
+            <span>Porque a gravidade puxa as bolinhas com mais força para o centro da tábua.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-galton" value="b" />
+            <span>Porque existe apenas 1 caminho possível até as bordas (12 desvios seguidos para o mesmo lado), enquanto existem 924 combinações diferentes de caminhos que terminam no compartimento central (6).</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-galton" value="c" />
+            <span>Porque as bolinhas batem umas nas outras dentro dos compartimentos e se espalham para o meio.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('galton', 'b')">Verificar Resposta</button>
+        <div id="fb-galton" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     ATIVIDADE 7: PARADOXO DO ANIVERSÁRIO (PROBABILIDADE COMPLEMENTAR)
+     ====================================================================== -->
+    <section id="act-bday" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: Probabilidade Complementar e Análise Combinatória</span>
+        <h2>7. O Paradoxo do Aniversário</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          Considerando um ano padrão de $365$ dias (ignorando anos bissextos e assumindo datas igualmente prováveis), qual é a probabilidade $P(A)$ de que, em um grupo de $n$ pessoas, <strong>pelo menos duas</strong> façam aniversário no mesmo dia e mês?
+          <br>• <strong>O truque do evento complementar:</strong> Calcular diretamente todas as combinações de 2, 3 ou mais coincidências é trabalhoso. É muito mais simples calcular a probabilidade $P(A^c)$ de <em>ninguém</em> fazer aniversário no mesmo dia:
+          $$P(A^c) = \frac{365}{365} \times \frac{364}{365} \times \frac{363}{365} \times \cdots \times \frac{365 - n + 1}{365}$$
+          Logo, $P(A) = 1 - P(A^c)$. Nossa intuição falha porque não estamos buscando alguém que faça aniversário no <em>seu</em> dia específico ($n-1$ comparações), mas sim <strong>qualquer par</strong> entre as $n$ pessoas — o que gera $\binom{n}{2} = \frac{n(n-1)}{2}$ pares possíveis!
+        </p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="bday-n">Tamanho do grupo ($n$ pessoas): <span id="bday-n-val" class="val-display">23</span></label>
+            <input type="range" id="bday-n" min="2" max="80" step="1" value="23" oninput="bdayUpdate()" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" onclick="bdaySimulateOnce()">Sortear 1 Grupo ($n$ pessoas)</button>
+            <button class="btn" onclick="bdaySimulateMany(500)">Simular 500 Grupos</button>
+            <button class="btn btn-secondary" onclick="bdayResetSim()">Zerar Simulações</button>
+          </div>
+
+          <div style="margin-top: 1.1rem; padding: 0.85rem; background: var(--bg-subtle); border-radius: 8px; font-size: 0.88rem;">
+            <strong>Último grupo sorteado:</strong>
+            <div id="bday-last-sample" style="margin-top: 0.4rem; color: var(--text-muted); max-height: 115px; overflow-y: auto; line-height: 1.45;">
+              Clique em "Sortear 1 Grupo" para visualizar as datas sorteadas.
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Pares Possíveis $\binom{n}{2}$</div>
+              <div class="stat-value" id="bday-pairs">253</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Prob. Teórica $P(A)$</div>
+              <div class="stat-value" id="bday-theo" style="color: var(--primary);">50.73%</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Grupos Simulados</div>
+              <div class="stat-value" id="bday-reps">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Freq. Observada</div>
+              <div class="stat-value" id="bday-obs" style="color: var(--accent);">—</div>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="canvas-bday" width="720" height="360"></canvas>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">
+            A curva azul mostra a probabilidade exata $P(A)$ para $n$ de $2$ a $80$. O ponto laranja marca o tamanho de grupo selecionado no controle deslizante.
+          </p>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Arraste o controle deslizante do tamanho do grupo para <strong>$n = 23$</strong> e depois para <strong>$n = 57$</strong>. Em uma turma universitária com $57$ alunos, qual é a ordem de grandeza da probabilidade de haver pelo menos dois estudantes fazendo aniversário no mesmo dia e mês, e quantos pares distintos de alunos existem nessa sala?
+        </p>
+        <div class="quiz-options" id="quiz-bday">
+          <label class="quiz-option">
+            <input type="radio" name="q-bday" value="a" />
+            <span>Cerca de 15,6% (pois 57 / 365 ≈ 0,156), com 57 pares possíveis.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-bday" value="b" />
+            <span>Mais de 99% de probabilidade (99,01%), pois existem $\binom{57}{2} = 1.596$ pares diferentes de alunos que podem coincidir!</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-bday" value="c" />
+            <span>Exatamente 50%, pois 57 é aproximadamente o dobro de 23.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('bday', 'b')">Verificar Resposta</button>
+        <div id="fb-bday" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+     ATIVIDADE 8: PROBLEMA DE MONTY HALL (PROBABILIDADE CONDICIONAL)
+     ====================================================================== -->
+    <section id="act-monty" class="view-section">
+      <div class="activity-header">
+        <span class="badge">Conceito: Probabilidade Condicional e Atualização de Informação</span>
+        <h2>8. O Problema de Monty Hall</h2>
+      </div>
+
+      <div class="concept-box">
+        <h3>O que está acontecendo aqui?</h3>
+        <p>
+          Inspirado no programa de auditório <em>Let's Make a Deal</em>, o jogo funciona assim: existem <strong>3 portas</strong> — atrás de uma há um <strong>prêmio (carro)</strong> e atrás das outras duas há <strong>cabras</strong>.
+          <br>1. Você escolhe uma porta inicial (probabilidade de acerto = $1/3$). As outras duas portas juntas concentram $2/3$ da probabilidade de conter o prêmio.
+          <br>2. O apresentador (Monty), que <strong>sabe onde está o prêmio</strong>, abre obrigatoriamente uma das portas não escolhidas por você que contém uma cabra.
+          <br>3. Você recebe a oportunidade de <strong>manter</strong> sua porta original ou <strong>trocar</strong> pela outra porta fechada.
+          <br>• <strong>Por que trocar dá $2/3$ de chance?</strong> Se você escolheu uma cabra inicialmente (o que ocorre em $2/3$ das vezes), o apresentador é forçado a revelar a outra cabra, deixando o prêmio exatamente na porta restante! Assim, <strong>trocar vence sempre que sua escolha inicial foi errada ($2/3 \approx 66{,}7\%$)</strong>, enquanto manter vence apenas se você acertou logo de primeira ($1/3 \approx 33{,}3\%$).
+        </p>
+      </div>
+
+      <div class="workspace">
+        <!-- Painel Esquerdo: Jogo Interativo, Controles e Registro -->
+        <div class="controls-panel">
+          <div id="monty-prompt" style="font-weight: 600; color: var(--primary); margin-bottom: 0.75rem; min-height: 2.8rem; font-size: 0.95rem;">
+            Passo 1: Clique em uma das 3 portas abaixo para fazer sua escolha inicial.
+          </div>
+
+          <!-- Visualização Interativa das 3 Portas -->
+          <div id="monty-doors" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin-bottom: 0.9rem;">
+            <button type="button" id="door-btn-0" onclick="montySelectDoor(0)" style="padding: 1rem 0.4rem; border: 2px solid var(--primary); border-radius: 8px; background: var(--bg-subtle); cursor: pointer; font-weight: 700; color: var(--primary); transition: all 0.2s;">
+              <div style="font-size: 1.6rem; margin-bottom: 0.25rem;">🚪</div>
+              <div>Porta 1</div>
+              <div id="door-sub-0" style="font-size: 0.75rem; font-weight: 500; color: var(--text-muted); margin-top: 2px;">Fechada</div>
+            </button>
+            <button type="button" id="door-btn-1" onclick="montySelectDoor(1)" style="padding: 1rem 0.4rem; border: 2px solid var(--primary); border-radius: 8px; background: var(--bg-subtle); cursor: pointer; font-weight: 700; color: var(--primary); transition: all 0.2s;">
+              <div style="font-size: 1.6rem; margin-bottom: 0.25rem;">🚪</div>
+              <div>Porta 2</div>
+              <div id="door-sub-1" style="font-size: 0.75rem; font-weight: 500; color: var(--text-muted); margin-top: 2px;">Fechada</div>
+            </button>
+            <button type="button" id="door-btn-2" onclick="montySelectDoor(2)" style="padding: 1rem 0.4rem; border: 2px solid var(--primary); border-radius: 8px; background: var(--bg-subtle); cursor: pointer; font-weight: 700; color: var(--primary); transition: all 0.2s;">
+              <div style="font-size: 1.6rem; margin-bottom: 0.25rem;">🚪</div>
+              <div>Porta 3</div>
+              <div id="door-sub-2" style="font-size: 0.75rem; font-weight: 500; color: var(--text-muted); margin-top: 2px;">Fechada</div>
+            </button>
+          </div>
+
+          <!-- Botões de Decisão (Manter / Trocar / Nova Rodada) -->
+          <div id="monty-decision-row" class="btn-row" style="display: none; margin-bottom: 0.85rem;">
+            <button class="btn btn-secondary" style="flex: 1;" onclick="montyDecide(false)">Manter Porta</button>
+            <button class="btn btn-accent" style="flex: 1;" onclick="montyDecide(true)">Trocar de Porta</button>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" style="flex: 1;" onclick="montyNewRound()">Nova Rodada Manual</button>
+            <button class="btn btn-secondary" onclick="montySimulateBatch(200)">Simular +200 Jogos</button>
+            <button class="btn btn-secondary" onclick="montyResetAll()">Zerar Tudo</button>
+          </div>
+
+          <!-- Registro das Escolhas do Usuário -->
+          <div style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-subtle); border-radius: 8px; font-size: 0.83rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <strong>Registro das suas jogadas:</strong>
+              <span id="monty-log-count" style="color: var(--text-muted);">0 jogadas</span>
+            </div>
+            <div id="monty-history-log" style="max-height: 125px; overflow-y: auto; border-top: 1px solid var(--border); padding-top: 0.35rem; color: var(--text-main);">
+              <em style="color: var(--text-muted);">Nenhuma rodada concluída ainda. Escolha uma porta acima para começar!</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Direito: Estatísticas e Gráfico Comparativo -->
+        <div class="visual-panel">
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="stat-label">Vitórias (Trocando)</div>
+              <div class="stat-value" id="monty-win-switch" style="color: var(--success);">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Jogos (Trocando)</div>
+              <div class="stat-value" id="monty-tot-switch">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Vitórias (Mantendo)</div>
+              <div class="stat-value" id="monty-win-stay" style="color: var(--primary);">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Jogos (Mantendo)</div>
+              <div class="stat-value" id="monty-tot-stay">0</div>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="canvas-monty" width="720" height="360"></canvas>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">
+            O gráfico compara a proporção acumulada de vitórias (linhas sólidas) para as duas estratégias ao longo das partidas com as probabilidades teóricas (linhas tracejadas em $66{,}7\%$ e $33{,}3\%$).
+          </p>
+        </div>
+      </div>
+
+      <!-- Desafio Reflexivo -->
+      <div class="challenge-box">
+        <h3>Desafio Reflexivo</h3>
+        <p>
+          Suponha que, em vez de 3 portas, o jogo fosse adaptado para <strong>10 portas</strong> (1 carro e 9 cabras). Você escolhe 1 porta inicial. Em seguida, o apresentador abre <strong>8 portas com cabras</strong> dentre as 9 restantes, deixando apenas a sua porta e uma outra porta fechada. Qual passa a ser a probabilidade de ganhar se você <strong>trocar</strong> de porta?
+        </p>
+        <div class="quiz-options" id="quiz-monty">
+          <label class="quiz-option">
+            <input type="radio" name="q-monty" value="a" />
+            <span>50% (1/2), pois sobraram apenas duas portas fechadas igualmente prováveis.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-monty" value="b" />
+            <span>90% (9/10), pois a probabilidade inicial de 9/10 das outras portas se concentra inteiramente na única porta que o apresentador não pôde abrir.</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q-monty" value="c" />
+            <span>10% (1/10), independente de manter ou trocar.</span>
+          </label>
+        </div>
+        <button class="btn btn-accent" onclick="checkQuiz('monty', 'b')">Verificar Resposta</button>
+        <div id="fb-monty" class="feedback-box"></div>
+      </div>
+    </section>
+
+        <!-- ======================================================================
+     ATIVIDADE 9: QUE TAMANHO DE LUVAS VOU FABRICAR? (NORMAL POR SEXO)
+     ====================================================================== -->
+<section id="act-gloves" class="view-section">
+  <div class="activity-header">
+    <span class="badge">Conceito: Distribuição Normal, Subpopulações e Regra Empírica</span>
+    <h2>9. Que tamanho de luvas vou fabricar?</h2>
+  </div>
+
+  <div class="concept-box">
+    <h3>O que está acontecendo aqui?</h3>
+    <p>
+      Medidas biométricas humanas — como altura, peso e o <strong>comprimento do palmo da mão</strong> — costumam seguir uma <strong>Distribuição Normal</strong> em torno de uma média característica de cada grupo.
+      <br>• <strong>Por que separar por sexo?</strong> Mulheres e homens possuem médias anatômicas distintas. Ao analisar os dados separadamente, observamos duas curvas em formato de sino bem definidas: <strong style="color: #dc2626;">Mulheres (vermelho)</strong> e <strong style="color: #1d4ed8;">Homens (azul)</strong>. Se misturássemos todos os dados sem identificar o grupo, a distribuição resultante ficaria mais achatada ou até bimodal!
+      <br>• <strong>Aplicação na indústria:</strong> Conhecendo a média ($\bar{x}$) e o desvio padrão ($s$) de cada curva Normal, um fabricante consegue decidir quantas luvas produzir nos tamanhos <strong>P, M e G</strong> para atender a quase toda a população (lembrando que $\bar{x} \pm 2s$ cobre cerca de <strong>95%</strong> dos indivíduos).
+    </p>
+  </div>
+
+  <div class="workspace">
+    <!-- Painel Esquerdo: Coleta de Medidas Reais e Simulação de Turma -->
+    <div class="controls-panel">
+      <h4 style="color: var(--primary); margin-bottom: 0.6rem; font-size: 0.98rem;">Registrar Medida Real (Régua)</h4>
+      <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+        Meça com uma régua o palmo da sua <strong>mão direita</strong> (em cm):
+      </p>
+
+      <div class="control-group" style="margin-bottom: 0.75rem;">
+        <label for="gloves-sex">Grupo (Sexo):</label>
+        <select id="gloves-sex">
+          <option value="F">Feminino (Vermelho)</option>
+          <option value="M">Masculino (Azul)</option>
+        </select>
+      </div>
+
+      <div class="control-group" style="margin-bottom: 0.75rem;">
+        <label for="gloves-val">Medida do palmo (cm):</label>
+        <input type="number" id="gloves-val" min="12.0" max="27.0" step="0.1" value="17.5"
+               style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem;" />
+      </div>
+
+      <div class="btn-row" style="margin-bottom: 1rem;">
+        <button class="btn" style="flex: 1;" onclick="glovesAddSingle()">+ Adicionar Medida</button>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 0.9rem 0;" />
+
+      <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 0.95rem;">Simulação Rápida de Turma</h4>
+      <div class="btn-row" style="margin-bottom: 0.85rem;">
+        <button class="btn btn-secondary" style="flex: 1;" onclick="glovesSimulateClass(20, 20)">+40 Alunos (20F / 20M)</button>
+        <button class="btn btn-secondary" style="flex: 1;" onclick="glovesSimulateClass(100, 100)">+200 Alunos</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" style="flex: 1;" onclick="glovesReset()">Limpar Registros</button>
+      </div>
+
+      <!-- Registro das Medidas Coletadas -->
+      <div style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-subtle); border-radius: 8px; font-size: 0.83rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
+          <strong>Registro das medidas:</strong>
+          <span id="gloves-count-label" style="color: var(--text-muted);">0 registros</span>
+        </div>
+        <div id="gloves-log" style="max-height: 115px; overflow-y: auto; border-top: 1px solid var(--border); padding-top: 0.4rem; line-height: 1.5;">
+          <em style="color: var(--text-muted);">Nenhuma medida registrada. Adicione medidas reais ou simule uma turma.</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel Direito: Estatísticas Comparativas e Gráfico Sobreposto -->
+    <div class="visual-panel">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-label" style="color: #dc2626;">Mulheres ($n_F$)</div>
+          <div class="stat-value" id="gloves-nf" style="color: #dc2626;">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label" style="color: #dc2626;">Média / DP ($\bar{x}_F \pm s_F$)</div>
+          <div class="stat-value" id="gloves-stats-f" style="color: #dc2626; font-size: 0.98rem;">—</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label" style="color: #1d4ed8;">Homens ($n_M$)</div>
+          <div class="stat-value" id="gloves-nm" style="color: #1d4ed8;">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label" style="color: #1d4ed8;">Média / DP ($\bar{x}_M \pm s_M$)</div>
+          <div class="stat-value" id="gloves-stats-m" style="color: #1d4ed8; font-size: 0.98rem;">—</div>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="canvas-gloves" width="720" height="370"></canvas>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">
+        Comparação na mesma escala horizontal (12 cm a 27 cm): barras translúcidas mostram as frequências relativas observadas e as linhas contínuas mostram as curvas Normais ajustadas para <strong style="color: #dc2626;">Mulheres</strong> e <strong style="color: #1d4ed8;">Homens</strong>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Desafio Reflexivo -->
+  <div class="challenge-box">
+    <h3>Desafio Reflexivo</h3>
+    <p>
+      Simule uma turma grande (clique duas vezes em <strong>"+200 Alunos"</strong>) e observe as duas curvas Normais no gráfico. Se o fabricante produzir apenas luvas no tamanho <strong>M (17,5 cm a 19,5 cm)</strong>, o que acontecerá com boa parte das mulheres e dos homens da amostra?
+    </p>
+    <div class="quiz-options" id="quiz-gloves">
+      <label class="quiz-option">
+        <input type="radio" name="q-gloves" value="a" />
+        <span>Atenderá 95% de ambos os sexos, pois 17,5 cm a 19,5 cm cobre quase toda a extensão das duas curvas.</span>
+      </label>
+      <label class="quiz-option">
+        <input type="radio" name="q-gloves" value="b" />
+        <span>Deixará de fora uma parcela grande de mulheres com palmo menor (cauda esquerda da curva vermelha, tamanho P) e uma parcela grande de homens com palmo maior (cauda direita da curva azul, tamanho G).</span>
+      </label>
+      <label class="quiz-option">
+        <input type="radio" name="q-gloves" value="c" />
+        <span>As duas curvas têm exatamente a mesma média e o mesmo desvio padrão, então não há necessidade de tamanhos diferentes.</span>
+      </label>
+    </div>
+    <button class="btn btn-accent" onclick="checkQuiz('gloves', 'b')">Verificar Resposta</button>
+    <div id="fb-gloves" class="feedback-box"></div>
+  </div>
+</section>
+
+    <!-- ======================================================================
+         SEÇÃO SOBRE (LECON / UFES)
+         ====================================================================== -->
+    <section id="sobre" class="view-section">
+      <div class="hero">
+        <span class="badge">Institucional</span>
+        <h1>Sobre o Projeto</h1>
+        <p>
+          Este portal interativo foi concebido como recurso educacional aberto para apoiar as disciplinas introdutórias de Probabilidade e Estatística no ensino superior, promovendo a aprendizagem ativa por meio da visualização e experimentação computacional.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="activity-card">
+          <div>
+            <h2>Vínculo Institucional</h2>
+            <p>
+              <strong>Laboratório de Estatística e Computação Natural (LECON)</strong><br />
+              Departamento de Estatística — Centro de Ciências Exatas (CCE)<br />
+              Universidade Federal do Espírito Santo (Ufes)<br />
+              Av. Fernando Ferrari, 514 — Goiabeiras, Vitória - ES, CEP 29075-910
+            </p>
+          </div>
+        </div>
+
+        <div class="activity-card">
+          <div>
+            <h2>Coordenação e Contato</h2>
+            <p>
+              <strong>Coordenador do LECON:</strong> Fabio A. Fajardo Molinares<br />
+              <strong>E-mail institucional:</strong> fabio.molinares@ufes.br<br />
+              <strong>Página do Laboratório:</strong> [https://lecon.ufes.br / link institucional]<br />
+              <!-- <em>Código aberto para adaptação por docentes e estudantes de Estatística.</em> -->
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    LECON — Laboratório de Estatística e Computação Natural • Departamento de Estatística • Ufes
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: FUNÇÕES MATEMÁTICAS, SIMULAÇÕES E RENDERIZAÇÃO EM CANVAS
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. NAVEGAÇÃO ENTRE SEÇÕES (SPA)
+       ======================================================================== */
+    function navigateTo(sectionId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.target));
+    });
+
+    /* ========================================================================
+       2. UTILITÁRIOS ESTATÍSTICOS (NORMAL, ERF, BOX-MULLER)
+       ======================================================================== */
+    // Gerador Normal Padrão N(0,1) via Box-Muller
+    function randNormal(mean = 0, sd = 1) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      const z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      return z * sd + mean;
+    }
+
+    // Densidade da Normal N(mu, sigma^2)
+    function normalPDF(x, mu, sigma) {
+      const coef = 1 / (sigma * Math.sqrt(2 * Math.PI));
+      const exponent = -0.5 * Math.pow((x - mu) / sigma, 2);
+      return coef * Math.exp(exponent);
+    }
+
+    // Aproximação de alta precisão (Abramowitz & Stegun) para a FDA Normal Padrão Phi(z)
+    function normalCDF(z) {
+      const sign = z < 0 ? -1 : 1;
+      const x = Math.abs(z) / Math.sqrt(2);
+      const t = 1 / (1 + 0.3275911 * x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429;
+      const erf = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return 0.5 * (1 + sign * erf);
+    }
+
+    // Aproximação para o quantil da Normal Padrão Phi^-1(p) (Peter J. Acklam)
+    function normalQuantile(p) {
+      if (p <= 0) return -Infinity;
+      if (p >= 1) return Infinity;
+      const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+                 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+      const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+                 6.680131188771972e+01, -1.328068155288572e+01];
+      const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+                 -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+      const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+                 3.754408661907416e+00];
+      const pLow = 0.02425, pHigh = 1 - pLow;
+      let q, r;
+      if (p < pLow) {
+        q = Math.sqrt(-2 * Math.log(p));
+        return (((((c[0]*q + c[1])*q + c[2])*q + c[3])*q + c[4])*q + c[5]) /
+               ((((d[0]*q + d[1])*q + d[2])*q + d[3])*q + 1);
+      } else if (p <= pHigh) {
+        q = p - 0.5;
+        r = q * q;
+        return (((((a[0]*r + a[1])*r + a[2])*r + a[3])*r + a[4])*r + a[5]) * q /
+               (((((b[0]*r + b[1])*r + b[2])*r + b[3])*r + b[4])*r + 1);
+      } else {
+        q = Math.sqrt(-2 * Math.log(1 - p));
+        return -(((((c[0]*q + c[1])*q + c[2])*q + c[3])*q + c[4])*q + c[5]) /
+                ((((d[0]*q + d[1])*q + d[2])*q + d[3])*q + 1);
+      }
+    }
+
+    /* ========================================================================
+       3. SISTEMA DE DESAFIOS REFLEXIVOS (QUIZZES)
+       ======================================================================== */
+    const quizExplanations = {
+      lgn: {
+        ok: "Exato! A moeda não tem memória (independência dos lançamentos). Os 8 sucessos iniciais permanecem, mas ao somar mais 1.000 lançamentos com média esperada de 500 Caras, a proporção acumulada fica em torno de 508/1010 ≈ 0,503.",
+        no: "Quase lá! Lembre-se de que os lançamentos são independentes — a moeda não 'compensa' resultados passados (isso seria a falácia do apostador). O que ocorre é que o peso dos primeiros lançamentos se dilui conforme o denominador n cresce."
+      },
+      tcl: {
+        ok: "Perfeito! Pelo TCL, o erro padrão da média é σ/√n. Ao aumentar n de 2 para 30, a dispersão cai por um fator de √15 ≈ 3,87 e a assimetria da Exponencial dá lugar à clássica curva em sino.",
+        no: "Observe novamente o gráfico: ao aumentar n para 30, as médias amostrais ficam muito mais concentradas ao redor de μ = 5,00 (menor erro padrão σ/√n) e o histograma torna-se simétrico."
+      },
+      ic: {
+        ok: "Correto! Maior confiança exige um multiplicador z maior (de 1,645 para 2,576), alargando o intervalo. Já o aumento de n reduz o erro padrão σ/√n, tornando a estimativa mais precisa.",
+        no: "Atenção ao compromisso entre confiança e precisão: para ter 99% de certeza de capturar μ, precisamos de uma rede mais larga (maior margem de erro). Para estreitar o intervalo mantendo a confiança, precisamos aumentar o tamanho da amostra n."
+      },
+      th: {
+        ok: "Excelente! Ao exigir uma evidência mais extrema para rejeitar H0 (α menor), deslocamos o valor crítico para a direita. Isso protege contra falsos positivos, mas aumenta a chance de deixar passar um efeito real (aumenta β e reduz o Poder).",
+        no: "Veja no gráfico: arraste o slider de α para 0,01. A linha tracejada move-se para a direita, aumentando a área laranja (Erro Tipo II, β) e reduzindo a área verde (Poder)."
+      },
+      reg: {
+        ok: "Isso mesmo! Como o MQO minimiza a soma dos quadrados dos resíduos, um ponto distante na extremidade horizontal exerce grande 'alavanca' sobre a inclinação da reta e inflaciona a variabilidade não explicada.",
+        no: "Teste no gráfico acima: clique próximo a (9,5; 1,0) após gerar os dados lineares. Você verá a inclinação cair drasticamente e o R² despencar, ilustrando a sensibilidade do MQO a outliers."
+      },
+      galton: {
+        ok: "Exato! Pelo Triângulo de Pascal, há apenas 1 maneira de cair na canaleta 0 (todas as 12 escolhas para a esquerda), mas há 12! / (6!·6!) = 924 caminhos distintos que levam exatamente à canaleta 6. Essa multiplicidade de combinações é a essência do Teorema Central do Limite.",
+        no: "Pense na contagem de caminhos: para chegar à borda esquerda (0), a bolinha precisa desviar para a esquerda 12 vezes seguidas (apenas 1 rota possível). Já para chegar ao centro (6), qualquer sequência com 6 desvios à direita e 6 à esquerda serve — e existem 924 rotas assim!"
+      },
+      bday: {
+        ok: "Perfeito! Em uma sala com 57 pessoas, existem 57 × 56 / 2 = 1.596 pares distintos de pessoas. Como cada par tem uma pequena chance de coincidir, a probabilidade acumulada de haver pelo menos uma coincidência chega a 99,01% — uma quase certeza na prática!",
+        no: "Dividir 57 por 365 responderia à pergunta 'qual a chance de alguém fazer aniversário no MESMO dia que você?'. Como queremos saber se QUAISQUER duas pessoas coincidem entre si, devemos contar todos os pares possíveis: 57 × 56 / 2 = 1.596 pares, o que eleva a probabilidade para 99,01%."
+      },
+      monty: {
+        ok: "Excelente! A versão com 10 portas torna a intuição cristalina: você tinha apenas 1/10 (10%) de chance de acertar de primeira. Em 90% das vezes o carro estava entre as outras 9 portas — e como o apresentador eliminou 8 cabras sabendo onde o carro está, toda essa probabilidade de 90% migra para a única porta restante!",
+        no: "Cuidado com a armadilha do '50/50': as duas portas restantes não são simétricas porque o apresentador NÃO abriu as 8 portas ao acaso — ele evitou abrir a porta do carro. Sua porta inicial continua com 1/10 (10%) de chance, enquanto a porta restante herda os 9/10 (90%) das demais."
+      },
+      gloves: {
+        ok: "Exato! Como a curva feminina está deslocada mais à esquerda (média próxima de 17,2 cm) e a masculina mais à direita (média próxima de 19,3 cm), fabricar apenas o tamanho M deixaria muitas mulheres com luvas folgadas e muitos homens com luvas apertadas. Dividir a produção em P, M e G respeita as duas distribuições Normais.",
+        no: "Observe as caudas das duas curvas no gráfico: a curva vermelha (mulheres) tem forte concentração abaixo de 17,5 cm, enquanto a curva azul (homens) tem grande concentração acima de 19,5 cm. Por isso a indústria dimensiona grades P, M e G usando a média e o desvio padrão de cada grupo."
+      },
+    };
+
+    function checkQuiz(activityKey, correctVal) {
+      const selected = document.querySelector(`input[name="q-${activityKey}"]:checked`);
+      const fb = document.getElementById(`fb-${activityKey}`);
+      if (!selected) {
+        fb.className = 'feedback-box incorrect';
+        fb.textContent = 'Selecione uma alternativa antes de verificar.';
+        return;
+      }
+      if (selected.value === correctVal) {
+        fb.className = 'feedback-box correct';
+        fb.innerHTML = '<strong>Resposta Correta!</strong> ' + quizExplanations[activityKey].ok;
+      } else {
+        fb.className = 'feedback-box incorrect';
+        fb.innerHTML = '<strong>Não exatamente.</strong> ' + quizExplanations[activityKey].no;
+      }
+    }
+
+    /* ========================================================================
+       4. ATIVIDADE 1: LEI DOS GRANDES NÚMEROS (LGN)
+       ======================================================================== */
+    let lgnHistory = [];
+    let lgnHeads = 0;
+
+    document.getElementById('lgn-p').addEventListener('input', function () {
+      document.getElementById('lgn-p-val').textContent = parseFloat(this.value).toFixed(2);
+      lgnReset();
+    });
+
+    function lgnStep(steps) {
+      const p = parseFloat(document.getElementById('lgn-p').value);
+      for (let i = 0; i < steps; i++) {
+        if (Math.random() < p) lgnHeads++;
+        const n = lgnHistory.length + 1;
+        lgnHistory.push(lgnHeads / n);
+      }
+      lgnUpdateUI();
+    }
+
+    function lgnReset() {
+      lgnHistory = [];
+      lgnHeads = 0;
+      lgnUpdateUI();
+    }
+
+    function lgnUpdateUI() {
+      const p = parseFloat(document.getElementById('lgn-p').value);
+      const n = lgnHistory.length;
+      document.getElementById('lgn-n').textContent = n;
+      document.getElementById('lgn-heads').textContent = lgnHeads;
+      if (n > 0) {
+        const prop = lgnHistory[n - 1];
+        document.getElementById('lgn-prop').textContent = prop.toFixed(4);
+        document.getElementById('lgn-err').textContent = Math.abs(prop - p).toFixed(4);
+      } else {
+        document.getElementById('lgn-prop').textContent = '—';
+        document.getElementById('lgn-err').textContent = '—';
+      }
+      lgnDraw(p);
+    }
+
+    function lgnDraw(p) {
+      const canvas = document.getElementById('canvas-lgn');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 25, right: 25, bottom: 40, left: 55 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Grade e eixos
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'right';
+
+      for (let yVal = 0; yVal <= 1.001; yVal += 0.25) {
+        const y = pad.top + plotH * (1 - yVal);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(W - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(yVal.toFixed(2), pad.left - 8, y + 4);
+      }
+
+      // Linha teórica p
+      const yP = pad.top + plotH * (1 - p);
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, yP);
+      ctx.lineTo(W - pad.right, yP);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#b45309';
+      ctx.textAlign = 'left';
+      ctx.fillText(`p = ${p.toFixed(2)}`, pad.left + 8, yP - 6);
+
+      // Trajetória acumulada
+      const n = lgnHistory.length;
+      if (n > 0) {
+        ctx.strokeStyle = '#0f3460';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const x = pad.left + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+          const y = pad.top + plotH * (1 - lgnHistory[i]);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'center';
+        ctx.font = '14px sans-serif';
+        ctx.fillText('Clique nos botões ao lado para iniciar os lançamentos.', W / 2, H / 2);
+      }
+
+      // Rótulos dos eixos
+      ctx.fillStyle = '#1e293b';
+      ctx.textAlign = 'center';
+      ctx.font = '12px sans-serif';
+      ctx.fillText(`Número de lançamentos (1 a ${Math.max(1, n)})`, pad.left + plotW / 2, H - 10);
+    }
+
+    /* ========================================================================
+       5. ATIVIDADE 2: TEOREMA CENTRAL DO LIMITE (TCL)
+       ======================================================================== */
+    let tclMeans = [];
+
+    // Retorna um valor da população escolhida (todas ajustadas para média teórica = 5.0)
+    function tclSampleOne(distType) {
+      if (distType === 'uniform') {
+        // Uniforme [0, 10] -> mu = 5, sigma = sqrt(100/12) ≈ 2.8868
+        return Math.random() * 10;
+      } else if (distType === 'exponential') {
+        // Exponencial com média 5 -> mu = 5, sigma = 5
+        let u = Math.random();
+        while (u === 0) u = Math.random();
+        return -5 * Math.log(u);
+      } else {
+        // Bimodal simétrica em [0, 10] -> mu = 5, sigma ≈ 4.08
+        const base = Math.random() < 0.5 ? 1.0 : 9.0;
+        return Math.min(10, Math.max(0, randNormal(base, 0.9)));
+      }
+    }
+
+    function tclGetParams(distType) {
+      if (distType === 'uniform') return { mu: 5.0, sigma: Math.sqrt(100 / 12) };
+      if (distType === 'exponential') return { mu: 5.0, sigma: 5.0 };
+      return { mu: 5.0, sigma: Math.sqrt(16 + 0.81) };
+    }
+
+    function tclSimulate(numSamples) {
+      const distType = document.getElementById('tcl-dist').value;
+      const n = parseInt(document.getElementById('tcl-n').value, 10);
+      for (let s = 0; s < numSamples; s++) {
+        let sum = 0;
+        for (let i = 0; i < n; i++) sum += tclSampleOne(distType);
+        tclMeans.push(sum / n);
+      }
+      tclUpdateUI();
+    }
+
+    function tclReset() {
+      tclMeans = [];
+      tclUpdateUI();
+    }
+
+    function tclUpdateUI() {
+      const distType = document.getElementById('tcl-dist').value;
+      const n = parseInt(document.getElementById('tcl-n').value, 10);
+      const { mu, sigma } = tclGetParams(distType);
+      const se = sigma / Math.sqrt(n);
+
+      document.getElementById('tcl-reps').textContent = tclMeans.length;
+      document.getElementById('tcl-mu').textContent = mu.toFixed(2);
+      document.getElementById('tcl-se').textContent = se.toFixed(3);
+
+      if (tclMeans.length > 0) {
+        const obsMean = tclMeans.reduce((a, b) => a + b, 0) / tclMeans.length;
+        document.getElementById('tcl-obs-mean').textContent = obsMean.toFixed(3);
+      } else {
+        document.getElementById('tcl-obs-mean').textContent = '—';
+      }
+      tclDraw(mu, se);
+    }
+
+    function tclDraw(mu, se) {
+      const canvas = document.getElementById('canvas-tcl');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 25, right: 25, bottom: 40, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const xMin = 0, xMax = 12;
+      const numBins = 36;
+      const binWidth = (xMax - xMin) / numBins;
+      const counts = new Array(numBins).fill(0);
+
+      tclMeans.forEach(val => {
+        const idx = Math.floor((val - xMin) / binWidth);
+        if (idx >= 0 && idx < numBins) counts[idx]++;
+      });
+
+      // Converter frequências em densidade para sobrepor a curva Normal teórica
+      const total = tclMeans.length;
+      const densities = counts.map(c => total > 0 ? c / (total * binWidth) : 0);
+      const peakNormal = normalPDF(mu, mu, se);
+      const maxDensity = Math.max(peakNormal * 1.15, ...densities, 0.2);
+
+      // Eixo X
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      for (let xVal = 0; xVal <= xMax; xVal += 2) {
+        const x = pad.left + (xVal / xMax) * plotW;
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top);
+        ctx.lineTo(x, pad.top + plotH);
+        ctx.stroke();
+        ctx.fillText(xVal.toString(), x, pad.top + plotH + 18);
+      }
+
+      // Barras do Histograma
+      if (total > 0) {
+        ctx.fillStyle = 'rgba(30, 86, 160, 0.65)';
+        ctx.strokeStyle = '#0f3460';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < numBins; i++) {
+          const barH = (densities[i] / maxDensity) * plotH;
+          const x = pad.left + (i / numBins) * plotW;
+          const w = plotW / numBins;
+          const y = pad.top + plotH - barH;
+          ctx.fillRect(x, y, w, barH);
+          ctx.strokeRect(x, y, w, barH);
+        }
+      }
+
+      // Curva Normal Teórica N(mu, sigma^2 / n)
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px += 2) {
+        const xVal = xMin + (px / plotW) * (xMax - xMin);
+        const yVal = normalPDF(xVal, mu, se);
+        const py = pad.top + plotH - (yVal / maxDensity) * plotH;
+        if (px === 0) ctx.moveTo(pad.left + px, py);
+        else ctx.lineTo(pad.left + px, py);
+      }
+      ctx.stroke();
+
+      // Legenda
+      ctx.fillStyle = '#b45309';
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('— Curva Normal Teórica N(μ, σ²/n)', W - pad.right, pad.top + 12);
+    }
+
+    /* ========================================================================
+       6. ATIVIDADE 3: INTERVALOS DE CONFIANÇA (IC)
+       ======================================================================== */
+    function icGenerate() {
+      const z = parseFloat(document.getElementById('ic-conf').value);
+      const n = parseInt(document.getElementById('ic-n').value, 10);
+      const sigma = parseFloat(document.getElementById('ic-sigma').value);
+      const mu = 100.0;
+      const se = sigma / Math.sqrt(n);
+      const margin = z * se;
+
+      const numIntervals = 40;
+      const intervals = [];
+      let hits = 0;
+
+      for (let i = 0; i < numIntervals; i++) {
+        const xBar = randNormal(mu, se);
+        const low = xBar - margin;
+        const high = xBar + margin;
+        const containsMu = (low <= mu && mu <= high);
+        if (containsMu) hits++;
+        intervals.push({ xBar, low, high, containsMu });
+      }
+
+      document.getElementById('ic-total').textContent = numIntervals;
+      document.getElementById('ic-hits').textContent = `${hits} / ${numIntervals}`;
+      document.getElementById('ic-rate').textContent = ((hits / numIntervals) * 100).toFixed(1) + '%';
+
+      icDraw(intervals, mu);
+    }
+
+    function icDraw(intervals, mu) {
+      const canvas = document.getElementById('canvas-ic');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 25, right: 30, bottom: 35, left: 30 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Escala fixa centrada em mu = 100 [75, 125] para facilitar comparação de largura
+      const xMin = 75, xMax = 125;
+      const toX = val => pad.left + ((val - xMin) / (xMax - xMin)) * plotW;
+
+      // Grade vertical
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      for (let v = 80; v <= 120; v += 10) {
+        const x = toX(v);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top);
+        ctx.lineTo(x, pad.top + plotH);
+        ctx.stroke();
+        ctx.fillText(v.toString(), x, pad.top + plotH + 18);
+      }
+
+      // Linha vertical da média verdadeira mu = 100
+      const xMu = toX(mu);
+      ctx.strokeStyle = '#0f3460';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xMu, pad.top - 5);
+      ctx.lineTo(xMu, pad.top + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#0f3460';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('μ = 100', xMu, pad.top - 9);
+
+      // Desenhar os 40 intervalos
+      const rowH = plotH / intervals.length;
+      intervals.forEach((iv, idx) => {
+        const y = pad.top + (idx + 0.5) * rowH;
+        const x1 = Math.max(pad.left, toX(iv.low));
+        const x2 = Math.min(W - pad.right, toX(iv.high));
+        const xm = toX(iv.xBar);
+
+        ctx.strokeStyle = iv.containsMu ? '#15803d' : '#b91c1c';
+        ctx.lineWidth = iv.containsMu ? 1.8 : 2.4;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.stroke();
+
+        // Ponto central (média amostral)
+        ctx.fillStyle = iv.containsMu ? '#15803d' : '#b91c1c';
+        ctx.beginPath();
+        ctx.arc(xm, y, 2.8, 0, 2 * Math.PI);
+        ctx.fill();
+      });
+    }
+
+    /* ========================================================================
+       7. ATIVIDADE 4: TESTES DE HIPÓTESES E ERROS TIPO I E II
+       ======================================================================== */
+    function thUpdate() {
+      const alpha = parseFloat(document.getElementById('th-alpha').value);
+      const delta = parseFloat(document.getElementById('th-delta').value);
+      const n = parseInt(document.getElementById('th-n').value, 10);
+
+      document.getElementById('th-alpha-val').textContent = alpha.toFixed(2);
+      document.getElementById('th-delta-val').textContent = delta.toFixed(2);
+      document.getElementById('th-n-val').textContent = n;
+
+      const sigma = 1.0;
+      const se = sigma / Math.sqrt(n);
+      const zCrit = normalQuantile(1 - alpha);
+      const xCrit = 0 + zCrit * se;
+
+      // Sob H1: mu = delta -> P(X_bar <= xCrit) = Phi((xCrit - delta) / se)
+      const beta = normalCDF((xCrit - delta) / se);
+      const power = 1 - beta;
+
+      document.getElementById('th-stat-alpha').textContent = (alpha * 100).toFixed(1) + '%';
+      document.getElementById('th-stat-beta').textContent = (beta * 100).toFixed(1) + '%';
+      document.getElementById('th-stat-power').textContent = (power * 100).toFixed(1) + '%';
+      document.getElementById('th-stat-crit').textContent = xCrit.toFixed(3);
+
+      thDraw(delta, se, xCrit);
+    }
+
+    function thDraw(delta, se, xCrit) {
+      const canvas = document.getElementById('canvas-th');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { top: 30, right: 25, bottom: 40, left: 35 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const xMin = -0.8, xMax = 2.2;
+      const toX = v => pad.left + ((v - xMin) / (xMax - xMin)) * plotW;
+      const maxY = normalPDF(0, 0, se) * 1.15;
+      const toY = d => pad.top + plotH - (d / maxY) * plotH;
+
+      // Eixo X
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      for (let v = -0.5; v <= 2.01; v += 0.5) {
+        const x = toX(v);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top);
+        ctx.lineTo(x, pad.top + plotH);
+        ctx.stroke();
+        ctx.fillText(v.toFixed(1), x, pad.top + plotH + 18);
+      }
+
+      // Função auxiliar para preencher área sob curva Normal
+      function fillArea(mu, startX, endX, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const xStart = Math.max(xMin, startX);
+        const xEnd = Math.min(xMax, endX);
+        if (xEnd <= xStart) return;
+        ctx.moveTo(toX(xStart), toY(0));
+        const step = (xMax - xMin) / 300;
+        for (let x = xStart; x <= xEnd; x += step) {
+          ctx.lineTo(toX(x), toY(normalPDF(x, mu, se)));
+        }
+        ctx.lineTo(toX(xEnd), toY(normalPDF(xEnd, mu, se)));
+        ctx.lineTo(toX(xEnd), toY(0));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 1. Área do Poder (1 - beta): sob H1 à direita de xCrit (Verde)
+      fillArea(delta, xCrit, xMax, 'rgba(21, 128, 61, 0.28)');
+      // 2. Área do Erro Tipo II (beta): sob H1 à esquerda de xCrit (Laranja)
+      fillArea(delta, xMin, xCrit, 'rgba(217, 119, 6, 0.35)');
+      // 3. Área do Erro Tipo I (alpha): sob H0 à direita de xCrit (Vermelho)
+      fillArea(0, xCrit, xMax, 'rgba(185, 28, 28, 0.45)');
+
+      // Contorno H0 (Azul)
+      ctx.strokeStyle = '#0f3460';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px += 2) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y = toY(normalPDF(x, 0, se));
+        if (px === 0) ctx.moveTo(pad.left + px, y);
+        else ctx.lineTo(pad.left + px, y);
+      }
+      ctx.stroke();
+
+      // Contorno H1 (Verde Escuro)
+      ctx.strokeStyle = '#15803d';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px += 2) {
+        const x = xMin + (px / plotW) * (xMax - xMin);
+        const y = toY(normalPDF(x, delta, se));
+        if (px === 0) ctx.moveTo(pad.left + px, y);
+        else ctx.lineTo(pad.left + px, y);
+      }
+      ctx.stroke();
+
+      // Linha Crítica
+      const xcPx = toX(xCrit);
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xcPx, pad.top - 5);
+      ctx.lineTo(xcPx, pad.top + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('Crítico', xcPx, pad.top - 10);
+    }
+
+    /* ========================================================================
+       8. ATIVIDADE 5: REGRESSÃO LINEAR SIMPLES (MQO)
+       ======================================================================== */
+    let regPoints = [];
+    const regBounds = { xMin: 0, xMax: 10, yMin: 0, yMax: 12 };
+    const regPad = { top: 25, right: 25, bottom: 40, left: 45 };
+
+    function regPresetData() {
+      regPoints = [];
+      for (let i = 0; i < 14; i++) {
+        const x = 1 + (i / 13) * 8;
+        const y = Math.min(11.5, Math.max(0.5, 1.5 + 0.9 * x + randNormal(0, 0.9)));
+        regPoints.push({ x, y });
+      }
+      regDraw();
+    }
+
+    function regUndoPoint() {
+      regPoints.pop();
+      regDraw();
+    }
+
+    function regClear() {
+      regPoints = [];
+      regDraw();
+    }
+
+    // Clique no canvas para adicionar pontos
+    document.getElementById('canvas-reg').addEventListener('click', function (evt) {
+      const rect = this.getBoundingClientRect();
+      const scaleX = this.width / rect.width;
+      const scaleY = this.height / rect.height;
+      const clickX = (evt.clientX - rect.left) * scaleX;
+      const clickY = (evt.clientY - rect.top) * scaleY;
+
+      const plotW = this.width - regPad.left - regPad.right;
+      const plotH = this.height - regPad.top - regPad.bottom;
+
+      const xVal = regBounds.xMin + ((clickX - regPad.left) / plotW) * (regBounds.xMax - regBounds.xMin);
+      const yVal = regBounds.yMax - ((clickY - regPad.top) / plotH) * (regBounds.yMax - regBounds.yMin);
+
+      if (xVal >= regBounds.xMin && xVal <= regBounds.xMax && yVal >= regBounds.yMin && yVal <= regBounds.yMax) {
+        regPoints.push({ x: xVal, y: yVal });
+        regDraw();
+      }
+    });
+
+    function regDraw() {
+      const canvas = document.getElementById('canvas-reg');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const plotW = W - regPad.left - regPad.right;
+      const plotH = H - regPad.top - regPad.bottom;
+
+      const toX = x => regPad.left + ((x - regBounds.xMin) / (regBounds.xMax - regBounds.xMin)) * plotW;
+      const toY = y => regPad.top + plotH - ((y - regBounds.yMin) / (regBounds.yMax - regBounds.yMin)) * plotH;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Grade cartesiana
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      for (let x = 0; x <= 10; x += 2) {
+        ctx.beginPath();
+        ctx.moveTo(toX(x), regPad.top);
+        ctx.lineTo(toX(x), regPad.top + plotH);
+        ctx.stroke();
+        ctx.fillText(x.toString(), toX(x), regPad.top + plotH + 18);
+      }
+      ctx.textAlign = 'right';
+      for (let y = 0; y <= 12; y += 2) {
+        ctx.beginPath();
+        ctx.moveTo(regPad.left, toY(y));
+        ctx.lineTo(regPad.left + plotW, toY(y));
+        ctx.stroke();
+        ctx.fillText(y.toString(), regPad.left - 8, toY(y) + 4);
+      }
+
+      const showManual = document.getElementById('reg-show-manual').checked;
+      const manB0 = parseFloat(document.getElementById('reg-b0').value);
+      const manB1 = parseFloat(document.getElementById('reg-b1').value);
+
+      // Reta manual (se ativada)
+      if (showManual) {
+        ctx.strokeStyle = '#b91c1c';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(toX(0), toY(manB0));
+        ctx.lineTo(toX(10), toY(manB0 + manB1 * 10));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Cálculo MQO
+      const n = regPoints.length;
+      if (n >= 2) {
+        const meanX = regPoints.reduce((s, p) => s + p.x, 0) / n;
+        const meanY = regPoints.reduce((s, p) => s + p.y, 0) / n;
+        let sxx = 0, sxy = 0, syy = 0;
+        regPoints.forEach(p => {
+          sxx += Math.pow(p.x - meanX, 2);
+          sxy += (p.x - meanX) * (p.y - meanY);
+          syy += Math.pow(p.y - meanY, 2);
+        });
+
+        if (sxx > 1e-9) {
+          const b1 = sxy / sxx;
+          const b0 = meanY - b1 * meanX;
+          const r = syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
+          const r2 = r * r;
+
+          let sqrMQO = 0, sqrMan = 0;
+          regPoints.forEach(p => {
+            const yHat = b0 + b1 * p.x;
+            sqrMQO += Math.pow(p.y - yHat, 2);
+            sqrMan += Math.pow(p.y - (manB0 + manB1 * p.x), 2);
+
+            // Desenhar resíduo MQO
+            ctx.strokeStyle = 'rgba(15, 52, 96, 0.35)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(toX(p.x), toY(p.y));
+            ctx.lineTo(toX(p.x), toY(yHat));
+            ctx.stroke();
+          });
+
+          // Reta MQO
+          ctx.strokeStyle = '#0f3460';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(toX(0), toY(b0));
+          ctx.lineTo(toX(10), toY(b0 + b1 * 10));
+          ctx.stroke();
+
+          const sign = b1 >= 0 ? '+' : '-';
+          document.getElementById('reg-eq').textContent = `${b0.toFixed(2)} ${sign} ${Math.abs(b1).toFixed(2)}x`;
+          document.getElementById('reg-r').textContent = r.toFixed(3);
+          document.getElementById('reg-r2').textContent = (r2 * 100).toFixed(1) + '%';
+          document.getElementById('reg-sqr').textContent = showManual
+            ? `${sqrMQO.toFixed(1)} / ${sqrMan.toFixed(1)}`
+            : `${sqrMQO.toFixed(2)}`;
+        }
+      } else {
+        document.getElementById('reg-eq').textContent = 'Adicione ≥ 2 pontos';
+        document.getElementById('reg-r').textContent = '—';
+        document.getElementById('reg-r2').textContent = '—';
+        document.getElementById('reg-sqr').textContent = '—';
+      }
+
+      // Desenhar pontos amostrais
+      regPoints.forEach(p => {
+        ctx.fillStyle = '#d97706';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(toX(p.x), toY(p.y), 5.5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
+
+    /* ========================================================================
+   10. ATIVIDADE 6: TÁBUA DE GALTON INTERATIVA (BINOMIAL / PASCAL / TCL)
+   ======================================================================== */
+const galtonRows = 12; // 12 fileiras de pinos -> 13 canaletas (0 a 12)
+let galtonBins = new Array(galtonRows + 1).fill(0);
+let galtonBalls = [];
+let galtonAnimId = null;
+
+// Coeficiente binomial C(n, k) para exibir os números do Triângulo de Pascal
+function nCr(n, r) {
+  if (r < 0 || r > n) return 0;
+  if (r === 0 || r === n) return 1;
+  let res = 1;
+  for (let i = 1; i <= r; i++) {
+    res = res * (n - i + 1) / i;
+  }
+  return Math.round(res);
+}
+
+function galtonGetParams() {
+  const mu = parseFloat(document.getElementById('galton-mean').value);
+  const p = mu / galtonRows;
+  const sigma = Math.sqrt(galtonRows * p * (1 - p));
+  return { mu, p, sigma };
+}
+
+function galtonUpdateParams() {
+  const { mu, p, sigma } = galtonGetParams();
+  document.getElementById('galton-mean-val').textContent = mu.toFixed(1);
+  document.getElementById('galton-p-display').textContent = p.toFixed(2);
+  document.getElementById('galton-theo-mu').textContent = mu.toFixed(2);
+  document.getElementById('galton-theo-sd').textContent = sigma.toFixed(2);
+  galtonReset();
+}
+
+function galtonReset() {
+  galtonBins = new Array(galtonRows + 1).fill(0);
+  galtonBalls = [];
+  galtonUpdateStats();
+  galtonDraw();
+}
+
+function galtonDropBatch() {
+  const count = parseInt(document.getElementById('galton-batch').value, 10);
+  const { p } = galtonGetParams();
+
+  for (let i = 0; i < count; i++) {
+    // Pré-calcula a trajetória discreta da bolinha pelas 12 fileiras
+    const path = [0]; // deslocamento acumulado (0 = centro no topo)
+    let rightSteps = 0;
+    for (let r = 0; r < galtonRows; r++) {
+      const goRight = Math.random() < p ? 1 : 0;
+      rightSteps += goRight;
+      // Posição horizontal relativa ao centro da fileira: (2 * rightSteps - (r + 1))
+      path.push(2 * rightSteps - (r + 1));
+    }
+    galtonBalls.push({
+      path: path,
+      bin: rightSteps,
+      progress: -i * 0.18 // escalona a saída do funil
+    });
+  }
+
+  if (!galtonAnimId) {
+    galtonAnimate();
+  }
+}
+
+function galtonAnimate() {
+  let active = false;
+  const speed = 0.38; // velocidade de queda entre fileiras
+
+  for (let i = galtonBalls.length - 1; i >= 0; i--) {
+    const b = galtonBalls[i];
+    b.progress += speed;
+    if (b.progress >= galtonRows + 1.2) {
+      galtonBins[b.bin]++;
+      galtonBalls.splice(i, 1);
+    } else {
+      active = true;
+    }
+  }
+
+  galtonUpdateStats();
+  galtonDraw();
+
+  if (active) {
+    galtonAnimId = requestAnimationFrame(galtonAnimate);
+  } else {
+    galtonAnimId = null;
+  }
+}
+
+function galtonUpdateStats() {
+  const total = galtonBins.reduce((a, b) => a + b, 0);
+  document.getElementById('galton-total').textContent = total;
+  if (total > 0) {
+    let sum = 0;
+    for (let k = 0; k <= galtonRows; k++) sum += k * galtonBins[k];
+    document.getElementById('galton-obs-mu').textContent = (sum / total).toFixed(2);
+  } else {
+    document.getElementById('galton-obs-mu').textContent = '—';
+  }
+}
+
+function galtonDraw() {
+  const canvas = document.getElementById('canvas-galton');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const { mu, sigma } = galtonGetParams();
+
+  ctx.clearRect(0, 0, W, H);
+
+  const centerX = W / 2;
+  const topY = 38;
+  const pegSpacingX = 44;
+  const pegSpacingY = 18;
+  const binsTopY = topY + galtonRows * pegSpacingY + 14;
+  const binsBottomY = H - 28;
+  const binsHeight = binsBottomY - binsTopY;
+
+  // 1. Funil superior
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(centerX - 24, 8);
+  ctx.lineTo(centerX - 8, topY - 12);
+  ctx.moveTo(centerX + 24, 8);
+  ctx.lineTo(centerX + 8, topY - 12);
+  ctx.stroke();
+
+  // 2. Pirâmide de Pinos + Números do Triângulo de Pascal
+  for (let r = 0; r < galtonRows; r++) {
+    const y = topY + r * pegSpacingY;
+    for (let c = 0; c <= r; c++) {
+      const x = centerX + (c - r / 2) * pegSpacingX;
+      ctx.fillStyle = '#0f3460';
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Exibe números do Triângulo de Pascal nas primeiras 7 fileiras para manter legibilidade
+      if (r <= 6) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(nCr(r, c), x, y - 5);
+      }
+    }
+  }
+
+  // 3. Compartimentos (Canaletas) e Histograma Acumulado
+  const numBins = galtonRows + 1;
+  const binWidth = pegSpacingX;
+  const startBinsX = centerX - (numBins * binWidth) / 2;
+  const totalBalls = galtonBins.reduce((a, b) => a + b, 0);
+  const maxCount = Math.max(10, ...galtonBins);
+
+  for (let k = 0; k < numBins; k++) {
+    const bx = startBinsX + k * binWidth;
+
+    // Divisórias das canaletas
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(bx, binsTopY);
+    ctx.lineTo(bx, binsBottomY);
+    ctx.stroke();
+
+    // Rótulo da canaleta (0 a 12)
+    ctx.fillStyle = '#475569';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(k.toString(), bx + binWidth / 2, binsBottomY + 16);
+
+    // Barra de bolinhas acumuladas
+    if (galtonBins[k] > 0) {
+      const barH = (galtonBins[k] / maxCount) * (binsHeight - 10);
+      ctx.fillStyle = 'rgba(30, 86, 160, 0.75)';
+      ctx.fillRect(bx + 3, binsBottomY - barH, binWidth - 6, barH);
+    }
+  }
+  // Última borda direita
+  ctx.beginPath();
+  ctx.moveTo(startBinsX + numBins * binWidth, binsTopY);
+  ctx.lineTo(startBinsX + numBins * binWidth, binsBottomY);
+  ctx.stroke();
+
+  // 4. Curva Normal Teórica sobreposta às canaletas
+  if (totalBalls > 0) {
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    const scaleFactor = (totalBalls / maxCount) * (binsHeight - 10);
+    for (let px = 0; px <= numBins * binWidth; px += 3) {
+      const kCont = (px / binWidth) - 0.5;
+      const density = normalPDF(kCont, mu, sigma);
+      const y = binsBottomY - density * scaleFactor;
+      if (px === 0) ctx.moveTo(startBinsX + px, y);
+      else ctx.lineTo(startBinsX + px, y);
+    }
+    ctx.stroke();
+  }
+
+  // 5. Bolinhas em queda (animação)
+  ctx.fillStyle = '#d97706';
+  for (let i = 0; i < galtonBalls.length; i++) {
+    const b = galtonBalls[i];
+    if (b.progress < 0) continue;
+
+    const step = Math.min(galtonRows, Math.floor(b.progress));
+    const frac = b.progress - step;
+    const currOffset = b.path[step];
+    const nextOffset = step < galtonRows ? b.path[step + 1] : currOffset;
+
+    const interpOffset = currOffset + (nextOffset - currOffset) * frac;
+    const bx = centerX + interpOffset * (pegSpacingX / 2);
+    const by = topY + b.progress * pegSpacingY;
+
+    ctx.beginPath();
+    ctx.arc(bx, Math.min(by, binsBottomY - 4), 3.6, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+/* ========================================================================
+   11. ATIVIDADE 7: PARADOXO DO ANIVERSÁRIO
+   ======================================================================== */
+let bdayTotalSims = 0;
+let bdayHitSims = 0;
+
+// Probabilidade exata de pelo menos uma coincidência em n pessoas (ano de 365 dias)
+function bdayExactProb(n) {
+  if (n <= 1) return 0;
+  if (n > 365) return 1;
+  let probDistinct = 1.0;
+  for (let i = 0; i < n; i++) {
+    probDistinct *= (365 - i) / 365;
+  }
+  return 1 - probDistinct;
+}
+
+// Converte um número inteiro [0..364] em "DD/Mês" para visualização amigável
+function dayOfYearToLabel(dayIdx) {
+  const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  let rem = dayIdx;
+  for (let m = 0; m < 12; m++) {
+    if (rem < daysInMonth[m]) {
+      const d = String(rem + 1).padStart(2, '0');
+      return `${d}/${monthNames[m]}`;
+    }
+    rem -= daysInMonth[m];
+  }
+  return '31/Dez';
+}
+
+function bdayUpdate() {
+  const n = parseInt(document.getElementById('bday-n').value, 10);
+  document.getElementById('bday-n-val').textContent = n;
+
+  const pairs = (n * (n - 1)) / 2;
+  const prob = bdayExactProb(n);
+
+  document.getElementById('bday-pairs').textContent = pairs.toLocaleString('pt-BR');
+  document.getElementById('bday-theo').textContent = (prob * 100).toFixed(2) + '%';
+
+  // Ao mudar n, zera o contador empírico correspondente ao novo n
+  bdayResetSim();
+}
+
+function bdayResetSim() {
+  bdayTotalSims = 0;
+  bdayHitSims = 0;
+  document.getElementById('bday-reps').textContent = '0';
+  document.getElementById('bday-obs').textContent = '—';
+  document.getElementById('bday-last-sample').innerHTML =
+    'Clique em "Sortear 1 Grupo" para visualizar as datas sorteadas.';
+  bdayDraw();
+}
+
+function bdayRunSingleGroup(n) {
+  const seen = new Map();
+  const dates = [];
+  let hasCollision = false;
+
+  for (let i = 0; i < n; i++) {
+    const d = Math.floor(Math.random() * 365);
+    dates.push(d);
+    seen.set(d, (seen.get(d) || 0) + 1);
+    if (seen.get(d) > 1) hasCollision = true;
+  }
+  return { dates, seen, hasCollision };
+}
+
+function bdaySimulateOnce() {
+  const n = parseInt(document.getElementById('bday-n').value, 10);
+  const res = bdayRunSingleGroup(n);
+
+  bdayTotalSims++;
+  if (res.hasCollision) bdayHitSims++;
+
+  bdayUpdateSimStats();
+
+  // Formata as datas sorteadas destacando coincidências em vermelho/negrito
+  const formatted = res.dates
+    .sort((a, b) => a - b)
+    .map(d => {
+      const label = dayOfYearToLabel(d);
+      if (res.seen.get(d) > 1) {
+        return `<strong style="color: var(--danger); background: var(--danger-bg); padding: 1px 4px; border-radius: 3px;">${label}</strong>`;
+      }
+      return label;
+    })
+    .join(', ');
+
+  const statusBadge = res.hasCollision
+    ? `<span style="color: var(--success); font-weight: 700;">✔ Houve coincidência!</span>`
+    : `<span style="color: var(--text-muted); font-weight: 600;">✖ Todas as datas diferentes.</span>`;
+
+  document.getElementById('bday-last-sample').innerHTML = `${statusBadge}<br>${formatted}`;
+  bdayDraw();
+}
+
+function bdaySimulateMany(numGroups) {
+  const n = parseInt(document.getElementById('bday-n').value, 10);
+  let lastRes = null;
+
+  for (let g = 0; g < numGroups; g++) {
+    lastRes = bdayRunSingleGroup(n);
+    bdayTotalSims++;
+    if (lastRes.hasCollision) bdayHitSims++;
+  }
+
+  bdayUpdateSimStats();
+  document.getElementById('bday-last-sample').innerHTML =
+    `<em>${numGroups} grupos de ${n} pessoas simulados. Em ${bdayHitSims} de ${bdayTotalSims} grupos totais houve pelo menos uma coincidência.</em>`;
+  bdayDraw();
+}
+
+function bdayUpdateSimStats() {
+  document.getElementById('bday-reps').textContent = bdayTotalSims;
+  if (bdayTotalSims > 0) {
+    const rate = (bdayHitSims / bdayTotalSims) * 100;
+    document.getElementById('bday-obs').textContent = rate.toFixed(1) + '%';
+  }
+}
+
+function bdayDraw() {
+  const canvas = document.getElementById('canvas-bday');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const pad = { top: 25, right: 30, bottom: 42, left: 55 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const maxN = 80;
+  const toX = nVal => pad.left + ((nVal - 2) / (maxN - 2)) * plotW;
+  const toY = pVal => pad.top + plotH * (1 - pVal);
+
+  // Grade horizontal (Probabilidades)
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.fillStyle = '#475569';
+  ctx.font = '12px sans-serif';
+  ctx.textAlign = 'right';
+  for (let p = 0; p <= 1.001; p += 0.25) {
+    const y = toY(p);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(W - pad.right, y);
+    ctx.stroke();
+    ctx.fillText((p * 100).toFixed(0) + '%', pad.left - 8, y + 4);
+  }
+
+  // Grade vertical (Tamanho do grupo n)
+  ctx.textAlign = 'center';
+  for (let nTick = 10; nTick <= maxN; nTick += 10) {
+    const x = toX(nTick);
+    ctx.beginPath();
+    ctx.moveTo(x, pad.top);
+    ctx.lineTo(x, pad.top + plotH);
+    ctx.stroke();
+    ctx.fillText(nTick.toString(), x, pad.top + plotH + 18);
+  }
+
+  // Linha de referência de 50% (Limiar n = 23)
+  const y50 = toY(0.5);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(pad.left, y50);
+  ctx.lineTo(W - pad.right, y50);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#64748b';
+  ctx.textAlign = 'left';
+  ctx.font = '11px sans-serif';
+  ctx.fillText('Limiar de 50% (n = 23 → 50,7%)', pad.left + 8, y50 - 6);
+
+  // Curva teórica P(A)
+  ctx.strokeStyle = '#0f3460';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  for (let k = 2; k <= maxN; k++) {
+    const x = toX(k);
+    const y = toY(bdayExactProb(k));
+    if (k === 2) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Ponto selecionado pelo usuário
+  const currN = parseInt(document.getElementById('bday-n').value, 10);
+  const currProb = bdayExactProb(currN);
+  const cx = toX(currN);
+  const cy = toY(currProb);
+
+  // Linhas guia até os eixos
+  ctx.strokeStyle = '#d97706';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(cx, pad.top + plotH);
+  ctx.lineTo(cx, cy);
+  ctx.lineTo(pad.left, cy);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Círculo do ponto teórico atual
+  ctx.fillStyle = '#d97706';
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 6, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.stroke();
+
+  // Ponto da frequência observada na simulação (se houver simulações)
+  if (bdayTotalSims > 0) {
+    const obsProb = bdayHitSims / bdayTotalSims;
+    const oy = toY(obsProb);
+    ctx.fillStyle = '#15803d';
+    ctx.beginPath();
+    ctx.arc(cx, oy, 5, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
+  // Rótulo do eixo X
+  ctx.fillStyle = '#1e293b';
+  ctx.textAlign = 'center';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Número de pessoas no grupo (n)', pad.left + plotW / 2, H - 10);
+}
+
+/* ========================================================================
+   12. ATIVIDADE 8: PROBLEMA DE MONTY HALL
+   ======================================================================== */
+let montyState = {
+  phase: 'pick',       // 'pick' | 'decide' | 'over'
+  prizeDoor: 0,
+  initialPick: null,
+  openedDoor: null,
+  finalPick: null
+};
+
+let montyStats = {
+  switchWins: 0,
+  switchTotal: 0,
+  stayWins: 0,
+  stayTotal: 0,
+  switchHistory: [],   // taxa acumulada de vitória trocando
+  stayHistory: [],     // taxa acumulada de vitória mantendo
+  log: []              // registro das escolhas manuais do usuário
+};
+
+function montyNewRound() {
+  montyState = {
+    phase: 'pick',
+    prizeDoor: Math.floor(Math.random() * 3),
+    initialPick: null,
+    openedDoor: null,
+    finalPick: null
+  };
+  document.getElementById('monty-decision-row').style.display = 'none';
+  document.getElementById('monty-prompt').innerHTML =
+    'Passo 1: Clique em uma das <strong>3 portas</strong> abaixo para fazer sua escolha inicial.';
+  montyRenderDoors();
+}
+
+function montySelectDoor(doorIdx) {
+  if (montyState.phase !== 'pick') return;
+
+  montyState.initialPick = doorIdx;
+
+  // Apresentador escolhe uma porta que NÃO seja a do prêmio e NÃO seja a escolhida pelo usuário
+  const candidates = [0, 1, 2].filter(
+    d => d !== montyState.prizeDoor && d !== montyState.initialPick
+  );
+  montyState.openedDoor = candidates[Math.floor(Math.random() * candidates.length)];
+  montyState.phase = 'decide';
+
+  const remainingDoor = [0, 1, 2].find(
+    d => d !== montyState.initialPick && d !== montyState.openedDoor
+  );
+
+  document.getElementById('monty-prompt').innerHTML =
+    `Passo 2: Você escolheu a <strong>Porta ${doorIdx + 1}</strong>. O apresentador abriu a <strong>Porta ${montyState.openedDoor + 1}</strong> (Cabra). Deseja manter ou trocar para a <strong>Porta ${remainingDoor + 1}</strong>?`;
+  document.getElementById('monty-decision-row').style.display = 'flex';
+  montyRenderDoors();
+}
+
+function montyDecide(didSwitch) {
+  if (montyState.phase !== 'decide') return;
+
+  const remainingDoor = [0, 1, 2].find(
+    d => d !== montyState.initialPick && d !== montyState.openedDoor
+  );
+  montyState.finalPick = didSwitch ? remainingDoor : montyState.initialPick;
+  montyState.phase = 'over';
+
+  const won = montyState.finalPick === montyState.prizeDoor;
+
+  // Atualiza estatísticas e séries históricas
+  if (didSwitch) {
+    montyStats.switchTotal++;
+    if (won) montyStats.switchWins++;
+    montyStats.switchHistory.push(montyStats.switchWins / montyStats.switchTotal);
+  } else {
+    montyStats.stayTotal++;
+    if (won) montyStats.stayWins++;
+    montyStats.stayHistory.push(montyStats.stayWins / montyStats.stayTotal);
+  }
+
+  // Registra a escolha detalhada do usuário no histórico visual
+  const roundNum = montyStats.log.length + 1;
+  montyStats.log.unshift({
+    round: roundNum,
+    initial: montyState.initialPick + 1,
+    opened: montyState.openedDoor + 1,
+    switched: didSwitch,
+    final: montyState.finalPick + 1,
+    won: won
+  });
+
+  document.getElementById('monty-decision-row').style.display = 'none';
+  document.getElementById('monty-prompt').innerHTML = won
+    ? `<span style="color: var(--success);">🎉 Você GANHOU o prêmio na Porta ${montyState.finalPick + 1} (${didSwitch ? 'Trocou' : 'Manteve'})!</span>`
+    : `<span style="color: var(--danger);">🐐 Você encontrou uma cabra na Porta ${montyState.finalPick + 1} (${didSwitch ? 'Trocou' : 'Manteve'}). O prêmio estava na Porta ${montyState.prizeDoor + 1}.</span>`;
+
+  montyRenderDoors();
+  montyUpdateLogUI();
+  montyUpdateStatsUI();
+  montyDrawChart();
+}
+
+function montyRenderDoors() {
+  for (let i = 0; i < 3; i++) {
+    const btn = document.getElementById(`door-btn-${i}`);
+    const sub = document.getElementById(`door-sub-${i}`);
+    const iconDiv = btn.firstElementChild;
+
+    // Reset de estilo base
+    btn.style.borderColor = 'var(--primary)';
+    btn.style.background = 'var(--bg-subtle)';
+    btn.style.opacity = '1';
+    btn.disabled = (montyState.phase !== 'pick');
+
+    if (montyState.phase === 'pick') {
+      iconDiv.textContent = '🚪';
+      sub.textContent = 'Clique para escolher';
+      sub.style.color = 'var(--text-muted)';
+    } else if (montyState.phase === 'decide') {
+      if (i === montyState.openedDoor) {
+        iconDiv.textContent = '🐐';
+        sub.textContent = 'Aberta (Cabra)';
+        btn.style.borderColor = '#94a3b8';
+        btn.style.background = '#e2e8f0';
+        btn.style.opacity = '0.75';
+      } else if (i === montyState.initialPick) {
+        iconDiv.textContent = '🚪';
+        sub.textContent = 'Sua escolha';
+        sub.style.color = 'var(--accent)';
+        btn.style.borderColor = 'var(--accent)';
+        btn.style.background = 'var(--accent-bg)';
+      } else {
+        iconDiv.textContent = '🚪';
+        sub.textContent = 'Opção de troca';
+        sub.style.color = 'var(--primary)';
+      }
+    } else if (montyState.phase === 'over') {
+      const isPrize = (i === montyState.prizeDoor);
+      iconDiv.textContent = isPrize ? '🚗' : '🐐';
+      if (i === montyState.finalPick) {
+        sub.textContent = isPrize ? 'Sua escolha (Ganhou!)' : 'Sua escolha (Perdeu)';
+        btn.style.borderColor = isPrize ? 'var(--success)' : 'var(--danger)';
+        btn.style.background = isPrize ? 'var(--success-bg)' : 'var(--danger-bg)';
+      } else {
+        sub.textContent = isPrize ? 'Prêmio estava aqui' : 'Cabra';
+        btn.style.borderColor = '#cbd5e1';
+        btn.style.opacity = '0.8';
+      }
+    }
+  }
+}
+
+function montyUpdateLogUI() {
+  const container = document.getElementById('monty-history-log');
+  document.getElementById('monty-log-count').textContent =
+    `${montyStats.log.length} jogada${montyStats.log.length === 1 ? '' : 's'}`;
+
+  if (montyStats.log.length === 0) {
+    container.innerHTML =
+      '<em style="color: var(--text-muted);">Nenhuma rodada concluída ainda. Escolha uma porta acima para começar!</em>';
+    return;
+  }
+
+  container.innerHTML = montyStats.log.map(item => {
+    const actionBadge = item.switched
+      ? '<span style="color: #b45309; font-weight: 700;">Trocou</span>'
+      : '<span style="color: var(--primary); font-weight: 700;">Manteve</span>';
+    const resultBadge = item.won
+      ? '<span style="color: var(--success); font-weight: 700;">Ganhou 🚗</span>'
+      : '<span style="color: var(--danger);">Perdeu 🐐</span>';
+    return `<div style="padding: 3px 0; border-bottom: 1px dashed #cbd5e1;">
+      <strong>#${item.round}:</strong> Escolheu P${item.initial} → Abriu P${item.opened} → ${actionBadge} (P${item.final}) → ${resultBadge}
+    </div>`;
+  }).join('');
+}
+
+function montySimulateBatch(nPairs) {
+  // Simula nPairs jogos para a estratégia "Trocar" e nPairs jogos para "Manter"
+  for (let i = 0; i < nPairs; i++) {
+    // Simulação Trocar
+    const prize1 = Math.floor(Math.random() * 3);
+    const pick1 = Math.floor(Math.random() * 3);
+    montyStats.switchTotal++;
+    if (pick1 !== prize1) montyStats.switchWins++;
+    montyStats.switchHistory.push(montyStats.switchWins / montyStats.switchTotal);
+
+    // Simulação Manter
+    const prize2 = Math.floor(Math.random() * 3);
+    const pick2 = Math.floor(Math.random() * 3);
+    montyStats.stayTotal++;
+    if (pick2 === prize2) montyStats.stayWins++;
+    montyStats.stayHistory.push(montyStats.stayWins / montyStats.stayTotal);
+  }
+  montyUpdateStatsUI();
+  montyDrawChart();
+}
+
+function montyResetAll() {
+  montyStats = {
+    switchWins: 0,
+    switchTotal: 0,
+    stayWins: 0,
+    stayTotal: 0,
+    switchHistory: [],
+    stayHistory: [],
+    log: []
+  };
+  montyUpdateLogUI();
+  montyUpdateStatsUI();
+  montyNewRound();
+  montyDrawChart();
+}
+
+function montyUpdateStatsUI() {
+  document.getElementById('monty-tot-switch').textContent = montyStats.switchTotal;
+  document.getElementById('monty-tot-stay').textContent = montyStats.stayTotal;
+
+  document.getElementById('monty-win-switch').textContent = montyStats.switchTotal > 0
+    ? ((montyStats.switchWins / montyStats.switchTotal) * 100).toFixed(1) + '%'
+    : '—';
+  document.getElementById('monty-win-stay').textContent = montyStats.stayTotal > 0
+    ? ((montyStats.stayWins / montyStats.stayTotal) * 100).toFixed(1) + '%'
+    : '—';
+}
+
+function montyDrawChart() {
+  const canvas = document.getElementById('canvas-monty');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const pad = { top: 28, right: 25, bottom: 40, left: 55 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const toY = prob => pad.top + plotH * (1 - prob);
+
+  // Grade horizontal
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.fillStyle = '#475569';
+  ctx.font = '12px sans-serif';
+  ctx.textAlign = 'right';
+  for (let p = 0; p <= 1.001; p += 0.25) {
+    const y = toY(p);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(W - pad.right, y);
+    ctx.stroke();
+    ctx.fillText((p * 100).toFixed(0) + '%', pad.left - 8, y + 4);
+  }
+
+  // Linhas teóricas de referência: 2/3 (Trocar) e 1/3 (Manter)
+  const yTwoThirds = toY(2 / 3);
+  const yOneThird = toY(1 / 3);
+
+  ctx.setLineDash([6, 4]);
+  ctx.lineWidth = 1.5;
+
+  ctx.strokeStyle = '#15803d';
+  ctx.beginPath();
+  ctx.moveTo(pad.left, yTwoThirds);
+  ctx.lineTo(W - pad.right, yTwoThirds);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#0f3460';
+  ctx.beginPath();
+  ctx.moveTo(pad.left, yOneThird);
+  ctx.lineTo(W - pad.right, yOneThird);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.font = 'bold 11px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#15803d';
+  ctx.fillText('Teórico Trocar (66,7%)', pad.left + 8, yTwoThirds - 6);
+  ctx.fillStyle = '#0f3460';
+  ctx.fillText('Teórico Manter (33,3%)', pad.left + 8, yOneThird - 6);
+
+  // Desenhar curvas empíricas acumuladas
+  const maxSteps = Math.max(montyStats.switchHistory.length, montyStats.stayHistory.length);
+
+  function drawSeries(arr, color) {
+    if (arr.length === 0) return;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i < arr.length; i++) {
+      const x = pad.left + (maxSteps === 1 ? plotW / 2 : (i / (maxSteps - 1)) * plotW);
+      const y = toY(arr[i]);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  drawSeries(montyStats.switchHistory, '#15803d'); // Verde: Trocando
+  drawSeries(montyStats.stayHistory, '#0f3460');   // Azul: Mantendo
+
+  if (maxSteps === 0) {
+    ctx.fillStyle = '#64748b';
+    ctx.textAlign = 'center';
+    ctx.font = '14px sans-serif';
+    ctx.fillText('Jogue manualmente ou clique em "Simular +200 Jogos" para ver a convergência.', W / 2, H / 2);
+  }
+
+  // Legenda superior direita
+  ctx.textAlign = 'right';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillStyle = '#15803d';
+  ctx.fillText('— Taxa Observada (Trocar)', W - pad.right, pad.top - 10);
+  ctx.fillStyle = '#0f3460';
+  ctx.fillText('— Taxa Observada (Manter)', W - pad.right - 185, pad.top - 10);
+
+  // Rótulo do eixo X
+  ctx.fillStyle = '#1e293b';
+  ctx.textAlign = 'center';
+  ctx.font = '12px sans-serif';
+  ctx.fillText(`Número de partidas por estratégia (1 a ${Math.max(1, maxSteps)})`, pad.left + plotW / 2, H - 10);
+}
+
+/* ========================================================================
+   13. ATIVIDADE 9: QUE TAMANHO DE LUVAS VOU FABRICAR? (NORMAL POR SEXO)
+   ======================================================================== */
+let glovesData = {
+  F: [], // medidas das mulheres (cm)
+  M: [], // medidas dos homens (cm)
+  log: [] // histórico cronológico [{ sex: 'F'|'M', val: number }]
+};
+
+function glovesAddSingle() {
+  const sex = document.getElementById('gloves-sex').value;
+  const input = document.getElementById('gloves-val');
+  const val = parseFloat(input.value);
+
+  if (isNaN(val) || val < 10 || val > 30) {
+    alert('Por favor, insira uma medida válida entre 10,0 cm e 30,0 cm.');
+    return;
+  }
+
+  glovesData[sex].push(val);
+  glovesData.log.unshift({ sex, val });
+
+  glovesUpdateUI();
+}
+
+function glovesSimulateClass(nF, nM) {
+  // Parâmetros antropométricos realistas do comprimento da mão/palmo (cm):
+  // Mulheres: média ~ 17.2 cm, desvio padrão ~ 0.95 cm
+  // Homens:   média ~ 19.3 cm, desvio padrão ~ 1.05 cm
+  for (let i = 0; i < nF; i++) {
+    const v = Math.round(Math.min(24.5, Math.max(13.5, randNormal(17.2, 0.95))) * 10) / 10;
+    glovesData.F.push(v);
+    glovesData.log.unshift({ sex: 'F', val: v });
+  }
+  for (let i = 0; i < nM; i++) {
+    const v = Math.round(Math.min(24.5, Math.max(13.5, randNormal(19.3, 1.05))) * 10) / 10;
+    glovesData.M.push(v);
+    glovesData.log.unshift({ sex: 'M', val: v });
+  }
+  glovesUpdateUI();
+}
+
+function glovesReset() {
+  glovesData = { F: [], M: [], log: [] };
+  glovesUpdateUI();
+}
+
+function calcMeanAndSD(arr) {
+  const n = arr.length;
+  if (n === 0) return { mean: null, sd: null };
+  const mean = arr.reduce((s, v) => s + v, 0) / n;
+  if (n === 1) return { mean, sd: 0 };
+  const variance = arr.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / (n - 1);
+  return { mean, sd: Math.sqrt(variance) };
+}
+
+function glovesUpdateUI() {
+  const nF = glovesData.F.length;
+  const nM = glovesData.M.length;
+  const statsF = calcMeanAndSD(glovesData.F);
+  const statsM = calcMeanAndSD(glovesData.M);
+
+  document.getElementById('gloves-nf').textContent = nF;
+  document.getElementById('gloves-nm').textContent = nM;
+
+  document.getElementById('gloves-stats-f').textContent = nF > 0
+    ? `${statsF.mean.toFixed(2)} ± ${statsF.sd.toFixed(2)} cm`
+    : '—';
+  document.getElementById('gloves-stats-m').textContent = nM > 0
+    ? `${statsM.mean.toFixed(2)} ± ${statsM.sd.toFixed(2)} cm`
+    : '—';
+
+  // Atualiza registro colorido
+  const totalReg = glovesData.log.length;
+  document.getElementById('gloves-count-label').textContent =
+    `${totalReg} registro${totalReg === 1 ? '' : 's'}`;
+
+  const logContainer = document.getElementById('gloves-log');
+  if (totalReg === 0) {
+    logContainer.innerHTML =
+      '<em style="color: var(--text-muted);">Nenhuma medida registrada. Adicione medidas reais ou simule uma turma.</em>';
+  } else {
+    // Exibe as 60 entradas mais recentes para manter a interface rápida
+    logContainer.innerHTML = glovesData.log.slice(0, 60).map(item => {
+      const isF = item.sex === 'F';
+      const color = isF ? '#dc2626' : '#1d4ed8';
+      const bg = isF ? '#fee2e2' : '#dbeafe';
+      const label = isF ? 'F' : 'M';
+      return `<span style="display: inline-block; margin: 2px 3px; padding: 1px 6px; border-radius: 4px; background: ${bg}; color: ${color}; font-weight: 700; font-family: monospace;">
+        ${label}: ${item.val.toFixed(1)}cm
+      </span>`;
+    }).join('');
+  }
+
+  glovesDraw(statsF, statsM);
+}
+
+function glovesDraw(statsF, statsM) {
+  const canvas = document.getElementById('canvas-gloves');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const pad = { top: 34, right: 25, bottom: 42, left: 45 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Como estava:
+  // const xMin = 13.0, xMax = 24.0;
+  // const numBins = 22; // intervalos de 0.5 cm
+
+  const xMin = 12.0, xMax = 27.0;
+  const numBins = 30; // intervalos de 0.5 cm (15 cm / 0.5 = 30 barras)
+  const binWidth = (xMax - xMin) / numBins;
+  const toX = val => pad.left + ((val - xMin) / (xMax - xMin)) * plotW;
+
+  // Faixas sutis de referência para tamanhos de luva (P, M, G)
+  // const zones = [
+  //   { start: 13.0, end: 17.5, label: 'Tamanho P (< 17,5 cm)', bg: 'rgba(241, 245, 249, 0.7)' },
+  //   { start: 17.5, end: 19.5, label: 'Tamanho M (17,5–19,5)', bg: 'rgba(254, 243, 199, 0.35)' },
+  //   { start: 19.5, end: 24.0, label: 'Tamanho G (> 19,5 cm)', bg: 'rgba(241, 245, 249, 0.7)' }
+  // ];
+
+  const zones = [
+  { start: 12.0, end: 17.5, label: 'Tamanho P (< 17,5 cm)', bg: 'rgba(241, 245, 249, 0.7)' },
+  { start: 17.5, end: 19.5, label: 'Tamanho M (17,5–19,5)', bg: 'rgba(254, 243, 199, 0.35)' },
+  { start: 19.5, end: 27.0, label: 'Tamanho G (> 19,5 cm)', bg: 'rgba(241, 245, 249, 0.7)' }
+  ];
+
+  zones.forEach(z => {
+    const x1 = toX(z.start), x2 = toX(z.end);
+    ctx.fillStyle = z.bg;
+    ctx.fillRect(x1, pad.top, x2 - x1, plotH);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(z.label, (x1 + x2) / 2, pad.top + 14);
+  });
+
+  // Grade e eixo X (cm)
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.fillStyle = '#475569';
+  ctx.font = '12px sans-serif';
+  ctx.textAlign = 'center';
+  // for (let xVal = 13; xVal <= 24; xVal += 1) {
+  for (let xVal = 12; xVal <= 27; xVal += 1) {
+    const x = toX(xVal);
+    ctx.beginPath();
+    ctx.moveTo(x, pad.top);
+    ctx.lineTo(x, pad.top + plotH);
+    ctx.stroke();
+    ctx.fillText(xVal + ' cm', x, pad.top + plotH + 18);
+  }
+
+  // Calcula densidades dos histogramas para cada sexo
+  function computeDensities(arr) {
+    const counts = new Array(numBins).fill(0);
+    arr.forEach(v => {
+      const idx = Math.floor((v - xMin) / binWidth);
+      if (idx >= 0 && idx < numBins) counts[idx]++;
+    });
+    return arr.length > 0 ? counts.map(c => c / (arr.length * binWidth)) : counts;
+  }
+
+  const densF = computeDensities(glovesData.F);
+  const densM = computeDensities(glovesData.M);
+
+  const peakNormF = (glovesData.F.length >= 2 && statsF.sd > 0.05)
+    ? normalPDF(statsF.mean, statsF.mean, statsF.sd) : 0;
+  const peakNormM = (glovesData.M.length >= 2 && statsM.sd > 0.05)
+    ? normalPDF(statsM.mean, statsM.mean, statsM.sd) : 0;
+
+  const maxDensity = Math.max(0.45, peakNormF * 1.15, peakNormM * 1.15, ...densF, ...densM);
+
+  // Função auxiliar para desenhar histograma + curva Normal ajustada
+  function drawGroupDistribution(arr, densities, stats, fillColor, strokeColor) {
+    if (arr.length === 0) return;
+
+    // Barras do histograma
+    ctx.fillStyle = fillColor;
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < numBins; i++) {
+      if (densities[i] > 0) {
+        const barH = (densities[i] / maxDensity) * (plotH - 22);
+        const x = pad.left + (i / numBins) * plotW;
+        const w = plotW / numBins;
+        const y = pad.top + plotH - barH;
+        ctx.fillRect(x, y, w, barH);
+        ctx.strokeRect(x, y, w, barH);
+      }
+    }
+
+    // Curva Normal ajustada (quando há pelo menos 2 medidas com variabilidade)
+    if (arr.length >= 2 && stats.sd > 0.05) {
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px += 2) {
+        const xVal = xMin + (px / plotW) * (xMax - xMin);
+        const yVal = normalPDF(xVal, stats.mean, stats.sd);
+        const py = pad.top + plotH - (yVal / maxDensity) * (plotH - 22);
+        if (px === 0) ctx.moveTo(pad.left + px, py);
+        else ctx.lineTo(pad.left + px, py);
+      }
+      ctx.stroke();
+
+      // Linha vertical tracejada na média amostral do grupo
+      const xMean = toX(stats.mean);
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(xMean, pad.top + 22);
+      ctx.lineTo(xMean, pad.top + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  // Desenha Mulheres (vermelho) e Homens (azul) na mesma janela
+  drawGroupDistribution(glovesData.F, densF, statsF, 'rgba(220, 38, 38, 0.32)', '#dc2626');
+  drawGroupDistribution(glovesData.M, densM, statsM, 'rgba(29, 78, 216, 0.32)', '#1d4ed8');
+
+  if (glovesData.F.length === 0 && glovesData.M.length === 0) {
+    ctx.fillStyle = '#64748b';
+    ctx.textAlign = 'center';
+    ctx.font = '14px sans-serif';
+    ctx.fillText('Adicione medidas do palmo ou clique em "+40 Alunos" para comparar as curvas.', W / 2, H / 2 + 10);
+  }
+
+  // Legenda superior
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#dc2626';
+  ctx.fillText('■ Mulheres (Curva Normal Feminina)', pad.left, pad.top - 12);
+  ctx.fillStyle = '#1d4ed8';
+  ctx.fillText('■ Homens (Curva Normal Masculina)', pad.left + 235, pad.top - 12);
+}
+
+    /* ========================================================================
+       9. INICIALIZAÇÃO DE TODAS AS ATIVIDADES AO CARREGAR A PÁGINA
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      lgnReset();
+      tclUpdateUI();
+      icGenerate();
+      thUpdate();
+      regPresetData();
+      galtonUpdateParams();
+      bdayUpdate();
+      montyNewRound();
+      montyDrawChart();
+      glovesUpdateUI();
+    });
+  </script>
+</body>
+</html>
