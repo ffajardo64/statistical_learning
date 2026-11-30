@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panorama das 7 Dimensões por Centros Acadêmicos — Ufes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --paper: #f8fafc;
+      --ufes-navy: #003366;
+      --ufes-sky: #0284c7;
+      --rose-risk: #be123c;
+      --amber-risk: #d97706;
+      --emerald-safe: #047857;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-100 selection:text-sky-950">
+
+  <!-- Barra de Navegação -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-bold text-[#003366]">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
+        <span>OBSERVATÓRIO DE PERMANÊNCIA · 11 CENTROS ACADÊMICOS DA UFES (N = 631)</span>
+      </div>
+      <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
+        <a href="#ranking-centros" class="hover:text-[#003366] transition">1. Ranking Geral (IGV)</a>
+        <a href="#matriz-dimensoes" class="hover:text-[#003366] transition">2. Matriz D1–D7</a>
+        <a href="#perfis-criticos" class="hover:text-[#003366] transition">3. Perfis & Campi</a>
+        <a href="#tipologias" class="hover:text-[#003366] transition">4. Tipologias de Risco</a>
+      </div>
+      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm">
+        Imprimir / PDF
+      </button>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho Editorial -->
+  <header class="bg-[#003366] text-white border-b-4 border-rose-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
+        Panorama Multicampi · 4 Campi · 11 Centros de Ensino · 50 Itens em 7 Dimensões (N = 631)
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
+        Panorama das 7 Dimensões de Permanência e Evasão por Centros Acadêmicos na Ufes
+      </h1>
+      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Análise comparativa integral dos <strong>11 Centros Acadêmicos</strong> (Goiabeiras, Alegre, Maruípe e São Mateus) nas <strong>7 dimensões psicométricas (D1 a D7)</strong> e no <strong>Índice Geral de Vulnerabilidade (IGV)</strong>, evidenciando onde concentram-se os gargalos de desempenho, pressão financeira e desgaste psicoemocional.
+      </p>
+
+      <!-- Destaques Numéricos -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="bg-rose-950/50 border border-rose-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">Maior Vulnerabilidade (IGV)</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-rose-300">CCE (2,58) · CCHN (2,51)</div>
+          <div class="text-xs text-rose-100/85 mt-1">Seguidos por CCENS-Alegre (2,50) e CCJE (2,48) na escala de risco 1–5</div>
+        </div>
+        <div class="bg-sky-950/50 border border-sky-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Maior Contraste (ANOVA)</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-sky-300">D6 · Desempenho</div>
+          <div class="text-xs text-sky-100/85 mt-1">Diferença altamente significativa entre centros (<em>F</em> = 7,34; <em>p</em> &lt; 0,0001)</div>
+        </div>
+        <div class="bg-amber-950/45 border border-amber-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Picos de Risco Específico</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-amber-300">CCHN & CCAE</div>
+          <div class="text-xs text-amber-100/85 mt-1">CCHN lidera Vuln. Financeira (2,70); CCAE lidera Psicoemocional (3,41)</div>
+        </div>
+        <div class="bg-emerald-950/45 border border-emerald-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Maior Proteção Global</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-emerald-300">CE (2,30) · CEFD (2,34)</div>
+          <div class="text-xs text-emerald-100/85 mt-1">Menores índices de vulnerabilidade e maior integração acadêmica (D2 ≥ 3,90)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- SEÇÃO 1: RANKING GERAL DOS 11 CENTROS PELO IGV -->
+    <section id="ranking-centros" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">01 · Visão Sintética Multicampi (N = 631)</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Ranking dos 11 Centros Acadêmicos pelo Índice Geral de Vulnerabilidade (IGV)</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
+          Embora a média geral de vulnerabilidade (IGV) apresente relativa estabilidade entre os centros (amplitude de <strong>2,30 a 2,58</strong>; ANOVA <em>F</em> = 0,89; <em>p</em> = 0,5418), essa estabilidade esconde <strong>perfis opostos de risco</strong>: centros de Exatas sofrem com retenção/desempenho (D6), enquanto Humanas e Interior enfrentam sobrecarga financeira (D5) e psicoemocional (D7).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 h-[410px]">
+          <canvas id="allCentersIgvChart"></canvas>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3 text-xs">
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="flex items-center justify-between font-bold text-[#003366]">
+              <span>D6. Desempenho Acadêmico (F = 7,34; p &lt; 0,0001)</span>
+              <span class="bg-[#003366] text-white px-2 py-0.5 rounded">Significativo</span>
+            </div>
+            <p class="text-slate-700 mt-1 leading-relaxed">
+              É a dimensão que mais diferencia os centros da Ufes: varia de <strong>3,22 no CCE</strong> (24,3% em faixa crítica ≤ 2,5) e <strong>3,35 no CT</strong> até <strong>4,32 no CAR</strong> e <strong>4,18 no CE</strong>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="flex items-center justify-between font-bold text-amber-900">
+              <span>D4. Expectativas de Carreira (F = 2,38; p = 0,0091)</span>
+              <span class="bg-amber-600 text-white px-2 py-0.5 rounded">Significativo</span>
+            </div>
+            <p class="text-slate-700 mt-1 leading-relaxed">
+              Também apresenta variação significativa entre centros: atinge o ápice protetivo no <strong>CCS-Maruípe (4,37)</strong> e no <strong>CE (4,30)</strong>, recuando para o menor patamar no <strong>CAR (3,89)</strong>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="flex items-center justify-between font-bold text-rose-900">
+              <span>D7. Vuln. Psicoemocional & D5. Vuln. Financeira</span>
+              <span class="bg-rose-600 text-white px-2 py-0.5 rounded">Alerta Transversal</span>
+            </div>
+            <p class="text-slate-700 mt-1 leading-relaxed">
+              Transversais a toda a universidade (<em>p</em> &gt; 0,11), mas com picos locais severos: <strong>48,4% dos alunos do CCHN</strong> e <strong>52,9% do CCAE</strong> estão em nível crítico psicoemocional (D7 ≥ 3,5).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: MATRIZ COMPARATIVA COMPLETA DAS 7 DIMENSÕES -->
+    <section id="matriz-dimensoes" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-100 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">02 · Tabela Psicométrica Completa por Centro (D1 a D7)</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Escores Médios e Percentuais Críticos nos 11 Centros da Ufes</h2>
+        </div>
+        <span class="text-xs text-slate-500 mt-2 md:mt-0">D1–D4, D6: Protetivos (↑) | D5, D7, IGV: Vulnerabilidade/Risco (↓)</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+              <th class="py-2.5 px-2.5 font-bold">Pos.</th>
+              <th class="py-2.5 px-2.5 font-bold">Centro Acadêmico</th>
+              <th class="py-2.5 px-2.5 font-bold">Campus</th>
+              <th class="py-2.5 px-2.5 font-bold text-center">n</th>
+              <th class="py-2.5 px-2.5 font-bold text-center bg-slate-200/70">IGV ↓</th>
+              <th class="py-2.5 px-2.5 font-bold text-center" title="Autoeficácia Acadêmica">D1 Auto. ↑</th>
+              <th class="py-2.5 px-2.5 font-bold text-center" title="Experiências Acadêmicas">D2 Exp. ↑</th>
+              <th class="py-2.5 px-2.5 font-bold text-center" title="Adaptabilidade de Carreira">D3 Adap. ↑</th>
+              <th class="py-2.5 px-2.5 font-bold text-center" title="Expectativas de Carreira">D4 Expec. ↑</th>
+              <th class="py-2.5 px-2.5 font-bold text-center" title="Vulnerabilidade Financeira">D5 Fin. ↓</th>
+              <th class="py-2.5 px-2.5 font-bold text-center" title="Desempenho Acadêmico">D6 Des. ↑</th>
+              <th class="py-2.5 px-2.5 font-bold text-center" title="Vulnerabilidade Psicoemocional">D7 Psic. ↓</th>
+              <th class="py-2.5 px-2.5 font-bold text-center">% Crít. D7</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr class="bg-sky-50/45">
+              <td class="py-2 px-2.5 font-bold text-[#003366]">1º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CCE — Ciências Exatas</td>
+              <td class="py-2 px-2.5">Goiabeiras</td>
+              <td class="py-2 px-2.5 text-center">37</td>
+              <td class="py-2 px-2.5 text-center font-bold text-[#003366] bg-sky-100/50">2,58</td>
+              <td class="py-2 px-2.5 text-center">3,15</td>
+              <td class="py-2 px-2.5 text-center font-bold text-rose-700">3,39</td>
+              <td class="py-2 px-2.5 text-center">3,76</td>
+              <td class="py-2 px-2.5 text-center">4,07</td>
+              <td class="py-2 px-2.5 text-center">2,41</td>
+              <td class="py-2 px-2.5 text-center font-bold text-rose-700">3,22</td>
+              <td class="py-2 px-2.5 text-center">3,22</td>
+              <td class="py-2 px-2.5 text-center font-semibold text-rose-700">45,9%</td>
+            </tr>
+            <tr class="bg-rose-50/45">
+              <td class="py-2 px-2.5 font-bold text-rose-800">2º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CCHN — Ciências Humanas e Naturais</td>
+              <td class="py-2 px-2.5">Goiabeiras</td>
+              <td class="py-2 px-2.5 text-center">93</td>
+              <td class="py-2 px-2.5 text-center font-bold text-rose-800 bg-rose-100/50">2,51</td>
+              <td class="py-2 px-2.5 text-center">3,22</td>
+              <td class="py-2 px-2.5 text-center">3,65</td>
+              <td class="py-2 px-2.5 text-center font-semibold text-amber-800">3,64</td>
+              <td class="py-2 px-2.5 text-center">4,05</td>
+              <td class="py-2 px-2.5 text-center font-bold text-amber-800">2,70</td>
+              <td class="py-2 px-2.5 text-center">3,97</td>
+              <td class="py-2 px-2.5 text-center font-bold text-rose-700">3,40</td>
+              <td class="py-2 px-2.5 text-center font-bold text-rose-700">48,4%</td>
+            </tr>
+            <tr class="bg-amber-50/35">
+              <td class="py-2 px-2.5 font-bold text-amber-800">3º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CCENS — Exatas, Naturais e Saúde</td>
+              <td class="py-2 px-2.5">Alegre</td>
+              <td class="py-2 px-2.5 text-center">52</td>
+              <td class="py-2 px-2.5 text-center font-bold text-amber-800 bg-amber-100/40">2,50</td>
+              <td class="py-2 px-2.5 text-center">3,15</td>
+              <td class="py-2 px-2.5 text-center">3,54</td>
+              <td class="py-2 px-2.5 text-center">3,71</td>
+              <td class="py-2 px-2.5 text-center">4,20</td>
+              <td class="py-2 px-2.5 text-center">2,40</td>
+              <td class="py-2 px-2.5 text-center font-semibold text-rose-700">3,48</td>
+              <td class="py-2 px-2.5 text-center">3,17</td>
+              <td class="py-2 px-2.5 text-center">28,8%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-2.5 font-bold text-slate-600">4º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CCJE — Ciências Jurídicas e Econômicas</td>
+              <td class="py-2 px-2.5">Goiabeiras</td>
+              <td class="py-2 px-2.5 text-center">139</td>
+              <td class="py-2 px-2.5 text-center font-bold bg-slate-50">2,48</td>
+              <td class="py-2 px-2.5 text-center font-semibold text-amber-800">3,13</td>
+              <td class="py-2 px-2.5 text-center">3,60</td>
+              <td class="py-2 px-2.5 text-center">3,69</td>
+              <td class="py-2 px-2.5 text-center">4,11</td>
+              <td class="py-2 px-2.5 text-center">2,48</td>
+              <td class="py-2 px-2.5 text-center">3,70</td>
+              <td class="py-2 px-2.5 text-center">3,14</td>
+              <td class="py-2 px-2.5 text-center">38,1%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-2.5 font-bold text-slate-600">5º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CEUNES — Norte do Espírito Santo</td>
+              <td class="py-2 px-2.5">São Mateus</td>
+              <td class="py-2 px-2.5 text-center">47</td>
+              <td class="py-2 px-2.5 text-center font-bold bg-slate-50">2,47</td>
+              <td class="py-2 px-2.5 text-center">3,15</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-semibold">3,83</td>
+              <td class="py-2 px-2.5 text-center">3,81</td>
+              <td class="py-2 px-2.5 text-center">4,21</td>
+              <td class="py-2 px-2.5 text-center font-bold text-amber-800">2,64</td>
+              <td class="py-2 px-2.5 text-center">3,61</td>
+              <td class="py-2 px-2.5 text-center">3,26</td>
+              <td class="py-2 px-2.5 text-center">36,2%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-2.5 font-bold text-slate-600">6º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CCAE — Ciências Agrárias e Engenharias</td>
+              <td class="py-2 px-2.5">Alegre</td>
+              <td class="py-2 px-2.5 text-center">17</td>
+              <td class="py-2 px-2.5 text-center font-bold bg-slate-50">2,46</td>
+              <td class="py-2 px-2.5 text-center">3,24</td>
+              <td class="py-2 px-2.5 text-center">3,65</td>
+              <td class="py-2 px-2.5 text-center">3,80</td>
+              <td class="py-2 px-2.5 text-center">4,15</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700">2,23</td>
+              <td class="py-2 px-2.5 text-center">3,57</td>
+              <td class="py-2 px-2.5 text-center font-bold text-rose-700">3,41</td>
+              <td class="py-2 px-2.5 text-center font-bold text-rose-700">52,9%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-2.5 font-bold text-slate-600">7º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CT — Centro Tecnológico</td>
+              <td class="py-2 px-2.5">Goiabeiras</td>
+              <td class="py-2 px-2.5 text-center">64</td>
+              <td class="py-2 px-2.5 text-center font-bold bg-slate-50">2,44</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-semibold">3,36</td>
+              <td class="py-2 px-2.5 text-center">3,51</td>
+              <td class="py-2 px-2.5 text-center">3,73</td>
+              <td class="py-2 px-2.5 text-center">4,26</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-semibold">2,21</td>
+              <td class="py-2 px-2.5 text-center font-semibold text-rose-700">3,35</td>
+              <td class="py-2 px-2.5 text-center">3,09</td>
+              <td class="py-2 px-2.5 text-center">37,5%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-2.5 font-bold text-slate-600">8º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CCS — Ciências da Saúde</td>
+              <td class="py-2 px-2.5">Maruípe</td>
+              <td class="py-2 px-2.5 text-center">70</td>
+              <td class="py-2 px-2.5 text-center font-bold bg-slate-50">2,38</td>
+              <td class="py-2 px-2.5 text-center">3,32</td>
+              <td class="py-2 px-2.5 text-center">3,72</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">3,91</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">4,37</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700">2,26</td>
+              <td class="py-2 px-2.5 text-center">3,58</td>
+              <td class="py-2 px-2.5 text-center">3,29</td>
+              <td class="py-2 px-2.5 text-center">40,0%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-2.5 font-bold text-slate-600">9º</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-900">CAR — Centro de Artes</td>
+              <td class="py-2 px-2.5">Goiabeiras</td>
+              <td class="py-2 px-2.5 text-center">66</td>
+              <td class="py-2 px-2.5 text-center font-bold bg-slate-50">2,35</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-semibold">3,36</td>
+              <td class="py-2 px-2.5 text-center">3,75</td>
+              <td class="py-2 px-2.5 text-center">3,66</td>
+              <td class="py-2 px-2.5 text-center font-bold text-amber-800">3,89</td>
+              <td class="py-2 px-2.5 text-center">2,42</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">4,32</td>
+              <td class="py-2 px-2.5 text-center">3,01</td>
+              <td class="py-2 px-2.5 text-center">33,3%</td>
+            </tr>
+            <tr class="bg-emerald-50/40">
+              <td class="py-2 px-2.5 font-bold text-emerald-800">10º</td>
+              <td class="py-2 px-2.5 font-semibold text-emerald-950">CEFD — Educação Física e Desportos</td>
+              <td class="py-2 px-2.5">Goiabeiras</td>
+              <td class="py-2 px-2.5 text-center">17</td>
+              <td class="py-2 px-2.5 text-center font-bold text-emerald-700 bg-emerald-100/40">2,34</td>
+              <td class="py-2 px-2.5 text-center font-semibold text-amber-800">3,10</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">3,91</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-semibold">3,90</td>
+              <td class="py-2 px-2.5 text-center">4,25</td>
+              <td class="py-2 px-2.5 text-center">2,36</td>
+              <td class="py-2 px-2.5 text-center">3,75</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">2,96</td>
+              <td class="py-2 px-2.5 text-center">29,4%</td>
+            </tr>
+            <tr class="bg-emerald-50/40">
+              <td class="py-2 px-2.5 font-bold text-emerald-800">11º</td>
+              <td class="py-2 px-2.5 font-semibold text-emerald-950">CE — Centro de Educação</td>
+              <td class="py-2 px-2.5">Goiabeiras</td>
+              <td class="py-2 px-2.5 text-center">29</td>
+              <td class="py-2 px-2.5 text-center font-bold text-emerald-700 bg-emerald-100/40">2,30</td>
+              <td class="py-2 px-2.5 text-center">3,33</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">3,90</td>
+              <td class="py-2 px-2.5 text-center">3,75</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-semibold">4,30</td>
+              <td class="py-2 px-2.5 text-center font-semibold text-amber-800">2,57</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-semibold">4,18</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">2,97</td>
+              <td class="py-2 px-2.5 text-center text-emerald-700 font-bold">24,1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: ASSINATURA MULTIDIMENSIONAL DOS CENTROS & PANORAMA POR CAMPUS -->
+    <section id="perfis-criticos" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">03 · Assinatura Dimensional & Comparação Multicampi</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Perfis Contrastantes dos Centros e Síntese dos 4 Campi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 h-80">
+          <canvas id="radarProfilesChart"></canvas>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Síntese Consolidada por Campus Universitário</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50">
+              <div class="flex justify-between font-bold text-amber-950">
+                <span>Campus Alegre (n = 69)</span>
+                <span>IGV: 2,49</span>
+              </div>
+              <p class="text-slate-600 mt-1">Maior IGV médio entre os campi. Combina baixo desempenho no CCENS (D6 = 3,48) e alto desgaste psicoemocional no CCAE (D7 = 3,41).</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-sky-200 bg-sky-50/50">
+              <div class="flex justify-between font-bold text-[#003366]">
+                <span>Campus São Mateus (n = 47)</span>
+                <span>IGV: 2,47</span>
+              </div>
+              <p class="text-slate-600 mt-1">Segunda maior vulnerabilidade financeira da Ufes (D5 = 2,64; 21,3% críticos), compensada por forte integração acadêmica (D2 = 3,83).</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Campus Goiabeiras (n = 445)</span>
+                <span>IGV: 2,45</span>
+              </div>
+              <p class="text-slate-600 mt-1">Maior heterogeneidade interna: abriga tanto os centros mais vulneráveis (CCE 2,58; CCHN 2,51) quanto os mais protegidos (CE 2,30; CEFD 2,34).</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
+              <div class="flex justify-between font-bold text-emerald-950">
+                <span>Campus Maruípe (n = 70)</span>
+                <span>IGV: 2,38</span>
+              </div>
+              <p class="text-slate-600 mt-1">Menor IGV entre os campi, impulsionado pelas maiores expectativas (D4 = 4,37) e adaptabilidade de carreira (D3 = 3,91), mas exige atenção em D7 (3,29).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: TIPOLOGIAS DE VULNERABILIDADE PARA GESTÃO -->
+    <section id="tipologias" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">04 · Diagnóstico Estratégico para Políticas de Permanência</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Quatro Tipologias de Vulnerabilidade nos Centros da Ufes</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="p-4 rounded-xl border-t-4 border-[#003366] bg-slate-50">
+          <div class="font-bold text-[#003366] text-sm mb-1">1. Gargalo Acadêmico-Pedagógico</div>
+          <div class="font-semibold text-slate-800 mb-2">CCE · CT · CCENS</div>
+          <p class="text-slate-600 leading-relaxed">
+            Baixa vulnerabilidade financeira, mas forte queda em <strong>Desempenho Acadêmico (D6: 3,22–3,48)</strong> e <strong>Experiências Acadêmicas (D2: 3,39–3,54)</strong>. Requer tutoria em disciplinas básicas, monitoria ativa e acolhimento docente.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border-t-4 border-rose-600 bg-rose-50/40">
+          <div class="font-bold text-rose-900 text-sm mb-1">2. Dupla Sobrecarga (Social + Mental)</div>
+          <div class="font-semibold text-slate-800 mb-2">CCHN · CEUNES · CCJE</div>
+          <p class="text-slate-600 leading-relaxed">
+            Convergência entre <strong>Vulnerabilidade Financeira (D5: 2,48–2,70)</strong> e <strong>Desgaste Psicoemocional (D7: 3,14–3,40)</strong>. Demanda ampliação de auxílios permanência, transporte/alimentação e suporte psicossocial contínuo.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border-t-4 border-amber-600 bg-amber-50/40">
+          <div class="font-bold text-amber-900 text-sm mb-1">3. Pressão de Carreira ou Carga Horária</div>
+          <div class="font-semibold text-slate-800 mb-2">CAR · CCS · CCAE</div>
+          <p class="text-slate-600 leading-relaxed">
+            No <strong>CAR</strong>, o excelente desempenho (D6 = 4,32) contrasta com insegurança sobre o mercado (D4 = 3,89). Já no <strong>CCS</strong> e <strong>CCAE</strong>, a alta exigência curricular eleva o desgaste psicoemocional (D7: 3,29–3,41).
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border-t-4 border-emerald-600 bg-emerald-50/40">
+          <div class="font-bold text-emerald-900 text-sm mb-1">4. Alta Coesão e Proteção Institucional</div>
+          <div class="font-semibold text-slate-800 mb-2">CE · CEFD</div>
+          <p class="text-slate-600 leading-relaxed">
+            Referência positiva em <strong>Experiências Acadêmicas (D2 ≥ 3,90)</strong>, desempenho (D6: 3,75–4,18) e menor vulnerabilidade psicoemocional (D7 ≤ 2,97), exigindo apenas acompanhamento socioeconômico focalizado no CE (D5 = 2,57).
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    Fonte: <code>dataset_final20261103.csv</code> · Análise psicométrica das 7 dimensões (50 itens, N = 631 estudantes nos 11 Centros Acadêmicos da Ufes).
+  </footer>
+
+  <script>
+    // 1. Gráfico de Barras Horizontais — IGV nos 11 Centros
+    new Chart(document.getElementById('allCentersIgvChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          '1º CCE · Goiabeiras (n=37)',
+          '2º CCHN · Goiabeiras (n=93)',
+          '3º CCENS · Alegre (n=52)',
+          '4º CCJE · Goiabeiras (n=139)',
+          '5º CEUNES · São Mateus (n=47)',
+          '6º CCAE · Alegre (n=17)',
+          '7º CT · Goiabeiras (n=64)',
+          '8º CCS · Maruípe (n=70)',
+          '9º CAR · Goiabeiras (n=66)',
+          '10º CEFD · Goiabeiras (n=17)',
+          '11º CE · Goiabeiras (n=29)'
+        ],
+        datasets: [{
+          label: 'Índice Geral de Vulnerabilidade (IGV, 1–5)',
+          data: [2.58, 2.51, 2.50, 2.48, 2.47, 2.46, 2.44, 2.38, 2.35, 2.34, 2.30],
+          backgroundColor: [
+            '#003366', '#be123c', '#d97706', '#0284c7', '#475569',
+            '#64748b', '#64748b', '#0d9488', '#0d9488', '#059669', '#10b981'
+          ],
+          borderRadius: 5
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            min: 2.1,
+            max: 2.7,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'Índice Geral de Vulnerabilidade — IGV (Escala 1 a 5)', font: { size: 11 } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+
+    // 2. Gráfico Radar — Assinatura Multidimensional de 4 Perfis Emblemáticos
+    new Chart(document.getElementById('radarProfilesChart'), {
+      type: 'radar',
+      data: {
+        labels: [
+          'D1. Autoeficácia ↑',
+          'D2. Exp. Acadêmicas ↑',
+          'D3. Adapt. Carreira ↑',
+          'D4. Expec. Carreira ↑',
+          'D5. Vuln. Financeira ↓',
+          'D6. Desempenho ↑',
+          'D7. Vuln. Psicoemoc. ↓'
+        ],
+        datasets: [
+          {
+            label: 'CCE (Gargalo Desempenho)',
+            data: [3.15, 3.39, 3.76, 4.07, 2.41, 3.22, 3.22],
+            borderColor: '#003366',
+            backgroundColor: 'rgba(0, 51, 102, 0.12)',
+            borderWidth: 2
+          },
+          {
+            label: 'CCHN (Sobrecarga Fin./Mental)',
+            data: [3.22, 3.65, 3.64, 4.05, 2.70, 3.97, 3.40],
+            borderColor: '#be123c',
+            backgroundColor: 'rgba(190, 18, 60, 0.12)',
+            borderWidth: 2
+          },
+          {
+            label: 'CCS-Maruípe (Alta Carreira)',
+            data: [3.32, 3.72, 3.91, 4.37, 2.26, 3.58, 3.29],
+            borderColor: '#0284c7',
+            backgroundColor: 'rgba(2, 132, 199, 0.10)',
+            borderWidth: 2
+          },
+          {
+            label: 'CE (Maior Proteção Global)',
+            data: [3.33, 3.90, 3.75, 4.30, 2.57, 4.18, 2.97],
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5, 150, 105, 0.12)',
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 2.0,
+            max: 4.5,
+            ticks: { stepSize: 0.5, font: { size: 9 } },
+            pointLabels: { font: { size: 10.5, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10.5 } } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
