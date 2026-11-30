@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carreira, Finanças, Desempenho e Saúde Mental por Centro — Ufes (N = 631)</title>
+  <title>Carreira, Finanças, Desempenho e Vulnerabilidade Psicoemocional por Centro — Ufes (N = 631)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,11 +42,11 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
       <div class="flex items-center gap-2 font-bold text-[#003366]">
         <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
-        <span>DIMENSÕES DE PERMANÊNCIA & SAÚDE MENTAL · UFES</span>
+        <span>DIMENSÕES DE PERMANÊNCIA & PSICOEMOCIONAL · UFES</span>
       </div>
       <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
         <a href="#dimensoes" class="hover:text-[#003366] transition">1. As 5 Dimensões</a>
-        <a href="#influencia" class="hover:text-[#003366] transition">2. Influência na Saúde Mental</a>
+        <a href="#influencia" class="hover:text-[#003366] transition">2. Influência no Psicoemocional</a>
         <a href="#centros" class="hover:text-[#003366] transition">3. Resultados por Centro</a>
         <a href="#tabela" class="hover:text-[#003366] transition">4. Matriz Completa</a>
       </div>
@@ -63,10 +63,10 @@
         Modelagem Multivariada & Análise por Centro · dataset_final20261103.csv (N = 631)
       </div>
       <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
-        Carreira, Finanças e Desempenho: O que Mais Impacta a Saúde Mental na Ufes?
+        Carreira, Finanças e Desempenho: O que mais impacta a vulnerabilidade psicoemocional na Ufes?
       </h1>
       <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
-        Análise psicométrica e regressão linear múltipla (<em>R²</em> = 32,5%; <em>p</em> &lt; 0,0001) avaliando como <strong>Adaptabilidade de Carreira</strong>, <strong>Expectativas de Carreira</strong>, <strong>Motivos Financeiros</strong> e <strong>Desempenho Acadêmico</strong> se relacionam com o desgaste emocional nos <strong>11 Centros Acadêmicos</strong> da Ufes.
+        Análise psicométrica e regressão linear múltipla (<em>R²</em> = 32,5%; <em>p</em> &lt; 0,0001) avaliando como <strong>Adaptabilidade de Carreira</strong>, <strong>Expectativas de Carreira</strong>, <strong>Vulnerabilidade Financeira</strong> e <strong>Desempenho Acadêmico</strong> se relacionam com o desgaste emocional nos <strong>11 Centros Acadêmicos</strong> da Ufes.
       </p>
 
       <!-- KPIs Principais -->
@@ -74,7 +74,7 @@
         <div class="bg-white/10 border border-white/15 rounded-xl p-4">
           <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Variância Explicada (OLS)</div>
           <div class="text-3xl font-bold mt-1 serif">32,5%</div>
-          <div class="text-xs text-sky-100/80 mt-1">Da variabilidade na Saúde Mental explicada pelas 4 dimensões</div>
+          <div class="text-xs text-sky-100/80 mt-1">Da variabilidade na Vulnerabilidade Psicoemocional explicada pelas 4 dimensões</div>
         </div>
         <div class="bg-rose-950/50 border border-rose-400/30 rounded-xl p-4">
           <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">1º Preditor: Desempenho</div>
@@ -103,7 +103,7 @@
         <span class="text-xs font-bold uppercase tracking-widest text-sky-700">01 · Estrutura Psicométrica (Escala 1 a 5 · N = 631)</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Composição e Consistência Interna (Alfa de Cronbach) das Dimensões</h2>
         <p class="text-sm text-slate-600 mt-1">
-          Dimensões protetivas (<strong>Adaptabilidade</strong>, <strong>Expectativas</strong> e <strong>Desempenho</strong>) têm polaridade positiva (5 = melhor condição), enquanto <strong>Motivos Financeiros</strong> e <strong>Saúde Mental</strong> medem intensidade de vulnerabilidade/risco (5 = maior desgaste).
+          Dimensões protetivas (<strong>Adaptabilidade</strong>, <strong>Expectativas</strong> e <strong>Desempenho</strong>) têm polaridade positiva (5 = melhor condição), enquanto <strong>Vulnerabilidade Financeira</strong> e <strong>Vulnerabilidade Psicoemocional</strong> medem intensidade de vulnerabilidade/risco (5 = maior desgaste).
         </p>
       </div>
 
@@ -169,7 +169,7 @@
               <span>RISCO MATERIAL</span>
               <span>α = 0,862</span>
             </div>
-            <h3 class="text-base font-bold text-slate-900">Motivos Financeiros</h3>
+            <h3 class="text-base font-bold text-slate-900">Vulnerabilidade Financeira</h3>
             <div class="text-2xl font-bold text-amber-700 mt-2 serif">2,47 <span class="text-xs font-normal text-slate-500">(DP 1,10)</span></div>
             <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
               <strong>6 itens:</strong> Dificuldade para alimentação (Q4), instabilidade financeira (Q11 inv.), falta de recursos para materiais (Q16), custo de transporte (Q20), ideação de abandono financeiro (Q27) e risco à permanência (Q37).
@@ -187,7 +187,7 @@
               <span>DESFECHO / RISCO</span>
               <span>α = 0,811</span>
             </div>
-            <h3 class="text-base font-bold text-slate-900">Saúde Mental (Sobrecarga)</h3>
+            <h3 class="text-base font-bold text-slate-900">Sobrecarga Emocional</h3>
             <div class="text-2xl font-bold text-rose-700 mt-2 serif">3,28 <span class="text-xs font-normal text-slate-500">(DP 1,10)</span></div>
             <p class="text-[11px] text-slate-600 mt-2 leading-relaxed">
               <strong>4 itens:</strong> Ansiedade que dificulta concentração (Q31), cansaço extremo prejudicando desempenho (Q38), sobrecarga com demandas acadêmicas (Q44) e problemas emocionais afetando o curso (Q45).
@@ -200,13 +200,13 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 2: INFLUÊNCIA NA SAÚDE MENTAL (CORRELAÇÃO E REGRESSÃO) -->
+    <!-- SEÇÃO 2: INFLUÊNCIA NA Vulnerabilidade Psicoemocional (CORRELAÇÃO E REGRESSÃO) -->
     <section id="influencia" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
       <div class="border-b border-slate-100 pb-4 mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-rose-700">02 · Análise de Influência Estatística (Correlação Bivariada & Regressão Múltipla OLS)</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Como Cada Dimensão Influencia a Saúde Mental dos Estudantes</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Como cada dimensão influencia a parte psicoemocional dos estudantes</h2>
         <p class="text-sm text-slate-600 mt-1 max-w-4xl">
-          Isoladamente, todas as quatro dimensões apresentam correlação altamente significativa com o desgaste emocional (<em>p</em> &lt; 10⁻¹³). Quando analisadas em conjunto na regressão múltipla, <strong>Desempenho Acadêmico</strong>, <strong>Motivos Financeiros</strong> e <strong>Expectativas de Carreira</strong> mantêm efeito direto independente, enquanto <strong>Adaptabilidade de Carreira</strong> atua indiretamente via Expectativas (<em>r</em> = 0,553) e Desempenho (<em>r</em> = 0,369).
+          Isoladamente, todas as quatro dimensões apresentam correlação altamente significativa com o desgaste emocional (<em>p</em> &lt; 10⁻¹³). Quando analisadas em conjunto na regressão múltipla, <strong>Desempenho Acadêmico</strong>, <strong>Vulnerabilidade Financeira</strong> e <strong>Expectativas de Carreira</strong> mantêm efeito direto independente, enquanto <strong>Adaptabilidade de Carreira</strong> atua indiretamente via Expectativas (<em>r</em> = 0,553) e Desempenho (<em>r</em> = 0,369).
         </p>
       </div>
 
@@ -218,17 +218,17 @@
         <div class="lg:col-span-5 space-y-3 text-xs">
           <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
             <div class="flex justify-between font-bold text-indigo-900 uppercase">
-              <span>1. Desempenho Acadêmico (Principal Vetor)</span>
+              <span>1. Desempenho Acadêmico <br>(Principal Vetor)</span>
               <span>β = -0,381 (p &lt; 0,0001)</span>
             </div>
             <p class="text-slate-700 mt-1 leading-relaxed">
-              É o fator mais fortemente associado à Saúde Mental (<em>r</em> = -0,452). A cada 1 ponto de queda no desempenho percebido, o escore de sofrimento/sobrecarga emocional sobe <strong>0,38 ponto</strong> na escala de 1 a 5.
+              É o fator mais fortemente associado à Vulnerabilidade Psicoemocional (<em>r</em> = -0,452). A cada 1 ponto de queda no desempenho percebido, o escore de sofrimento/sobrecarga emocional sobe <strong>0,38 ponto</strong> na escala de 1 a 5.
             </p>
           </div>
 
           <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
             <div class="flex justify-between font-bold text-amber-900 uppercase">
-              <span>2. Motivos Financeiros (Pressão Direta)</span>
+              <span>2. Vulnerabilidade Financeira<br> (Pressão Direta)</span>
               <span>β = +0,275 (p &lt; 0,0001)</span>
             </div>
             <p class="text-slate-700 mt-1 leading-relaxed">
@@ -252,7 +252,7 @@
               <span>r = -0,298 | β = -0,095 (n.s.)</span>
             </div>
             <p class="text-slate-700 mt-1 leading-relaxed">
-              Correlaciona-se fortemente com Expectativas (<em>r</em> = 0,553) e Desempenho (<em>r</em> = 0,369). Na regressão conjunta, seu efeito protetor sobre a saúde mental é absorvido por essas duas vias (<em>p</em> = 0,186).
+              Correlaciona-se fortemente com Expectativas (<em>r</em> = 0,553) e Desempenho (<em>r</em> = 0,369). Na regressão conjunta, seu efeito protetor sobre a vulnerabilidade psicoemocional é absorvido por essas duas vias (<em>p</em> = 0,186).
             </p>
           </div>
         </div>
@@ -293,7 +293,7 @@
     <section id="tabela" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
       <div class="border-b border-slate-100 pb-4 mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-slate-600">04 · Síntese Numérica Completa</span>
-        <h2 class="text-2xl font-bold text-slate-900 mt-1">Tabela Comparativa por Centro Acadêmico (Ordenada por Saúde Mental)</h2>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Tabela Comparativa por Centro Acadêmico (Ordenada por Vulnerabilidade Psicoemocional)</h2>
       </div>
 
       <div class="overflow-x-auto">
@@ -305,9 +305,9 @@
               <th class="py-3 px-3 font-bold text-center text-emerald-800">Adaptabilidade Carreira (1–5)</th>
               <th class="py-3 px-3 font-bold text-center text-sky-900">Expectativas Carreira (1–5)</th>
               <th class="py-3 px-3 font-bold text-center text-indigo-900">Desempenho Acadêmico (1–5)</th>
-              <th class="py-3 px-3 font-bold text-center text-amber-800">Motivos Financeiros (1–5)</th>
-              <th class="py-3 px-3 font-bold text-center text-rose-800">Saúde Mental Risco (1–5)</th>
-              <th class="py-3 px-3 font-bold text-center">Saúde Mental Crítica (≥3,5)</th>
+              <th class="py-3 px-3 font-bold text-center text-amber-800">Vulnerabilidade Financeira (1–5)</th>
+              <th class="py-3 px-3 font-bold text-center text-rose-800">Vulnerabilidade Psicoemocional<br> Risco (1–5)</th>
+              <th class="py-3 px-3 font-bold text-center">Vulnerabilidade Psicoemocional <br>Crítica (≥3,5)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-700">
@@ -443,7 +443,7 @@
   </footer>
 
   <script>
-    // 1. Gráfico de Correlação e Coeficientes de Regressão com Saúde Mental
+    // 1. Gráfico de Correlação e Coeficientes de Regressão com Vulnerabilidade Psicoemocional
     new Chart(document.getElementById('influenceChart'), {
       type: 'bar',
       data: {
@@ -477,7 +477,7 @@
             min: -0.55,
             max: 0.50,
             grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Magnitude da Associação com Risco de Saúde Mental (< 0 Protege | > 0 Agrava)', font: { size: 11 } }
+            title: { display: true, text: 'Magnitude da Associação com Risco de Vulnerabilidade Psicoemocional (< 0 Protege | > 0 Agrava)', font: { size: 11 } }
           },
           y: {
             grid: { display: false },
@@ -524,7 +524,7 @@
             borderRadius: 3
           },
           {
-            label: 'Saúde Mental (Risco)',
+            label: 'Vulnerabilidade Psicoemocional (Risco)',
             data: [3.55, 3.49, 3.47, 3.37, 3.33, 3.22, 3.15, 3.14, 3.14, 3.13, 2.87],
             backgroundColor: '#be123c',
             borderRadius: 3
