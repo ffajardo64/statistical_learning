@@ -1658,6 +1658,11 @@
         fb.className = 'feedback-box incorrect';
         fb.innerHTML = '<strong>Não exatamente.</strong> ' + quizExplanations[activityKey].no;
       }
+
+      // Re-renderiza o LaTeX dentro da caixa de feedback recém-exibida
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([fb]);
+  }
     }
 
     /* ========================================================================
