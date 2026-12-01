@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfis de Alunos com Alta Chance de Evasão por Centro e Curso — Ufes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --paper: #f8fafc;
+      --ufes-navy: #003366;
+      --rose-risk: #be123c;
+      --amber-risk: #d97706;
+      --emerald-pro: #047857;
+      --sky-pro: #0284c7;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      section { break-inside: avoid; }
+    }
+  </style>
+  <!-- Configuração para aceitar $...$ e $$...$$ -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <!-- Carregamento seguro via HTTPS da versão atual (MathJax 3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="antialiased selection:bg-rose-100 selection:text-rose-950">
+
+  <!-- Barra de Navegação -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-bold text-[#003366]">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-700 inline-block"></span>
+        <span>RADAR DE EVASÃO · PERFIS DE ALTO RISCO POR CENTRO E CURSO NA UFES</span>
+      </div>
+      <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
+        <a href="#assinatura-alto-risco" class="hover:text-[#003366] transition">1. Retrato Geral</a>
+        <a href="#perfis-centros" class="hover:text-[#003366] transition">2. Perfis por Centro</a>
+        <a href="#perfis-cursos" class="hover:text-[#003366] transition">3. Perfis por Curso</a>
+        <a href="#arquetipos-acao" class="hover:text-[#003366] transition">4. Arquétipos & Ação</a>
+      </div>
+      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm">
+        Imprimir / PDF
+      </button>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho Editorial -->
+  <header class="bg-[#003366] text-white border-b-4 border-rose-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-rose-200 text-xs font-semibold uppercase tracking-wider mb-4">
+        Segmentação de Risco Crítico (IRAE ≥ 3,00) · Base Multicampi Ufes (N = 631 · 138 Alunos em Alto Risco)
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
+        Perfil dos Alunos com Alta Chance de Evasão por Centro de Ensino e Curso
+      </h1>
+      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Diagnóstico multidimensional do segmento de <strong>alta propensão ao abandono</strong> ($\text{IRAE} \ge 3,00$, correspondente a $21,9\%$ dos respondentes válidos), revelando como os gatilhos de evasão mudam de natureza entre os <strong>11 Centros Acadêmicos</strong> e os <strong>Cursos de Graduação</strong> da Ufes.
+      </p>
+
+      <!-- 4 KPIs de Destaque -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="bg-rose-950/55 border border-rose-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">Grupo de Alto Risco (IRAE ≥ 3,0)</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-rose-300">21,9% (138 alunos)</div>
+          <div class="text-xs text-rose-100/85 mt-1">IRAE médio de 3,64 (vs. 1,77 nos demais); desmotivação (P26 = 4,10) lidera</div>
+        </div>
+        <div class="bg-amber-950/50 border border-amber-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Centros com Maior Prevalência</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-amber-300">CCAE · CEUNES · CAR</div>
+          <div class="text-xs text-amber-100/85 mt-1">CCAE (29,4%), CEUNES (27,7%), CAR (27,3%) e CCENS (25,0%) lideram % em alto risco</div>
+        </div>
+        <div class="bg-violet-950/50 border border-violet-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-violet-200 font-semibold">Cursos com 50% em Alto Risco</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-violet-300">4 Cursos no Topo</div>
+          <div class="text-xs text-violet-100/85 mt-1">C. Sociais Lic., Farmácia, Artes Plásticas e Terapia Ocupacional (50% cada; n ≥ 5)</div>
+        </div>
+        <div class="bg-sky-950/50 border border-sky-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Perfil Sociodemográfico</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-sky-300">63,0% PPI · 39,1% Auxílio</div>
+          <div class="text-xs text-sky-100/85 mt-1">Pretos/Pardos (63,0% vs. 53,6%) e beneficiários de assistência (39,1% vs. 27,6%)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- SEÇÃO 1: ASSINATURA MULTIDIMENSIONAL DO ALUNO EM ALTO RISCO -->
+    <section id="assinatura-alto-risco" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">01 · Assinatura Latente e Sociodemográfica ($n = 138$ vs. $n = 493$)</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">O Que Caracteriza o Estudante com Alta Chance de Evasão na Ufes?</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
+          Ao contrastar os <strong>138 estudantes em alto risco ($\text{IRAE} \ge 3,00$)</strong> com os <strong>493 estudantes de risco baixo/moderado ($\text{IRAE} &lt; 3,00$)</strong>, identifica-se um colapso simultâneo de <strong>pertencimento ($D2: 2,81 \text{ vs. } 3,87$)</strong> e <strong>perspectiva profissional ($D4: 3,16 \text{ vs. } 4,13$)</strong> combinado a uma explosão de <strong>esgotamento psicoemocional ($D7: 4,14 \text{ vs. } 3,04$)</strong> e <strong>pressão financeira ($D5: 3,26 \text{ vs. } 2,23$)</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 h-80">
+          <canvas id="profileComparisonChart"></canvas>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-rose-50/75 border border-rose-200">
+              <div class="font-bold text-rose-950 text-sm">Desmotivação & Dúvida Vocacional</div>
+              <p class="text-slate-700 mt-1 leading-relaxed">
+                No grupo de alto risco, <strong>P26 (Desmotivação com a rotina)</strong> atinge média <strong>4,10</strong> (vs. 2,45) e <strong>P23 (Dúvida sobre o curso escolhido)</strong> chega a <strong>3,60</strong> (vs. 1,77).
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/75 border border-amber-200">
+              <div class="font-bold text-amber-950 text-sm">Recorte Racial & Assistência</div>
+              <p class="text-slate-700 mt-1 leading-relaxed">
+                Estudantes <strong>Pretos/Pardos</strong> representam <strong>63,0%</strong> do grupo de alto risco (vs. 53,6% nos demais). Além disso, <strong>39,1%</strong> já recebem assistência estudantil (vs. 27,6%), sinalizando que o auxílio atual é insuficiente frente ao custo de vida.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-[#003366] text-sm mb-1">A Divisão Entre Trabalhadores e Não-Trabalhadores</div>
+            <p class="text-slate-700 leading-relaxed">
+              Curiosamente, a proporção geral de estudantes que trabalham é similar entre os grupos (<strong>40,9%</strong> no alto risco vs. <strong>42,3%</strong> nos demais), mas varia drasticamente por centro: enquanto nos centros de Goiabeiras (<strong>CCJE 64,3%, CCE 55,6%, CCHN 54,5%</strong>) o alto risco atinge majoritariamente o estudante-trabalhador, nos campi do interior (<strong>CCAE 0%, CCS 9,1%, CEUNES 15,4%</strong>) a evasão ameaça estudantes em dedicação exclusiva que sofrem com deslocamento, moradia e isolamento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: ANÁLISE POR CENTRO DE ENSINO -->
+    <section id="perfis-centros" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">02 · Desagregação Institucional · Os 11 Centros de Ensino</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Proporção e Perfil dos Alunos com Alta Chance de Evasão por Centro</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
+          Enquanto o <strong>CEFD</strong> apresenta apenas <strong>5,9%</strong> de alunos em alto risco, quatro centros superam a marca de 1 em cada 4 estudantes em risco crítico: <strong>CCAE (29,4%)</strong>, <strong>CEUNES (27,7%)</strong>, <strong>CAR (27,3%)</strong> e <strong>CCENS (25,0%)</strong>. Em volume absoluto de alunos críticos na amostra, destacam-se <strong>CCJE (28)</strong>, <strong>CCHN (22)</strong> e <strong>CAR (18)</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
+        <div class="lg:col-span-6 h-80">
+          <canvas id="centersHighRiskChart"></canvas>
+        </div>
+
+        <div class="lg:col-span-6 h-80">
+          <canvas id="centersDriversHighRiskChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Tabela Completa dos 11 Centros (Perfil do Subgrupo de Alto Risco) -->
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <div class="bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-800 border-b border-slate-200">
+          Raio-X do Subgrupo de Alta Chance de Evasão ($\text{IRAE} \ge 3,00$) por Centro de Ensino
+        </div>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+              <th class="py-2.5 px-3">Pos.</th>
+              <th class="py-2.5 px-3">Centro · Campus</th>
+              <th class="py-2.5 px-3 text-center">Alto Risco / Total</th>
+              <th class="py-2.5 px-3 text-center bg-rose-50 text-rose-900">% Alto Risco</th>
+              <th class="py-2.5 px-3 text-center">IRAE Crítico</th>
+              <th class="py-2.5 px-3 text-center">Trabalha (%)</th>
+              <th class="py-2.5 px-3 text-center text-emerald-800">D2 (Pertenc.)</th>
+              <th class="py-2.5 px-3 text-center text-amber-800">D5 (Financ.)</th>
+              <th class="py-2.5 px-3 text-center text-rose-800">D7 (Psico.)</th>
+              <th class="py-2.5 px-3">Gatilho Dominante no Centro</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr class="bg-rose-50/40"><td class="py-2 px-3 font-bold text-rose-800">1º</td><td class="py-2 px-3 font-semibold text-slate-900">CCAE · Alegre</td><td class="py-2 px-3 text-center">5 / 17</td><td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/70">29,4%</td><td class="py-2 px-3 text-center font-semibold">3,50</td><td class="py-2 px-3 text-center">0,0%</td><td class="py-2 px-3 text-center">2,76</td><td class="py-2 px-3 text-center">2,30</td><td class="py-2 px-3 text-center font-bold text-rose-700">3,90</td><td class="py-2 px-3">Desmotivação rotina (P26=4,20) + Esgotamento</td></tr>
+            <tr class="bg-rose-50/40"><td class="py-2 px-3 font-bold text-rose-800">2º</td><td class="py-2 px-3 font-semibold text-slate-900">CEUNES · São Mateus</td><td class="py-2 px-3 text-center">13 / 47</td><td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/70">27,7%</td><td class="py-2 px-3 text-center font-semibold">3,71</td><td class="py-2 px-3 text-center">15,4%</td><td class="py-2 px-3 text-center">3,08</td><td class="py-2 px-3 text-center font-bold text-amber-700">3,65</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,35</td><td class="py-2 px-3">Abandono financeiro (P27=4,31) + Saúde mental</td></tr>
+            <tr class="bg-rose-50/40"><td class="py-2 px-3 font-bold text-rose-800">3º</td><td class="py-2 px-3 font-semibold text-slate-900">CAR · Goiabeiras</td><td class="py-2 px-3 text-center">18 / 66</td><td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/70">27,3%</td><td class="py-2 px-3 text-center font-semibold">3,53</td><td class="py-2 px-3 text-center">38,9%</td><td class="py-2 px-3 text-center">2,82</td><td class="py-2 px-3 text-center">3,16</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,14</td><td class="py-2 px-3">Insegurança carreira (D4=2,76; P10=3,61)</td></tr>
+            <tr class="bg-amber-50/35"><td class="py-2 px-3 font-bold text-amber-800">4º</td><td class="py-2 px-3 font-semibold text-slate-900">CCENS · Alegre</td><td class="py-2 px-3 text-center">13 / 52</td><td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50/70">25,0%</td><td class="py-2 px-3 text-center font-semibold">3,94</td><td class="py-2 px-3 text-center">30,8%</td><td class="py-2 px-3 text-center">2,76</td><td class="py-2 px-3 text-center font-bold text-amber-700">3,40</td><td class="py-2 px-3 text-center">3,83</td><td class="py-2 px-3">Dúvida curso (4,00) + Rotina (4,23) + Financ. (4,00)</td></tr>
+            <tr class="bg-amber-50/35"><td class="py-2 px-3 font-bold text-amber-800">5º</td><td class="py-2 px-3 font-semibold text-slate-900">CCE · Goiabeiras</td><td class="py-2 px-3 text-center">9 / 37</td><td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50/70">24,3%</td><td class="py-2 px-3 text-center font-semibold">3,92</td><td class="py-2 px-3 text-center">55,6%</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,49</td><td class="py-2 px-3 text-center">3,25</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,11</td><td class="py-2 px-3">Isolamento extremo (D2=2,49) + Carreira (P10=4,11)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">6º</td><td class="py-2 px-3 font-semibold text-slate-900">CCHN · Goiabeiras</td><td class="py-2 px-3 text-center">22 / 93</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">23,7%</td><td class="py-2 px-3 text-center font-semibold">3,50</td><td class="py-2 px-3 text-center">54,5%</td><td class="py-2 px-3 text-center">3,00</td><td class="py-2 px-3 text-center font-bold text-amber-700">3,57</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,12</td><td class="py-2 px-3">Dupla jornada trabalho-estudo (D5=3,57) + D1 baixo</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">7º</td><td class="py-2 px-3 font-semibold text-slate-900">CE · Goiabeiras</td><td class="py-2 px-3 text-center">6 / 29</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">20,7%</td><td class="py-2 px-3 text-center font-semibold">3,92</td><td class="py-2 px-3 text-center">50,0%</td><td class="py-2 px-3 text-center">3,03</td><td class="py-2 px-3 text-center">3,33</td><td class="py-2 px-3 text-center">3,58</td><td class="py-2 px-3">Questionamento da escolha do curso (P23=4,50)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">8º</td><td class="py-2 px-3 font-semibold text-slate-900">CCJE · Goiabeiras</td><td class="py-2 px-3 text-center">28 / 139</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">20,1%</td><td class="py-2 px-3 text-center font-semibold">3,61</td><td class="py-2 px-3 text-center font-bold text-[#003366]">64,3%</td><td class="py-2 px-3 text-center">2,69</td><td class="py-2 px-3 text-center">3,20</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,20</td><td class="py-2 px-3">Estudante trabalhador (64%) + Sobrecarga (D7=4,20)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">9º</td><td class="py-2 px-3 font-semibold text-slate-900">CT · Goiabeiras</td><td class="py-2 px-3 text-center">12 / 64</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">18,8%</td><td class="py-2 px-3 text-center font-semibold">3,60</td><td class="py-2 px-3 text-center">33,3%</td><td class="py-2 px-3 text-center">2,69</td><td class="py-2 px-3 text-center">3,06</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,10</td><td class="py-2 px-3">Baixo desempenho/reprovações (D6=2,64) + D7=4,10</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">10º</td><td class="py-2 px-3 font-semibold text-slate-900">CCS · Maruípe</td><td class="py-2 px-3 text-center">11 / 70</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">15,7%</td><td class="py-2 px-3 text-center font-semibold">3,52</td><td class="py-2 px-3 text-center">9,1%</td><td class="py-2 px-3 text-center">2,77</td><td class="py-2 px-3 text-center">2,89</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,50</td><td class="py-2 px-3">Exaustão emocional severa (D7=4,50) + Notas (D6=2,38)</td></tr>
+            <tr class="bg-emerald-50/35"><td class="py-2 px-3 font-bold text-emerald-800">11º</td><td class="py-2 px-3 font-semibold text-slate-900">CEFD · Goiabeiras</td><td class="py-2 px-3 text-center">1 / 17</td><td class="py-2 px-3 text-center font-bold text-emerald-800 bg-emerald-50/70">5,9%</td><td class="py-2 px-3 text-center font-semibold">3,25</td><td class="py-2 px-3 text-center">0,0%</td><td class="py-2 px-3 text-center">3,09</td><td class="py-2 px-3 text-center">3,62</td><td class="py-2 px-3 text-center">5,00</td><td class="py-2 px-3">Caso pontual financeiro/emocional (menor taxa Ufes)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: ANÁLISE POR CURSO DE GRADUAÇÃO -->
+    <section id="perfis-cursos" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">03 · Granularidade Curricular · Cursos com Maior Concentração de Risco</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Perfis dos Alunos com Alta Chance de Evasão por Curso ($n \ge 5$)</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
+          Entre os cursos com pelo menos 5 respondentes, quatro atingem <strong>50,0% de estudantes com alta chance de evasão</strong> — cada um com uma assinatura causal distinta: <strong>Ciências Sociais Lic.</strong> (baixo pertencimento/autorregulação), <strong>Farmácia</strong> (exaustão e dúvida vocacional), <strong>Artes Plásticas</strong> (insegurança de mercado e rotina) e <strong>Terapia Ocupacional</strong> (colapso emocional $D7 = 4,92$ e dificuldade de aprovação $D6 = 2,06$).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
+        <div class="lg:col-span-12 h-80">
+          <canvas id="coursesHighRiskChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Tabela Detalhada Top 16 Cursos -->
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <div class="bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-800 border-b border-slate-200">
+          Top 16 Cursos com Maior Proporção de Alunos com Alta Chance de Evasão ($n \ge 5$) e Perfil do Subgrupo Crítico
+        </div>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+              <th class="py-2.5 px-3">Pos.</th>
+              <th class="py-2.5 px-3">Curso</th>
+              <th class="py-2.5 px-3">Centro · Campus</th>
+              <th class="py-2.5 px-3 text-center">Alto / Total</th>
+              <th class="py-2.5 px-3 text-center bg-rose-50 text-rose-900">% Alto Risco</th>
+              <th class="py-2.5 px-3 text-center">IRAE Curso</th>
+              <th class="py-2.5 px-3 text-center">D2</th>
+              <th class="py-2.5 px-3 text-center">D4</th>
+              <th class="py-2.5 px-3 text-center">D5</th>
+              <th class="py-2.5 px-3 text-center">D6</th>
+              <th class="py-2.5 px-3 text-center">D7</th>
+              <th class="py-2.5 px-3">Perfil Predominante do Aluno em Risco</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr class="bg-rose-50/40"><td class="py-2 px-3 font-bold text-rose-800">1º</td><td class="py-2 px-3 font-semibold text-slate-900">Ciências Sociais - Licenciatura</td><td class="py-2 px-3">CCHN · Goiabeiras</td><td class="py-2 px-3 text-center">3 / 6</td><td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/70">50,0%</td><td class="py-2 px-3 text-center">2,83</td><td class="py-2 px-3 text-center">3,06</td><td class="py-2 px-3 text-center font-bold text-amber-800">2,56</td><td class="py-2 px-3 text-center">2,88</td><td class="py-2 px-3 text-center">4,17</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,33</td><td class="py-2 px-3">Boas notas, mas sem horizonte de carreira + exaustão</td></tr>
+            <tr class="bg-rose-50/40"><td class="py-2 px-3 font-bold text-rose-800">2º</td><td class="py-2 px-3 font-semibold text-slate-900">Farmácia</td><td class="py-2 px-3">CCENS · Alegre</td><td class="py-2 px-3 text-center">3 / 6</td><td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/70">50,0%</td><td class="py-2 px-3 text-center">2,79</td><td class="py-2 px-3 text-center">2,85</td><td class="py-2 px-3 text-center">3,28</td><td class="py-2 px-3 text-center">2,83</td><td class="py-2 px-3 text-center">3,67</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,58</td><td class="py-2 px-3">Desmotivação rotina (4,67) + dúvida vocacional (4,33)</td></tr>
+            <tr class="bg-rose-50/40"><td class="py-2 px-3 font-bold text-rose-800">3º</td><td class="py-2 px-3 font-semibold text-slate-900">Artes Plásticas - Bacharelado</td><td class="py-2 px-3">CAR · Goiabeiras</td><td class="py-2 px-3 text-center">4 / 8</td><td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/70">50,0%</td><td class="py-2 px-3 text-center">2,78</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,61</td><td class="py-2 px-3 text-center font-bold text-amber-800">2,54</td><td class="py-2 px-3 text-center">3,53</td><td class="py-2 px-3 text-center">3,79</td><td class="py-2 px-3 text-center">4,25</td><td class="py-2 px-3">Colapso de rotina (P26=5,00) + incerteza profissional</td></tr>
+            <tr class="bg-rose-50/40"><td class="py-2 px-3 font-bold text-rose-800">4º</td><td class="py-2 px-3 font-semibold text-slate-900">Terapia Ocupacional</td><td class="py-2 px-3">CCS · Maruípe</td><td class="py-2 px-3 text-center">3 / 6</td><td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/70">50,0%</td><td class="py-2 px-3 text-center">2,50</td><td class="py-2 px-3 text-center">3,03</td><td class="py-2 px-3 text-center">4,00</td><td class="py-2 px-3 text-center">3,04</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,06</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,92</td><td class="py-2 px-3">Exaustão máxima (4,92) + reprovações (D6=2,06)</td></tr>
+            <tr class="bg-amber-50/35"><td class="py-2 px-3 font-bold text-amber-800">5º</td><td class="py-2 px-3 font-semibold text-slate-900">Artes Visuais - Licenciatura</td><td class="py-2 px-3">CAR · Goiabeiras</td><td class="py-2 px-3 text-center">7 / 15</td><td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50/60">46,7%</td><td class="py-2 px-3 text-center">2,45</td><td class="py-2 px-3 text-center">3,08</td><td class="py-2 px-3 text-center">3,07</td><td class="py-2 px-3 text-center">2,70</td><td class="py-2 px-3 text-center">4,07</td><td class="py-2 px-3 text-center">4,11</td><td class="py-2 px-3">Sobrecarga emocional + rotina acadêmica desgastante</td></tr>
+            <tr class="bg-amber-50/35"><td class="py-2 px-3 font-bold text-amber-800">6º</td><td class="py-2 px-3 font-semibold text-slate-900">Geografia - Licenciatura</td><td class="py-2 px-3">CCHN · Goiabeiras</td><td class="py-2 px-3 text-center">2 / 5</td><td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50/60">40,0%</td><td class="py-2 px-3 text-center">2,30</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,59</td><td class="py-2 px-3 text-center">3,08</td><td class="py-2 px-3 text-center font-bold text-amber-800">4,06</td><td class="py-2 px-3 text-center">3,33</td><td class="py-2 px-3 text-center">4,00</td><td class="py-2 px-3">Vulnerabilidade financeira severa (D5=4,06) + isolamento</td></tr>
+            <tr class="bg-amber-50/35"><td class="py-2 px-3 font-bold text-amber-800">7º</td><td class="py-2 px-3 font-semibold text-slate-900">Ciências Sociais - Bacharelado</td><td class="py-2 px-3">CCHN · Goiabeiras</td><td class="py-2 px-3 text-center">2 / 5</td><td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50/60">40,0%</td><td class="py-2 px-3 text-center">2,10</td><td class="py-2 px-3 text-center">3,59</td><td class="py-2 px-3 text-center">4,25</td><td class="py-2 px-3 text-center font-bold text-amber-800">4,12</td><td class="py-2 px-3 text-center">4,42</td><td class="py-2 px-3 text-center">3,00</td><td class="py-2 px-3">Abandono puramente econômico (P27=4,50; D5=4,12)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">8º</td><td class="py-2 px-3 font-semibold text-slate-900">História - Licenciatura</td><td class="py-2 px-3">CCHN · Goiabeiras</td><td class="py-2 px-3 text-center">6 / 16</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">37,5%</td><td class="py-2 px-3 text-center">2,44</td><td class="py-2 px-3 text-center">2,85</td><td class="py-2 px-3 text-center">2,92</td><td class="py-2 px-3 text-center">3,52</td><td class="py-2 px-3 text-center">3,36</td><td class="py-2 px-3 font-bold text-rose-700">4,33</td><td class="py-2 px-3">Desmotivação rotina (4,33) + pressão financeira/emocional</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">9º</td><td class="py-2 px-3 font-semibold text-slate-900">Educação do Campo - Licenciatura</td><td class="py-2 px-3">CEUNES · São Mateus</td><td class="py-2 px-3 text-center">3 / 8</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">37,5%</td><td class="py-2 px-3 text-center">2,16</td><td class="py-2 px-3 text-center">3,18</td><td class="py-2 px-3 text-center">3,33</td><td class="py-2 px-3 text-center font-bold text-amber-800">3,75</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,11</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,42</td><td class="py-2 px-3">Abandono financeiro (4,33) + dificuldade notas (D6=2,11)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">10º</td><td class="py-2 px-3 font-semibold text-slate-900">Física - Licenciatura</td><td class="py-2 px-3">CCE · Goiabeiras</td><td class="py-2 px-3 text-center">2 / 6</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">33,3%</td><td class="py-2 px-3 text-center font-bold text-rose-800">2,92</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,00</td><td class="py-2 px-3 text-center font-bold text-amber-800">2,58</td><td class="py-2 px-3 text-center">3,50</td><td class="py-2 px-3 text-center">3,33</td><td class="py-2 px-3 text-center">3,75</td><td class="py-2 px-3">Isolamento máximo (D2=2,00) + dúvida curso (5,00)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">11º</td><td class="py-2 px-3 font-semibold text-slate-900">Matemática - Licenciatura</td><td class="py-2 px-3">CCE · Goiabeiras</td><td class="py-2 px-3 text-center">2 / 6</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">33,3%</td><td class="py-2 px-3 text-center">2,71</td><td class="py-2 px-3 text-center">3,09</td><td class="py-2 px-3 text-center">3,50</td><td class="py-2 px-3 text-center font-bold text-amber-800">4,00</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,08</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,75</td><td class="py-2 px-3">Reprovações (D6=2,08) + exaustão (4,75) + financeiro</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">12º</td><td class="py-2 px-3 font-semibold text-slate-900">Ciências Biológicas - Licenciatura</td><td class="py-2 px-3">CCENS · Alegre</td><td class="py-2 px-3 text-center">3 / 9</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">33,3%</td><td class="py-2 px-3 text-center">2,50</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,58</td><td class="py-2 px-3 text-center">3,11</td><td class="py-2 px-3 text-center">3,29</td><td class="py-2 px-3 text-center">3,39</td><td class="py-2 px-3 text-center">3,75</td><td class="py-2 px-3">Abandono financeiro (4,67) + dúvida escolha curso (4,67)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">13º</td><td class="py-2 px-3 font-semibold text-slate-900">Serviço Social - Bacharelado</td><td class="py-2 px-3">CCJE · Goiabeiras</td><td class="py-2 px-3 text-center">4 / 12</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">33,3%</td><td class="py-2 px-3 text-center">2,50</td><td class="py-2 px-3 text-center">2,64</td><td class="py-2 px-3 text-center">3,00</td><td class="py-2 px-3 text-center">2,62</td><td class="py-2 px-3 text-center">3,50</td><td class="py-2 px-3 text-center font-bold text-rose-700">4,75</td><td class="py-2 px-3">Desmotivação rotina (5,00) + falta perspectiva (4,25)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">14º</td><td class="py-2 px-3 font-semibold text-slate-900">Direito - Bacharelado</td><td class="py-2 px-3">CCJE · Goiabeiras</td><td class="py-2 px-3 text-center">4 / 12</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">33,3%</td><td class="py-2 px-3 text-center">2,25</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,50</td><td class="py-2 px-3 text-center">3,58</td><td class="py-2 px-3 text-center">2,84</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,38</td><td class="py-2 px-3 text-center">4,19</td><td class="py-2 px-3">Isolamento social (D2=2,50) + queda de notas (D6=2,38)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">15º</td><td class="py-2 px-3 font-semibold text-slate-900">Sistemas de Informação</td><td class="py-2 px-3">CCENS · Alegre</td><td class="py-2 px-3 text-center">4 / 13</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">30,8%</td><td class="py-2 px-3 text-center">2,58</td><td class="py-2 px-3 text-center">3,07</td><td class="py-2 px-3 text-center">3,29</td><td class="py-2 px-3 text-center">3,62</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,58</td><td class="py-2 px-3 text-center">3,25</td><td class="py-2 px-3">Reprovações (D6=2,58) + pressão financeira (P27=4,25)</td></tr>
+            <tr><td class="py-2 px-3 font-bold text-slate-700">16º</td><td class="py-2 px-3 font-semibold text-slate-900">Engenharia Mecânica - Bacharelado</td><td class="py-2 px-3">CT · Goiabeiras</td><td class="py-2 px-3 text-center">3 / 12</td><td class="py-2 px-3 text-center font-bold text-slate-800 bg-rose-50/40">25,0%</td><td class="py-2 px-3 text-center">2,58</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,33</td><td class="py-2 px-3 text-center">3,17</td><td class="py-2 px-3 text-center">2,75</td><td class="py-2 px-3 text-center font-bold text-rose-700">2,11</td><td class="py-2 px-3 text-center">3,67</td><td class="py-2 px-3">Isolamento (D2=2,33) + reprovações (D6=2,11)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: SÍNTESE DOS 4 ARQUÉTIPOS DE ALUNOS EM RISCO -->
+    <section id="arquetipos-acao" class="bg-white rounded-2xl border-2 border-[#003366]/30 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">04 · Tipologia Operacional para Intervenção</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Os 4 Arquétipos de Estudantes com Alta Chance de Evasão na Ufes</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+          <div class="font-bold text-amber-950 text-sm mb-1.5">Arquétipo A · O Trabalhador Exausto</div>
+          <div class="text-[11px] font-semibold text-amber-800 mb-2">Onde predomina: CCJE, CCHN, CCE</div>
+          <p class="text-slate-700 leading-relaxed">
+            Trabalha durante o curso ($55\%\text{ a }64\%$), possui boas notas quando consegue estudar, mas sofre com falta de tempo ($D1 &lt; 2,60$), sobrecarga ($D7 &gt; 4,10$) e conflito de horários. Exige flexibilização curricular noturna e bolsas de permanência.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+          <div class="font-bold text-rose-950 text-sm mb-1.5">Arquétipo B · O Desfiliado das Exatas/Engenharias</div>
+          <div class="text-[11px] font-semibold text-rose-800 mb-2">Onde predomina: CCE (Física/Mat.), CT (Eng. Mec.), CCENS (SI)</div>
+          <p class="text-slate-700 leading-relaxed">
+            Apresenta o menor pertencimento da Ufes ($D2 \approx 2,00\text{–}2,49$) combinado a reprovações recorrentes ($D6 \approx 2,08\text{–}2,64$). O isolamento social agrava a dificuldade acadêmica. Exige tutoria de pares, grupos de estudo e integração esportiva.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-violet-50/70 border border-violet-200">
+          <div class="font-bold text-violet-950 text-sm mb-1.5">Arquétipo C · O Desencantado Vocacional</div>
+          <div class="text-[11px] font-semibold text-violet-800 mb-2">Onde predomina: CAR (Artes), Licenciaturas, CE, Serviço Social</div>
+          <p class="text-slate-700 leading-relaxed">
+            Não vê retorno profissional claro ($D4 \approx 2,54\text{–}3,07$), questiona a escolha do curso ($P23 \ge 4,00$) e perde motivação com a rotina ($P26 \ge 4,30$). Exige conexão precoce com mercado, feiras de egressos e projetos de extensão aplicados.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+          <div class="font-bold text-sky-950 text-sm mb-1.5">Arquétipo D · O Vulnerável do Interior / Saúde</div>
+          <div class="text-[11px] font-semibold text-sky-800 mb-2">Onde predomina: CEUNES, CCAE, CCS (Terapia Ocup./Enferm.)</div>
+          <p class="text-slate-700 leading-relaxed">
+            Estuda em dedicação integral ($85\%\text{ a }100\%$ não trabalham), mas enfrenta asfixia financeira para moradia/transporte ($D5 = 3,65$ no CEUNES) ou exaustão emocional extrema ($D7 = 4,50$ no CCS). Exige auxílios materiais e acolhimento psicológico local.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    Fonte: <code>dataset_final20261103.csv</code> · Segmentação de Perfis de Alta Chance de Evasão ($\text{IRAE} \ge 3,00$; $n = 138$) por Centro e Curso ($N = 631$ Ufes).
+  </footer>
+
+  <script>
+    // 1. Gráfico Comparativo: Perfil Geral (Alta Chance vs Demais)
+    new Chart(document.getElementById('profileComparisonChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'D1. Autorregulação',
+          'D2. Pertencimento',
+          'D3. Plan. Carreira',
+          'D4. Persp. Profissional',
+          'D6. Desempenho',
+          'D5. Vuln. Financeira',
+          'D7. Vuln. Psicoemocional'
+        ],
+        datasets: [
+          {
+            label: 'Alta Chance de Evasão (IRAE ≥ 3,00 · n = 138)',
+            data: [2.60, 2.81, 3.60, 3.16, 3.08, 3.26, 4.14],
+            backgroundColor: '#be123c',
+            borderRadius: 4
+          },
+          {
+            label: 'Risco Baixo / Moderado (IRAE < 3,00 · n = 493)',
+            data: [3.31, 3.87, 4.16, 4.13, 3.90, 2.23, 3.04],
+            backgroundColor: '#003366',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 1.0,
+            max: 4.6,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'Escore Médio das Dimensões (1–5)', font: { size: 10.5 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10.5 } } }
+        }
+      }
+    });
+
+    // 2. Gráfico % de Alunos em Alta Chance de Evasão por Centro
+    new Chart(document.getElementById('centersHighRiskChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'CCAE · Alegre (5/17)',
+          'CEUNES · São Mateus (13/47)',
+          'CAR · Goiabeiras (18/66)',
+          'CCENS · Alegre (13/52)',
+          'CCE · Goiabeiras (9/37)',
+          'CCHN · Goiabeiras (22/93)',
+          'CE · Goiabeiras (6/29)',
+          'CCJE · Goiabeiras (28/139)',
+          'CT · Goiabeiras (12/64)',
+          'CCS · Maruípe (11/70)',
+          'CEFD · Goiabeiras (1/17)'
+        ],
+        datasets: [{
+          label: '% de Alunos com Alta Chance de Evasão (IRAE ≥ 3,00)',
+          data: [29.4, 27.7, 27.3, 25.0, 24.3, 23.7, 20.7, 20.1, 18.8, 15.7, 5.9],
+          backgroundColor: [
+            '#be123c', '#be123c', '#be123c', '#d97706', '#d97706',
+            '#0284c7', '#0284c7', '#0284c7', '#0284c7', '#0284c7', '#047857'
+          ],
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            min: 0,
+            max: 35,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'Prevalência de Alto Risco no Centro (%) · Média Ufes = 21,9%', font: { size: 10 } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+
+    // 3. Gráfico Perfil de Vulnerabilidade (D5 Financeira vs D7 Psicoemocional) nos Alunos Críticos por Centro
+    new Chart(document.getElementById('centersDriversHighRiskChart'), {
+      type: 'bar',
+      data: {
+        labels: ['CCAE', 'CEUNES', 'CAR', 'CCENS', 'CCE', 'CCHN', 'CE', 'CCJE', 'CT', 'CCS'],
+        datasets: [
+          {
+            label: 'D7 · Vuln. Psicoemocional (Subgrupo Crítico)',
+            data: [3.90, 4.35, 4.14, 3.83, 4.11, 4.12, 3.58, 4.20, 4.10, 4.50],
+            backgroundColor: '#be123c',
+            borderRadius: 3
+          },
+          {
+            label: 'D5 · Vuln. Financeira (Subgrupo Crítico)',
+            data: [2.30, 3.65, 3.16, 3.40, 3.25, 3.57, 3.33, 3.20, 3.06, 2.89],
+            backgroundColor: '#d97706',
+            borderRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 1.5,
+            max: 4.8,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'Escore Médio no Grupo Crítico (1–5)', font: { size: 10 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } }
+        }
+      }
+    });
+
+    // 4. Gráfico Top 15 Cursos por % de Alunos em Alta Chance de Evasão
+    new Chart(document.getElementById('coursesHighRiskChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Ciências Sociais - Lic. (CCHN)',
+          'Farmácia (CCENS)',
+          'Artes Plásticas - Bach. (CAR)',
+          'Terapia Ocupacional (CCS)',
+          'Artes Visuais - Lic. (CAR)',
+          'Geografia - Lic. (CCHN)',
+          'Ciências Sociais - Bach. (CCHN)',
+          'História - Lic. (CCHN)',
+          'Educação do Campo - Lic. (CEUNES)',
+          'Física - Lic. (CCE)',
+          'Matemática - Lic. (CCE)',
+          'Ciências Biológicas - Lic. (CCENS)',
+          'Serviço Social - Bach. (CCJE)',
+          'Direito - Bach. (CCJE)',
+          'Sistemas de Informação (CCENS)'
+        ],
+        datasets: [{
+          label: '% de Alunos em Alta Chance de Evasão (IRAE ≥ 3,00)',
+          data: [50.0, 50.0, 50.0, 50.0, 46.7, 40.0, 40.0, 37.5, 37.5, 33.3, 33.3, 33.3, 33.3, 33.3, 30.8],
+          backgroundColor: [
+            '#be123c', '#be123c', '#be123c', '#be123c',
+            '#d97706', '#d97706', '#d97706',
+            '#003366', '#003366', '#0284c7', '#0284c7', '#0284c7', '#0284c7', '#0284c7', '#0284c7'
+          ],
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            min: 0,
+            max: 60,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'Proporção de Alunos em Alto Risco por Curso (%, n ≥ 5)', font: { size: 10.5 } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 10.5, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
