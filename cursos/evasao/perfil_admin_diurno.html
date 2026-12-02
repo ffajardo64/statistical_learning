@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfis de Alta Chance de Evasão: Administração (Goiabeiras) vs. Cursos do CCJE — Ufes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --paper: #f8fafc;
+      --ufes-navy: #003366;
+      --rose-risk: #be123c;
+      --amber-risk: #d97706;
+      --emerald-pro: #047857;
+      --sky-pro: #0284c7;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-100 selection:text-sky-950">
+
+  <!-- Barra de Navegação -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-bold text-[#003366]">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-700 inline-block"></span>
+        <span>OBSERVATÓRIO CCJE · ADMINISTRAÇÃO (DIURNO · GOIABEIRAS) VS. CURSOS DO CENTRO</span>
+      </div>
+      <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
+        <a href="#perfil-administracao" class="hover:text-[#003366] transition">1. Perfil em Administração</a>
+        <a href="#comparativo-ccje" class="hover:text-[#003366] transition">2. Comparativo CCJE (8 Cursos)</a>
+        <a href="#casos-criticos" class="hover:text-[#003366] transition">3. Raio-X dos Casos Críticos</a>
+        <a href="#propostas-ccje" class="hover:text-[#003366] transition">4. Intervenções Focadas</a>
+      </div>
+      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm">
+        Imprimir / PDF
+      </button>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho Editorial -->
+  <header class="bg-[#003366] text-white border-b-4 border-amber-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-4">
+        Diagnóstico Curricular & Comparativo · Campus Goiabeiras · CCJE (N = 139 | Administração n = 28)
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
+        Perfis de Alunos com Alta Chance de Evasão: Administração (Diurno) e Cursos do CCJE
+      </h1>
+      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Análise segmentada dos estudantes em risco crítico de abandono ($\text{IRAE} \ge 3,00$) no curso de <strong>Administração — Bacharelado (Goiabeiras)</strong> ($25,0\%$ da turma; $7$ de $28$ alunos), contrastada com os demais <strong>7 cursos de graduação do CCJE</strong> (Ciências Contábeis, Economia, Direito, Serviço Social, Biblioteconomia, Arquivologia e Gemologia).
+      </p>
+
+      <!-- 4 KPIs de Evidência -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="bg-rose-950/55 border border-rose-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">Risco em Administração</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-rose-300">25,0% (7 de 28)</div>
+          <div class="text-xs text-rose-100/85 mt-1">IRAE médio geral de 2,44 (2º maior do CCJE, atrás apenas de Serviço Social com 2,50)</div>
+        </div>
+        <div class="bg-amber-950/50 border border-amber-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Assinatura do Crítico em Adm.</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-amber-300">85,7% Trabalham</div>
+          <div class="text-xs text-amber-100/85 mt-1">6 de 7 trabalham (mesmo sendo curso diurno), 85,7% são mulheres e 85,7% Pretos/Pardos</div>
+        </div>
+        <div class="bg-sky-950/50 border border-sky-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Gatilhos nº 1 em Adm.</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-sky-300">Dúvida (4,43) & Rotina (4,29)</div>
+          <div class="text-xs text-sky-100/85 mt-1">P23 (Dúvida sobre o curso) e P26 (Desmotivação) lideram, sob exaustão D7 = 4,36</div>
+        </div>
+        <div class="bg-emerald-950/50 border border-emerald-400/30 rounded-xl p-4">
+          <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Contraste no Centro (CCJE)</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-emerald-300">20,1% no CCJE (28/139)</div>
+          <div class="text-xs text-emerald-100/85 mt-1">Adm. tem menor pertencimento (D2 = 3,33) e maior IRAE que Contábeis (2,02) e Economia (1,93)</div>
+        </div>
+      </div>
+    </div>
+    <!-- Configuração para aceitar $...$ e $$...$$ -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <!-- Carregamento seguro via HTTPS da versão atual (MathJax 3) -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- SEÇÃO 1: PERFIL DOS ALUNOS COM ALTA CHANCE DE EVASÃO EM ADMINISTRAÇÃO -->
+    <section id="perfil-administracao" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">01 · Diagnóstico Interno · Administração — Bacharelado (Goiabeiras, n = 28)</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Quem São os Estudantes com Alta Chance de Evasão em Administração?</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
+          Em <strong>Administração (Diurno)</strong>, <strong>71,4% da turma já trabalha</strong>, mas no grupo de <strong>alta chance de evasão ($\text{IRAE} \ge 3,00$; $n = 7$)</strong> essa taxa sobe para <strong>85,7% ($6$ de $7$)</strong>. Mesmo mantendo desempenho acadêmico razoável ($D6 = 3,24$), esses alunos sofrem severo conflito entre jornada de trabalho e aulas diurnas, queda de pertencimento ($D2 = 2,61 \text{ vs. } 3,57$) e exaustão psicoemocional ($D7 = 4,36 \text{ vs. } 3,19$).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-6">
+        <div class="lg:col-span-6 h-80">
+          <canvas id="admInternalComparisonChart"></canvas>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-rose-50/75 border border-rose-200">
+              <div class="font-bold text-rose-950 text-sm">Perfil Sociodemográfico Crítico</div>
+              <ul class="mt-1.5 space-y-1 text-slate-700">
+                <li>• <strong>Sexo:</strong> 85,7% Feminino (6/7) vs. 52,4% nos demais.</li>
+                <li>• <strong>Raça/Cor:</strong> 85,7% Pretas/Pardas (4 Pretas, 2 Pardas, 1 Branco).</li>
+                <li>• <strong>Trabalho:</strong> 85,7% trabalham (6/7) em curso diurno.</li>
+                <li>• <strong>Assistência:</strong> Apenas 28,6% (2/7) recebem auxílio estudantil.</li>
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-50/75 border border-amber-200">
+              <div class="font-bold text-amber-950 text-sm">Momento do Curso & Deslocamento</div>
+              <ul class="mt-1.5 space-y-1 text-slate-700">
+                <li>• <strong>Bimodalidade de Ciclo:</strong> 4 calouros (1º–2º períodos) e 3 concluintes (6º–8º períodos).</li>
+                <li>• <strong>Mobilidade Metropolitana:</strong> 85,7% (6/7) moram fora de Vitória (Serra, Vila Velha, Cariacica e outros municípios).</li>
+                <li>• <strong>Desempenho Preso:</strong> Notas não são o problema central ($D6 = 3,24$), mas sim a rotina ($P26 = 4,29$).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-[#003366] text-sm mb-1">O Paradoxo do Curso Diurno para o Estudante-Trabalhador</div>
+            <p class="text-slate-700 leading-relaxed">
+              Diferentemente de Ciências Contábeis e Economia (que contam com oferta noturna consolidada no CCJE), a grade diurna de Administração pressiona os <strong>85,7% de estudantes em risco que trabalham</strong> (e se deslocam de outros municípios da Grande Vitória), fazendo disparar a <strong>dúvida sobre permanecer no curso ($P23 = 4,43$)</strong> e a <strong>vulnerabilidade financeira ($D5 = 3,48 \text{ vs. } 2,35$)</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: ANÁLISE COMPARATIVA COM OS DEMAIS CURSOS DO CCJE -->
+    <section id="comparativo-ccje" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">02 · Benchmarking Interno no Centro · Os 8 Cursos do CCJE (Goiabeiras)</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Administração vs. Cursos do CCJE: Onde Está a Diferença?</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
+          Entre os 8 cursos do CCJE ($N = 139$), <strong>Administração ocupa o 2º maior risco médio de evasão ($\text{IRAE} = 2,44$)</strong> — atrás apenas de <strong>Serviço Social ($2,50$)</strong> e bem acima dos cursos da área de negócios: <strong>Ciências Contábeis ($2,02$)</strong> e <strong>Ciências Econômicas ($1,93$)</strong>. Além disso, Administração registra o <strong>menor índice de integração social/pertencimento de todo o CCJE ($D2 = 3,33$)</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
+        <div class="lg:col-span-6 h-80">
+          <canvas id="ccjeCoursesRiskChart"></canvas>
+        </div>
+
+        <div class="lg:col-span-6 h-80">
+          <canvas id="ccjeBusinessComparisonChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Tabela Comparativa Completa dos 8 Cursos do CCJE -->
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <div class="bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-800 border-b border-slate-200">
+          Quadro Comparativo Completo dos 8 Cursos do CCJE (Geral vs. Subgrupo de Alta Chance de Evasão)
+        </div>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+              <th class="py-2.5 px-3">Curso (CCJE · Goiabeiras)</th>
+              <th class="py-2.5 px-3 text-center">n</th>
+              <th class="py-2.5 px-3 text-center bg-slate-100">IRAE Geral</th>
+              <th class="py-2.5 px-3 text-center bg-rose-50 text-rose-900">% Alto Risco</th>
+              <th class="py-2.5 px-3 text-center">Trabalha Geral</th>
+              <th class="py-2.5 px-3 text-center">Trabalha (Crítico)</th>
+              <th class="py-2.5 px-3 text-center text-emerald-800">D2 Geral</th>
+              <th class="py-2.5 px-3 text-center text-sky-800">D4 Geral</th>
+              <th class="py-2.5 px-3 text-center text-amber-800">D5 Geral</th>
+              <th class="py-2.5 px-3 text-center text-rose-800">D7 Geral</th>
+              <th class="py-2.5 px-3">Assinatura do Risco no Curso</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr class="bg-amber-50/45 border-l-4 border-l-rose-700">
+              <td class="py-2.5 px-3 font-bold text-[#003366]">Administração - Bacharelado (Diurno)</td>
+              <td class="py-2.5 px-3 text-center font-semibold">28</td>
+              <td class="py-2.5 px-3 text-center font-bold text-rose-800 bg-slate-100/80">2,44</td>
+              <td class="py-2.5 px-3 text-center font-bold text-rose-800 bg-rose-50/70">25,0% (7)</td>
+              <td class="py-2.5 px-3 text-center font-semibold">71,4%</td>
+              <td class="py-2.5 px-3 text-center font-bold text-rose-800">85,7%</td>
+              <td class="py-2.5 px-3 text-center font-bold text-rose-700">3,33</td>
+              <td class="py-2.5 px-3 text-center">3,74</td>
+              <td class="py-2.5 px-3 text-center">2,63</td>
+              <td class="py-2.5 px-3 text-center font-semibold">3,48</td>
+              <td class="py-2.5 px-3">Menor D2 do CCJE + conflito trabalho-turno diurno</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">Serviço Social - Bacharelado</td>
+              <td class="py-2 px-3 text-center">12</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-800 bg-slate-100/80">2,50</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50/50">33,3% (4)</td>
+              <td class="py-2 px-3 text-center">50,0%</td>
+              <td class="py-2 px-3 text-center">50,0%</td>
+              <td class="py-2 px-3 text-center">3,39</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800">3,38</td>
+              <td class="py-2 px-3 text-center">2,72</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-700">3,71</td>
+              <td class="py-2 px-3">Incerteza de mercado (D4=3,38) + exaustão (3,71)</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">Direito - Bacharelado</td>
+              <td class="py-2 px-3 text-center">12</td>
+              <td class="py-2 px-3 text-center font-semibold bg-slate-100/80">2,25</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50/50">33,3% (4)</td>
+              <td class="py-2 px-3 text-center">50,0%</td>
+              <td class="py-2 px-3 text-center">50,0%</td>
+              <td class="py-2 px-3 text-center">3,39</td>
+              <td class="py-2 px-3 text-center">4,03</td>
+              <td class="py-2 px-3 text-center">2,51</td>
+              <td class="py-2 px-3 text-center">3,38</td>
+              <td class="py-2 px-3">Desmotivação rotina (P26=4,50) + queda notas (D6)</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">Biblioteconomia - Bacharelado</td>
+              <td class="py-2 px-3 text-center">14</td>
+              <td class="py-2 px-3 text-center font-semibold bg-slate-100/80">2,18</td>
+              <td class="py-2 px-3 text-center">21,4% (3)</td>
+              <td class="py-2 px-3 text-center">64,3%</td>
+              <td class="py-2 px-3 text-center">66,7%</td>
+              <td class="py-2 px-3 text-center">3,66</td>
+              <td class="py-2 px-3 text-center">3,98</td>
+              <td class="py-2 px-3 text-center">2,75</td>
+              <td class="py-2 px-3 text-center">3,11</td>
+              <td class="py-2 px-3">Dúvida escolha curso (P23=4,33) + sobrecarga</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">Gemologia - Bacharelado</td>
+              <td class="py-2 px-3 text-center">20</td>
+              <td class="py-2 px-3 text-center font-semibold bg-slate-100/80">2,02</td>
+              <td class="py-2 px-3 text-center">20,0% (4)</td>
+              <td class="py-2 px-3 text-center">40,0%</td>
+              <td class="py-2 px-3 text-center">50,0%</td>
+              <td class="py-2 px-3 text-center">3,76</td>
+              <td class="py-2 px-3 text-center">3,88</td>
+              <td class="py-2 px-3 text-center">2,29</td>
+              <td class="py-2 px-3 text-center">2,76</td>
+              <td class="py-2 px-3">Insegurança de nicho profissional e finanças</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">Ciências Contábeis - Bacharelado</td>
+              <td class="py-2 px-3 text-center">28</td>
+              <td class="py-2 px-3 text-center font-semibold text-emerald-800 bg-slate-100/80">2,02</td>
+              <td class="py-2 px-3 text-center font-semibold text-emerald-800">14,3% (4)</td>
+              <td class="py-2 px-3 text-center">67,9%</td>
+              <td class="py-2 px-3 text-center">75,0%</td>
+              <td class="py-2 px-3 text-center text-emerald-700 font-semibold">3,70</td>
+              <td class="py-2 px-3 text-center text-emerald-700 font-semibold">4,20</td>
+              <td class="py-2 px-3 text-center">2,36</td>
+              <td class="py-2 px-3 text-center">3,29</td>
+              <td class="py-2 px-3">Alta perspectiva profissional (4,20) blinda retenção</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">Ciências Econômicas - Bacharelado</td>
+              <td class="py-2 px-3 text-center">14</td>
+              <td class="py-2 px-3 text-center font-semibold text-emerald-800 bg-slate-100/80">1,93</td>
+              <td class="py-2 px-3 text-center font-semibold text-emerald-800">7,1% (1)</td>
+              <td class="py-2 px-3 text-center">71,4%</td>
+              <td class="py-2 px-3 text-center">100,0%</td>
+              <td class="py-2 px-3 text-center">3,44</td>
+              <td class="py-2 px-3 text-center">3,85</td>
+              <td class="py-2 px-3 text-center">2,34</td>
+              <td class="py-2 px-3 text-center">3,41</td>
+              <td class="py-2 px-3">Baixíssima prevalência crítica apesar de 71% trabalharem</td>
+            </tr>
+            <tr class="bg-emerald-50/35">
+              <td class="py-2 px-3 font-semibold text-slate-900">Arquivologia - Bacharelado</td>
+              <td class="py-2 px-3 text-center">11</td>
+              <td class="py-2 px-3 text-center font-bold text-emerald-800 bg-slate-100/80">1,64</td>
+              <td class="py-2 px-3 text-center font-bold text-emerald-800">9,1% (1)</td>
+              <td class="py-2 px-3 text-center">54,5%</td>
+              <td class="py-2 px-3 text-center">0,0%</td>
+              <td class="py-2 px-3 text-center font-bold text-emerald-700">4,25</td>
+              <td class="py-2 px-3 text-center font-bold text-emerald-700">4,11</td>
+              <td class="py-2 px-3 text-center">2,34</td>
+              <td class="py-2 px-3 text-center">2,34</td>
+              <td class="py-2 px-3">Benchmark CCJE: maior D2 (4,25) e D6 (4,39)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: RAIO-X DOS 7 ESTUDANTES EM ALTO RISCO DE ADMINISTRAÇÃO -->
+    <section id="casos-criticos" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">03 · Microanálise Individual · Os 7 Perfis Críticos em Administração</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Dois Subperfis Distintos Dentro da Turma de Administração</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
+          A inspeção individualizada dos 7 alunos com $\text{IRAE} \ge 3,00$ em Administração revela dois grupos operacionais claros: <strong>(A) Ingressantes sob Pressão Financeira e Choque de Rotina (1º–2º períodos, $n = 4$)</strong> e <strong>(B) Veteranos Desfiliados e Desencantados na Reta Final (6º–8º períodos, $n = 3$)</strong>.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+              <th class="py-2.5 px-3">Subperfil</th>
+              <th class="py-2.5 px-3 text-center">Período</th>
+              <th class="py-2.5 px-3">Perfil (Sexo · Raça · Residência)</th>
+              <th class="py-2.5 px-3 text-center">Trabalha / Auxílio</th>
+              <th class="py-2.5 px-3 text-center bg-rose-50 text-rose-900">IRAE</th>
+              <th class="py-2.5 px-3 text-center">D2 (Pertenc.)</th>
+              <th class="py-2.5 px-3 text-center">D5 (Financ.)</th>
+              <th class="py-2.5 px-3 text-center">D7 (Psico.)</th>
+              <th class="py-2.5 px-3">Itens Críticos (Escore 4–5)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr class="bg-rose-50/35">
+              <td class="py-2 px-3 font-bold text-rose-900">Veterano Desfiliado #1</td>
+              <td class="py-2 px-3 text-center font-semibold">7º</td>
+              <td class="py-2 px-3">Feminino · Parda · Vila Velha</td>
+              <td class="py-2 px-3 text-center">Sim / Não</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50">4,50</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-700">1,91</td>
+              <td class="py-2 px-3 text-center">2,75</td>
+              <td class="py-2 px-3 text-center">4,50</td>
+              <td class="py-2 px-3">P10=5, P23=5, P26=5 (desencanto total c/ curso)</td>
+            </tr>
+            <tr class="bg-rose-50/35">
+              <td class="py-2 px-3 font-bold text-rose-900">Veterano Desfiliado #2</td>
+              <td class="py-2 px-3 text-center font-semibold">8º</td>
+              <td class="py-2 px-3">Masculino · Branca · Serra</td>
+              <td class="py-2 px-3 text-center">Sim / Não</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50">4,25</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-700">1,45</td>
+              <td class="py-2 px-3 text-center">3,38</td>
+              <td class="py-2 px-3 text-center">4,00</td>
+              <td class="py-2 px-3">D2=1,45, D4=1,67, D6=2,17 (risco tardio severo)</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-bold text-rose-900">Veterano Desfiliado #3</td>
+              <td class="py-2 px-3 text-center font-semibold">6º</td>
+              <td class="py-2 px-3">Feminino · Preta · Serra</td>
+              <td class="py-2 px-3 text-center">Sim / Não</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-800 bg-rose-50">3,00</td>
+              <td class="py-2 px-3 text-center font-bold text-rose-700">2,18</td>
+              <td class="py-2 px-3 text-center">1,62</td>
+              <td class="py-2 px-3 text-center">4,50</td>
+              <td class="py-2 px-3">P23=5, P26=5 (exaustão e dúvida no 6º período)</td>
+            </tr>
+            <tr class="bg-amber-50/35">
+              <td class="py-2 px-3 font-bold text-amber-900">Calouro Sob Pressão #1</td>
+              <td class="py-2 px-3 text-center font-semibold">1º</td>
+              <td class="py-2 px-3">Feminino · Preta · Vila Velha</td>
+              <td class="py-2 px-3 text-center">Sim / Não</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50">3,50</td>
+              <td class="py-2 px-3 text-center">3,27</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800">4,75</td>
+              <td class="py-2 px-3 text-center">4,25</td>
+              <td class="py-2 px-3">Asfixia material (D5=4,75) + P23=5</td>
+            </tr>
+            <tr class="bg-amber-50/35">
+              <td class="py-2 px-3 font-bold text-amber-900">Calouro Sob Pressão #2</td>
+              <td class="py-2 px-3 text-center font-semibold">1º</td>
+              <td class="py-2 px-3">Feminino · Preta · Vitória</td>
+              <td class="py-2 px-3 text-center">Sim / Não</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50">3,50</td>
+              <td class="py-2 px-3 text-center">3,27</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800">3,88</td>
+              <td class="py-2 px-3 text-center">4,50</td>
+              <td class="py-2 px-3">P26=5, P27=4 (rotina + financeiro no 1º período)</td>
+            </tr>
+            <tr class="bg-amber-50/35">
+              <td class="py-2 px-3 font-bold text-amber-900">Calouro Sob Pressão #3</td>
+              <td class="py-2 px-3 text-center font-semibold">2º</td>
+              <td class="py-2 px-3">Feminino · Preta · Outros mun.</td>
+              <td class="py-2 px-3 text-center">Não / Sim</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50">3,50</td>
+              <td class="py-2 px-3 text-center">3,27</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800">4,12</td>
+              <td class="py-2 px-3 text-center">4,00</td>
+              <td class="py-2 px-3">P27=5 (deslocamento intermunicipal + custo)</td>
+            </tr>
+            <tr class="bg-amber-50/35">
+              <td class="py-2 px-3 font-bold text-amber-900">Calouro Sob Pressão #4</td>
+              <td class="py-2 px-3 text-center font-semibold">2º</td>
+              <td class="py-2 px-3">Feminino · Parda · Cariacica</td>
+              <td class="py-2 px-3 text-center">Sim / Sim</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800 bg-rose-50">3,25</td>
+              <td class="py-2 px-3 text-center">2,91</td>
+              <td class="py-2 px-3 text-center font-bold text-amber-800">3,88</td>
+              <td class="py-2 px-3 text-center">4,75</td>
+              <td class="py-2 px-3">D7=4,75, D1=2,10, P23=5 (choque trabalho-estudo)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: PROPOSTAS DIRECIONADAS PARA ADMINISTRAÇÃO E CCJE -->
+    <section id="propostas-ccje" class="bg-white rounded-2xl border-2 border-[#003366]/30 p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">04 · Plano de Ação Local · Colegiado de Administração & Direção do CCJE</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Três Intervenções Cirúrgicas para Reduzir a Evasão em Administração</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+          <div class="font-bold text-amber-950 text-sm mb-1.5">1. Trilhas Flexíveis & Estágio Curricular Integrado</div>
+          <p class="text-slate-700 leading-relaxed">
+            Como <strong>85,7% dos alunos em risco trabalham</strong> em um curso diurno, flexibilizar pré-requisitos, concentrar disciplinas em blocos de turno único (matutino ou vespertino fechado) e aproveitar experiências profissionais/estágios reduz o conflito trabalho-estudo que atinge os calouros do 1º–2º períodos.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+          <div class="font-bold text-emerald-950 text-sm mb-1.5">2. Comunidade de Prática & Integração (Elevar D2)</div>
+          <p class="text-slate-700 leading-relaxed">
+            Administração tem o <strong>menor pertencimento do CCJE ($D2 = 3,33$ vs. $4,25$ em Arquivologia e $3,70$ em Contábeis)</strong>, e os veteranos críticos chegam a $D2 = 1,45$. Integrar calouros e veteranos via Empresa Júnior, ligas de negócios, projetos de extensão e esportes intercursos do CCJE reconstroi o vínculo social.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+          <div class="font-bold text-[#003366] text-sm mb-1.5">3. Mentoria de Carreira & Resgate no 6º–8º Períodos</div>
+          <p class="text-slate-700 leading-relaxed">
+            Para estancar o abandono tardio dos veteranos desencantados ($P23 = 5,0$; $P26 = 5,0$ no 6º–8º períodos), instituir orientação de TCC/estágio em grupos, oficinas de transição de carreira com egressos de Administração da Ufes e triagem ativa de exaustão ($D7$) junto à PROPAES.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    Fonte: <code>dataset_final20261103.csv</code> · Análise de Perfis de Alta Chance de Evasão ($\text{IRAE} \ge 3,00$) em Administração — Bacharelado ($n = 28$) e nos 8 cursos do CCJE ($N = 139$).
+  </footer>
+
+  <script>
+    // 1. Gráfico Interno Administração: Alta Chance de Evasão (n=7) vs Demais (n=21)
+    new Chart(document.getElementById('admInternalComparisonChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'D1. Autorregulação',
+          'D2. Pertencimento',
+          'D3. Plan. Carreira',
+          'D4. Persp. Profissional',
+          'D6. Desempenho',
+          'D5. Vuln. Financeira',
+          'D7. Vuln. Psicoemocional'
+        ],
+        datasets: [
+          {
+            label: 'Adm. Alta Chance Evasão (IRAE ≥ 3,00 · n = 7)',
+            data: [2.44, 2.61, 3.43, 3.02, 3.24, 3.48, 4.36],
+            backgroundColor: '#be123c',
+            borderRadius: 4
+          },
+          {
+            label: 'Adm. Demais Estudantes (IRAE < 3,00 · n = 21)',
+            data: [2.94, 3.57, 3.80, 3.98, 3.98, 2.35, 3.19],
+            backgroundColor: '#003366',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 1.0,
+            max: 4.8,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'Escore Médio em Administração (1–5)', font: { size: 10.5 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10.5 } } }
+        }
+      }
+    });
+
+    // 2. Gráfico Comparativo IRAE Geral nos 8 Cursos do CCJE
+    new Chart(document.getElementById('ccjeCoursesRiskChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Serviço Social (33,3% crítico)',
+          'Administração — Diurno (25,0% crítico)',
+          'Direito (33,3% crítico)',
+          'Biblioteconomia (21,4% crítico)',
+          'Gemologia (20,0% crítico)',
+          'Ciências Contábeis (14,3% crítico)',
+          'Ciências Econômicas (7,1% crítico)',
+          'Arquivologia (9,1% crítico)'
+        ],
+        datasets: [{
+          label: 'Índice de Risco de Evasão Médio (IRAE 1–5)',
+          data: [2.50, 2.44, 2.25, 2.18, 2.02, 2.02, 1.93, 1.64],
+          backgroundColor: [
+            '#d97706', '#be123c', '#0284c7', '#0284c7',
+            '#64748b', '#047857', '#047857', '#047857'
+          ],
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            min: 1.2,
+            max: 2.8,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'IRAE Médio por Curso no CCJE (Destaque Vermelho = Administração)', font: { size: 10 } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 10.5, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+
+    // 3. Gráfico Comparativo Área de Negócios CCJE: Administração vs Contábeis vs Economia vs Média CCJE
+    new Chart(document.getElementById('ccjeBusinessComparisonChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'D1. Autorregulação',
+          'D2. Pertencimento',
+          'D4. Persp. Profissional',
+          'D5. Vuln. Financeira',
+          'D7. Vuln. Psicoemocional',
+          'IRAE (Risco Evasão)'
+        ],
+        datasets: [
+          {
+            label: 'Administração (n = 28)',
+            data: [2.82, 3.33, 3.74, 2.63, 3.48, 2.44],
+            backgroundColor: '#be123c',
+            borderRadius: 3
+          },
+          {
+            label: 'Ciências Contábeis (n = 28)',
+            data: [2.96, 3.70, 4.20, 2.36, 3.29, 2.02],
+            backgroundColor: '#003366',
+            borderRadius: 3
+          },
+          {
+            label: 'Ciências Econômicas (n = 14)',
+            data: [3.31, 3.44, 3.85, 2.34, 3.41, 1.93],
+            backgroundColor: '#047857',
+            borderRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 1.5,
+            max: 4.5,
+            grid: { color: '#f1f5f9' },
+            title: { display: true, text: 'Escore Médio (1–5) · Cursos de Negócios do CCJE', font: { size: 10 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
