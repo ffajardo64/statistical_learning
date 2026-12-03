@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatório de Permanência Estudantil — Graduação UFES</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #f1f5fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #e6eef8;
+      --text-primary: #0f2544;
+      --text-secondary: #334e68;
+      --text-muted: #627d98;
+      --border-color: #cbd9ec;
+      --shadow-sm: 0 1px 3px rgba(15, 37, 68, 0.08);
+
+      --blue-950: #0c1f3d;
+      --blue-900: #102a4c;
+      --blue-800: #1e40af;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-400: #60a5fa;
+      --blue-300: #93c5fd;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #071120;
+      --bg-card: #0d1b30;
+      --bg-subtle: #152847;
+      --text-primary: #e6f0ff;
+      --text-secondary: #b6c9e6;
+      --text-muted: #7f9bc2;
+      --border-color: #1e3a63;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 100%);
+      color: #ffffff;
+      padding: 1rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-block h1 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-block p {
+      font-size: 0.82rem;
+      color: var(--blue-200);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background-color: var(--bg-subtle); }
+
+    header .btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    header .btn:hover { background-color: rgba(255, 255, 255, 0.22); }
+
+    header .btn-primary {
+      background-color: #ffffff;
+      color: var(--blue-900);
+      border-color: #ffffff;
+    }
+
+    header .btn-primary:hover { background-color: var(--blue-100); }
+
+    .btn-sm {
+      padding: 0.28rem 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    input[type="file"] { display: none; }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 1.25rem 1.75rem 3rem;
+    }
+
+    .status-bar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--blue-600);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.83rem;
+    }
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .badge {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      color: var(--blue-800);
+    }
+
+    [data-theme="dark"] .badge { color: var(--blue-300); }
+
+    .filters-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .filters-header h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .filter-group select {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+    }
+
+    .active-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--blue-100);
+      color: var(--blue-900);
+      border: 1px solid var(--blue-300);
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .chip {
+      background-color: var(--blue-900);
+      color: var(--blue-200);
+      border-color: var(--blue-700);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--blue-700);
+    }
+
+    .kpi-card.tone-1 { border-top-color: var(--blue-900); }
+    .kpi-card.tone-2 { border-top-color: var(--blue-700); }
+    .kpi-card.tone-3 { border-top-color: var(--blue-600); }
+    .kpi-card.tone-4 { border-top-color: var(--blue-500); }
+    .kpi-card.tone-5 { border-top-color: var(--blue-400); }
+
+    .kpi-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0.3rem 0 0.2rem;
+      color: var(--blue-700);
+    }
+
+    [data-theme="dark"] .kpi-value { color: var(--blue-300); }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+
+    @media (max-width: 1024px) {
+      .col-7, .col-6, .col-5 { grid-column: span 12; }
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .chart-header h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-header p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .chart-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .chart-container.tall { height: 350px; }
+
+    .table-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .search-input {
+      padding: 0.42rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      min-width: 240px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-height: 410px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      text-align: left;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    tbody tr:hover { background-color: var(--bg-subtle); }
+
+    .pill-blue {
+      display: inline-block;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--blue-100);
+      color: var(--blue-800);
+    }
+
+    [data-theme="dark"] .pill-blue {
+      background: var(--blue-900);
+      color: var(--blue-200);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-block">
+      <h1>Observatório de Permanência Estudantil — Graduação UFES</h1>
+      <p>Diagnóstico Multidimensional e Demográfico para Coordenações de Curso</p>
+    </div>
+
+    <div class="header-actions">
+      <!-- <label for="csvFileInput" class="btn btn-primary" title="Carregar o arquivo dataset_final20261103.csv">
+        📂 Selecionar CSV
+      </label> -->
+      <input type="file" id="csvFileInput" accept=".csv,text/csv" />
+
+      <button type="button" class="btn" id="btnToggleComplete" title="Alternar entre todas as respostas e apenas questionários completos">
+        🎯 Apenas Completos: Não
+      </button>
+
+      <button type="button" class="btn" id="btnThemeToggle" title="Alternar tema claro/escuro">
+        🌓 Tema
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-bar">
+      <div>
+        <strong id="sourceLabel">Aguardando leitura do CSV...</strong>
+        <span id="sourceDetail" style="color: var(--text-muted); margin-left: 0.4rem;"></span>
+      </div>
+      <div class="status-badges" id="qualityBadges"></div>
+    </div>
+
+    <section class="filters-panel" aria-label="Filtros analíticos">
+      <div class="filters-header">
+        <h2>Filtros Dinâmicos de Recorte</h2>
+        <button type="button" class="btn btn-sm" id="btnResetFilters">↺ Limpar Filtros</button>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="filterCampus">Campus</label>
+          <select id="filterCampus"><option value="">Todos os Campi</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterCentro">Centro de Ensino</label>
+          <select id="filterCentro"><option value="">Todos os Centros</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterCurso">Curso de Graduação</label>
+          <select id="filterCurso"><option value="">Todos os Cursos</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterGrau">Grau / Modalidade</label>
+          <select id="filterGrau"><option value="">Todos</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterSexo">Sexo Biológico</label>
+          <select id="filterSexo"><option value="">Todos</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterRaca">Raça / Cor</label>
+          <select id="filterRaca"><option value="">Todas</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterTrabalha">Trabalha Atualmente?</label>
+          <select id="filterTrabalha"><option value="">Todos</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterAssistencia">Assistência Estudantil?</label>
+          <select id="filterAssistencia"><option value="">Todos</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterAnoIni">Ingresso (De)</label>
+          <select id="filterAnoIni"><option value="">Início</option></select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterAnoFim">Ingresso (Até)</label>
+          <select id="filterAnoFim"><option value="">Fim</option></select>
+        </div>
+      </div>
+
+      <div class="active-chips" id="activeChips"></div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Indicadores-chave">
+      <div class="kpi-card tone-1">
+        <div class="kpi-title">Respondentes no Recorte</div>
+        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-sub" id="kpiTotalSub">Aguardando base</div>
+      </div>
+
+      <div class="kpi-card tone-2">
+        <div class="kpi-title">Índice Geral de Permanência</div>
+        <div class="kpi-value" id="kpiIndicePerm">—</div>
+        <div class="kpi-sub" id="kpiIndicePermSub">Escala padronizada de 1,0 a 5,0</div>
+      </div>
+
+      <div class="kpi-card tone-3">
+        <div class="kpi-title">Alerta de Risco de Abandono</div>
+        <div class="kpi-value" id="kpiRiscoAbandono">—</div>
+        <div class="kpi-sub" id="kpiRiscoAbandonoSub">Concordam com intenção de saída (≥ 4)</div>
+      </div>
+
+      <div class="kpi-card tone-4">
+        <div class="kpi-title">Estudantes Trabalhadores</div>
+        <div class="kpi-value" id="kpiTrabalha">—</div>
+        <div class="kpi-sub" id="kpiTrabalhaSub">Conciliam trabalho e graduação</div>
+      </div>
+
+      <div class="kpi-card tone-5">
+        <div class="kpi-title">Cobertura Assistência Estudantil</div>
+        <div class="kpi-value" id="kpiAssistencia">—</div>
+        <div class="kpi-sub" id="kpiAssistenciaSub">Beneficiários no recorte</div>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <article class="chart-card col-6">
+        <div class="chart-header">
+          <div>
+            <h3>Diagnóstico por Dimensão de Permanência (1 a 5)</h3>
+            <p>Quanto maior a pontuação (1–5), mais favorável é a condição de permanência</p>
+          </div>
+          <div class="chart-actions">
+            <button type="button" class="btn btn-sm" onclick="downloadChartPNG('chartDimensoes', 'dimensoes_permanencia_ufes.png')">⬇ PNG</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="chartDimensoes"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card col-6">
+        <div class="chart-header">
+          <div>
+            <h3>Respondentes e Risco de Abandono por Ano de Ingresso</h3>
+            <p>Clique em uma barra para filtrar o ano de ingresso correspondente</p>
+          </div>
+          <div class="chart-actions">
+            <button type="button" class="btn btn-sm" onclick="downloadChartPNG('chartCoorte', 'ingresso_permanencia_ufes.png')">⬇ PNG</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="chartCoorte"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card col-7">
+        <div class="chart-header">
+          <div>
+            <h3>Top 12 Cursos por Volume de Respostas e Risco de Abandono (%)</h3>
+            <p>Clique em um curso para isolar seus indicadores e detalhamento</p>
+          </div>
+          <div class="chart-actions">
+            <button type="button" class="btn btn-sm" onclick="downloadChartPNG('chartCursos', 'cursos_permanencia_ufes.png')">⬇ PNG</button>
+          </div>
+        </div>
+        <div class="chart-container tall">
+          <canvas id="chartCursos"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card col-5">
+        <div class="chart-header">
+          <div>
+            <h3>Comparativo Demográfico: Raça/Cor × Sexo Biológico</h3>
+            <p>Clique em uma barra para filtrar Raça/Cor + Sexo simultaneamente</p>
+          </div>
+          <div class="chart-actions">
+            <button type="button" class="btn btn-sm" id="btnToggleDemoMetric">Ver Risco (%)</button>
+            <button type="button" class="btn btn-sm" onclick="downloadChartPNG('chartDemografia', 'demografia_sexo_raca_ufes.png')">⬇ PNG</button>
+          </div>
+        </div>
+        <div class="chart-container tall">
+          <canvas id="chartDemografia"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card col-6">
+        <div class="chart-header">
+          <div>
+            <h3>Principais Fatores de Vulnerabilidade (% Concordância)</h3>
+            <p>Percentual de estudantes que marcaram 4 ou 5 nos fatores de risco</p>
+          </div>
+          <div class="chart-actions">
+            <button type="button" class="btn btn-sm" onclick="downloadChartPNG('chartFatores', 'fatores_vulnerabilidade_ufes.png')">⬇ PNG</button>
+          </div>
+        </div>
+        <div class="chart-container tall">
+          <canvas id="chartFatores"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card col-6">
+        <div class="chart-header">
+          <div>
+            <h3>Índice de Permanência e Risco ao Longo dos Períodos</h3>
+            <p>Comportamento entre calouros (1º–2º per.) e veteranos</p>
+          </div>
+          <div class="chart-actions">
+            <button type="button" class="btn btn-sm" onclick="downloadChartPNG('chartPeriodos', 'periodos_permanencia_ufes.png')">⬇ PNG</button>
+          </div>
+        </div>
+        <div class="chart-container tall">
+          <canvas id="chartPeriodos"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="table-card" aria-label="Resumo por curso">
+      <div class="table-controls">
+        <div>
+          <h3 style="font-size: 0.98rem;">Consolidado por Centro e Curso de Graduação</h3>
+          <p style="font-size: 0.77rem; color: var(--text-muted);">Médias calculadas sobre os respondentes válidos no recorte atual</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <input type="text" id="tableSearch" class="search-input" placeholder="Buscar curso, centro ou campus..." />
+          <button type="button" class="btn btn-sm" id="btnExportCSV">⬇ Exportar CSV</button>
+          <button type="button" class="btn btn-sm" id="btnExportXLSX">⬇ Exportar XLSX</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Campus</th>
+              <th>Centro</th>
+              <th>Curso</th>
+              <th>Grau / Mod.</th>
+              <th>Respondentes</th>
+              <th>Perfil Predominante (Sexo / Raça)</th>
+              <th>Trabalham (%)</th>
+              <th>Assistência (%)</th>
+              <th>Índice Permanência (1–5)</th>
+              <th>Risco Abandono (%)</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="tableCountInfo">Exibindo 0 cursos</span>
+        <span>LECON - Laboratório de Estatística e Computação Natural 2026</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- OPCIONAL: Cole o conteúdo do arquivo CSV entre as tags abaixo para carregamento automático offline (file://) -->
+  <script id="embeddedCSV" type="text/csv"></script>
+
+  <script>
+    const DEFAULT_CSV_FILES = ['dataset_final20261103.csv'];
+
+    const BLUE_PALETTE = {
+      navy: '#0f294a',
+      royal: '#1d4ed8',
+      primary: '#2563eb',
+      medium: '#3b82f6',
+      sky: '#60a5fa',
+      ice: '#93c5fd',
+      pale: '#bfdbfe',
+      slateBlue: '#476b99'
+    };
+
+    const NEGATIVE_ITEMS = new Set([
+      3, 4, 8, 9, 10, 15, 16, 18, 20, 23, 24, 25, 26, 27, 28,
+      31, 32, 33, 37, 38, 41, 42, 43, 44, 45, 48
+    ]);
+
+    const DIMENSIONS = {
+      'Financeira & Permanência Material': [4, 11, 16, 20, 24, 27, 37, 43],
+      'Desempenho & Rotina Acadêmica': [3, 7, 8, 12, 14, 17, 28, 33, 34, 36, 40, 41, 42, 46, 48],
+      'Motivação & Projeto de Carreira': [1, 9, 10, 13, 15, 19, 21, 22, 23, 25, 26, 29, 30, 32, 35, 39, 49],
+      'Saúde Emocional & Sobrecarga': [31, 38, 44, 45],
+      'Integração & Apoio Institucional': [2, 5, 6, 18, 47, 50]
+    };
+
+    const RISK_HIGHLIGHTS = [
+      { num: 44, label: 'Sobrecarga com demandas acadêmicas' },
+      { num: 31, label: 'Ansiedade prejudica concentração' },
+      { num: 38, label: 'Cansaço extremo prejudica desempenho' },
+      { num: 45, label: 'Problemas emocionais afetam curso' },
+      { num: 43, label: 'Trabalho excessivo prejudica estudos' },
+      { num: 41, label: 'Reprovação em disciplinas importantes' },
+      { num: 37, label: 'Dificuldades financeiras afetam permanência' },
+      { num: 27, label: 'Pensou em abandonar por motivos financeiros' },
+      { num: 10, label: 'Considerou abandonar por falta de perspectiva' },
+      { num: 4,  label: 'Dificuldade financeira para alimentação' }
+    ];
+
+    const state = {
+      cleanData: [],
+      filteredData: [],
+      summaryRows: [],
+      onlyComplete: false,
+      demoMetricRisk: false,
+      filters: {
+        campus: '',
+        centro: '',
+        curso: '',
+        grau: '',
+        sexo: '',
+        raca: '',
+        trabalha: '',
+        assistencia: '',
+        anoIni: '',
+        anoFim: ''
+      },
+      charts: {}
+    };
+
+    function initTheme() {
+      const saved = localStorage.getItem('ufes_blue_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ufes_blue_theme', next);
+      renderAllCharts();
+    });
+
+    function cleanStr(val) {
+      if (val === undefined || val === null) return null;
+      const s = String(val).replace(/\u00a0/g, ' ').trim();
+      if (!s || /^(na|n\/a|null|nan|none|-)$/i.test(s)) return null;
+      return s;
+    }
+
+    function normalizeRaca(raw) {
+      if (!raw) return 'Não Informado';
+      if (/^parda/i.test(raw)) return 'Parda';
+      if (/^negra|^preta/i.test(raw)) return 'Negra/Preta';
+      if (/^branca/i.test(raw)) return 'Branca';
+      if (/^ind[ií]gena/i.test(raw)) return 'Indígena';
+      if (/^amarela/i.test(raw)) return 'Amarela';
+      if (/prefiro/i.test(raw)) return 'Prefiro não informar';
+      return raw;
+    }
+
+    function shortenCentro(raw) {
+      if (!raw) return 'Não Informado';
+      const paren = raw.match(/\(([^)]+)\)/);
+      if (paren) return paren[1].toUpperCase();
+      const dash = raw.split('-');
+      if (dash.length > 1) return dash[dash.length - 1].trim().toUpperCase();
+      return raw;
+    }
+
+    function extractGrau(cursoRaw) {
+      if (!cursoRaw) return 'Não Informado';
+      if (/ead/i.test(cursoRaw)) return 'Licenciatura EaD';
+      if (/licenciatura/i.test(cursoRaw)) return 'Licenciatura';
+      if (/bacharelado/i.test(cursoRaw)) return 'Bacharelado';
+      return 'Bacharelado / Geral';
+    }
+
+    function cleanCursoName(cursoRaw) {
+      if (!cursoRaw) return 'Não Informado';
+      return cursoRaw
+        .replace(/\s*\(antigo[^)]+\)/gi, '')
+        .replace(/\s*[-–]\s*(Bacharelado|Licenciatura)(\s*EaD)?/gi, '')
+        .trim();
+    }
+
+    function detectDelimiter(text) {
+      const firstLine = text.split(/\r?\n/)[0] || '';
+      const semicolons = (firstLine.match(/;/g) || []).length;
+      const commas = (firstLine.match(/,/g) || []).length;
+      return semicolons > commas ? ';' : ',';
+    }
+
+    function processDataset(rows, sourceName) {
+      if (!rows || rows.length === 0) {
+        updateStatusBar(sourceName, 'Arquivo vazio ou formato inválido.', []);
+        return;
+      }
+
+      const headers = Object.keys(rows[0]);
+      const centroCols = headers.filter(h => h.startsWith('Centro de Ensino -'));
+      const cursoCols = headers.filter(h => h.endsWith('- Graduação'));
+
+      const likertMap = {};
+      headers.forEach(h => {
+        const m = h.match(/^(\d{1,2})\.\s/);
+        if (m) {
+          const num = parseInt(m[1], 10);
+          if (num >= 1 && num <= 50) likertMap[num] = h;
+        }
+      });
+
+      const processed = rows.map((row, idx) => {
+        const id = cleanStr(row['ID da resposta']) || String(idx + 1);
+        const ultimaPagina = parseInt(cleanStr(row['Última página']) || '0', 10);
+        const isComplete = ultimaPagina >= 7 || Boolean(cleanStr(row['Data de envio']));
+
+        const campus = cleanStr(row['Campus']) || 'Não Informado';
+
+        let rawCentro = null;
+        for (const col of centroCols) {
+          const v = cleanStr(row[col]);
+          if (v) { rawCentro = v; break; }
+        }
+
+        let rawCurso = null;
+        let fallbackCentroCol = null;
+        for (const col of cursoCols) {
+          const v = cleanStr(row[col]);
+          if (v) {
+            rawCurso = v;
+            fallbackCentroCol = col;
+            break;
+          }
+        }
+        if (!rawCentro && fallbackCentroCol) rawCentro = fallbackCentroCol;
+
+        const centro = shortenCentro(rawCentro);
+        const grau = extractGrau(rawCurso);
+        const curso = cleanCursoName(rawCurso);
+
+        const anoRaw = parseFloat(cleanStr(row['Ano de ingresso à Ufes']) || '');
+        const anoIngresso = (!isNaN(anoRaw) && anoRaw >= 2000 && anoRaw <= 2030) ? Math.round(anoRaw) : null;
+
+        const perRaw = parseFloat(cleanStr(row['Período Atual']) || '');
+        const periodoAtual = (!isNaN(perRaw) && perRaw >= 1 && perRaw <= 20) ? Math.round(perRaw) : null;
+
+        const trabalha = cleanStr(row['Trabalha atualmente?']) || 'Não Informado';
+        const assistencia = cleanStr(row['Recebe assistência estudantil?']) || 'Não Informado';
+        const sexo = cleanStr(row['Sexo biológico']) || 'Não Informado';
+        const raca = normalizeRaca(cleanStr(row['Informação étnico-racial']));
+
+        const answers = {};
+        let positiveSum = 0;
+        let positiveCount = 0;
+
+        for (let i = 1; i <= 50; i++) {
+          const colName = likertMap[i];
+          if (!colName) continue;
+          const val = parseFloat(cleanStr(row[colName]) || '');
+          if (!isNaN(val) && val >= 1 && val <= 5) {
+            answers[i] = val;
+            const favorableScore = NEGATIVE_ITEMS.has(i) ? (6 - val) : val;
+            positiveSum += favorableScore;
+            positiveCount++;
+          }
+        }
+
+        const indicePermanencia = positiveCount > 0 ? +(positiveSum / positiveCount).toFixed(2) : null;
+
+        const q10 = answers[10] || 0;
+        const q27 = answers[27] || 0;
+        const hasLikert = positiveCount > 0;
+        const emRiscoAbandono = hasLikert ? (q10 >= 4 || q27 >= 4) : null;
+
+        return {
+          id,
+          isComplete,
+          campus,
+          centro,
+          curso,
+          grau,
+          anoIngresso,
+          periodoAtual,
+          trabalha,
+          assistencia,
+          sexo,
+          raca,
+          answers,
+          indicePermanencia,
+          emRiscoAbandono
+        };
+      });
+
+      state.cleanData = processed;
+
+      const completos = processed.filter(d => d.isComplete).length;
+      const incompletos = processed.length - completos;
+
+      updateStatusBar(
+        sourceName,
+        `${processed.length.toLocaleString('pt-BR')} registros lidos.`,
+        [
+          `${completos} questionários completos`,
+          `${incompletos} parciais/incompletos`,
+          `${Object.keys(likertMap).length} itens Likert mapeados`
+        ]
+      );
+
+      populateFilterDropdowns();
+      applyFiltersAndRender();
+    }
+
+    function updateStatusBar(title, detail, badges = []) {
+      document.getElementById('sourceLabel').textContent = title;
+      document.getElementById('sourceDetail').textContent = detail;
+      const container = document.getElementById('qualityBadges');
+      container.innerHTML = '';
+      badges.forEach(b => {
+        const span = document.createElement('span');
+        span.className = 'badge';
+        span.textContent = b;
+        container.appendChild(span);
+      });
+    }
+
+    function parseCSVText(csvText, sourceLabel) {
+      const delimiter = detectDelimiter(csvText);
+      Papa.parse(csvText, {
+        header: true,
+        delimiter: delimiter,
+        skipEmptyLines: true,
+        complete: (results) => processDataset(results.data, sourceLabel),
+        error: (err) => updateStatusBar('Erro ao ler CSV', err.message, [])
+      });
+    }
+
+    async function tryAutoLoadCSV() {
+      // 1. Verifica se há CSV embutido no HTML
+      const embeddedEl = document.getElementById('embeddedCSV');
+      if (embeddedEl && embeddedEl.textContent.trim().length > 20) {
+        parseCSVText(embeddedEl.textContent.trim(), 'Base carregada do arquivo integrado');
+        return;
+      }
+
+      // 2. Tenta carregar via HTTP/HTTPS se estiver em servidor local ou web
+      if (window.location.protocol.startsWith('http')) {
+        for (const filename of DEFAULT_CSV_FILES) {
+          try {
+            const response = await fetch(`./${filename}`, { cache: 'no-store' });
+            if (response.ok) {
+              const text = await response.text();
+              if (text && text.trim().length > 20 && !text.trim().startsWith('<!DOCTYPE')) {
+                parseCSVText(text, `Carregado automaticamente: ${filename}`);
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      updateStatusBar(
+        'Leitura local (file://):',
+        'Clique no botão branco "📂 Selecionar CSV" no topo direito e selecione o arquivo dataset_final20261103.csv.',
+        ['Aguardando seleção do arquivo']
+      );
+    }
+
+    document.getElementById('csvFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const text = evt.target.result;
+        // Se houver caractere de substituição UTF-8 inválido, relê como ISO-8859-1
+        if (text.includes('\uFFFD')) {
+          const fallbackReader = new FileReader();
+          fallbackReader.onload = (e2) => parseCSVText(e2.target.result, `Arquivo carregado: ${file.name}`);
+          fallbackReader.readAsText(file, 'ISO-8859-1');
+        } else {
+          parseCSVText(text, `Arquivo carregado: ${file.name}`);
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    });
+
+    document.getElementById('btnToggleComplete').addEventListener('click', (e) => {
+      state.onlyComplete = !state.onlyComplete;
+      e.target.textContent = `🎯 Apenas Completos: ${state.onlyComplete ? 'Sim' : 'Não'}`;
+      applyFiltersAndRender();
+    });
+
+    document.getElementById('btnToggleDemoMetric').addEventListener('click', (e) => {
+      state.demoMetricRisk = !state.demoMetricRisk;
+      e.target.textContent = state.demoMetricRisk ? 'Ver Contagem (N)' : 'Ver Risco (%)';
+      renderDemografiaChart();
+    });
+
+    /* =========================================================================
+       FILTROS DINÂMICOS EM CASCATA: CAMPUS -> CENTRO DE ENSINO -> CURSO
+       ========================================================================= */
+    function uniqueSorted(arr) {
+      return [...new Set(arr.filter(v => v && v !== 'Não Informado'))]
+        .sort((a, b) => String(a).localeCompare(String(b), 'pt-BR'));
+    }
+
+    function updateCentroOptionsByCampus() {
+      let subset = state.cleanData;
+      if (state.filters.campus) {
+        subset = subset.filter(d => d.campus === state.filters.campus);
+      }
+      const validCentros = uniqueSorted(subset.map(d => d.centro));
+
+      if (state.filters.centro && !validCentros.includes(state.filters.centro)) {
+        state.filters.centro = '';
+      }
+
+      const placeholder = state.filters.campus
+        ? `Centros de ${state.filters.campus} (${validCentros.length})`
+        : 'Todos os Centros';
+
+      fillSelect('filterCentro', validCentros, placeholder);
+      document.getElementById('filterCentro').value = state.filters.centro;
+
+      updateCourseOptionsByCentro();
+    }
+
+    function updateCourseOptionsByCentro() {
+      let subset = state.cleanData;
+      if (state.filters.campus) {
+        subset = subset.filter(d => d.campus === state.filters.campus);
+      }
+      if (state.filters.centro) {
+        subset = subset.filter(d => d.centro === state.filters.centro);
+      }
+      const validCourses = uniqueSorted(subset.map(d => d.curso));
+
+      if (state.filters.curso && !validCourses.includes(state.filters.curso)) {
+        state.filters.curso = '';
+      }
+
+      const placeholder = state.filters.centro
+        ? `Cursos do ${state.filters.centro} (${validCourses.length})`
+        : (state.filters.campus
+            ? `Cursos de ${state.filters.campus} (${validCourses.length})`
+            : 'Todos os Cursos');
+
+      fillSelect('filterCurso', validCourses, placeholder);
+      document.getElementById('filterCurso').value = state.filters.curso;
+    }
+
+    function populateFilterDropdowns() {
+      const data = state.cleanData;
+
+      fillSelect('filterCampus', uniqueSorted(data.map(d => d.campus)), 'Todos os Campi');
+      updateCentroOptionsByCampus();
+      fillSelect('filterGrau', uniqueSorted(data.map(d => d.grau)), 'Todos');
+      fillSelect('filterSexo', uniqueSorted(data.map(d => d.sexo)), 'Todos');
+      fillSelect('filterRaca', uniqueSorted(data.map(d => d.raca)), 'Todas');
+      fillSelect('filterTrabalha', uniqueSorted(data.map(d => d.trabalha)), 'Todos');
+      fillSelect('filterAssistencia', uniqueSorted(data.map(d => d.assistencia)), 'Todos');
+
+      const anos = [...new Set(data.map(d => d.anoIngresso).filter(Boolean))].sort((a, b) => a - b);
+      fillSelect('filterAnoIni', anos, 'Início');
+      fillSelect('filterAnoFim', anos, 'Fim');
+    }
+
+    function fillSelect(id, options, placeholder) {
+      const sel = document.getElementById(id);
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">${placeholder}</option>`;
+      options.forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt;
+        sel.appendChild(o);
+      });
+      if (options.map(String).includes(String(prev))) sel.value = prev;
+    }
+
+    const FILTER_IDS = [
+      'filterCampus', 'filterCentro', 'filterCurso', 'filterGrau',
+      'filterSexo', 'filterRaca', 'filterTrabalha', 'filterAssistencia',
+      'filterAnoIni', 'filterAnoFim'
+    ];
+
+    FILTER_IDS.forEach(id => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        const key = id.replace('filter', '');
+        const normKey = key.charAt(0).toLowerCase() + key.slice(1);
+        state.filters[normKey] = e.target.value;
+
+        if (normKey === 'campus') {
+          updateCentroOptionsByCampus();
+        } else if (normKey === 'centro') {
+          updateCourseOptionsByCentro();
+        }
+
+        applyFiltersAndRender();
+      });
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      state.filters = {
+        campus: '', centro: '', curso: '', grau: '',
+        sexo: '', raca: '', trabalha: '', assistencia: '',
+        anoIni: '', anoFim: ''
+      };
+      FILTER_IDS.forEach(id => { document.getElementById(id).value = ''; });
+      updateCentroOptionsByCampus();
+      applyFiltersAndRender();
+    });
+
+    document.getElementById('tableSearch').addEventListener('input', () => renderSummaryTable());
+
+    function toggleCrossFilter(key, value) {
+      if (key === 'anoExact') {
+        if (state.filters.anoIni === String(value) && state.filters.anoFim === String(value)) {
+          state.filters.anoIni = '';
+          state.filters.anoFim = '';
+        } else {
+          state.filters.anoIni = String(value);
+          state.filters.anoFim = String(value);
+        }
+        document.getElementById('filterAnoIni').value = state.filters.anoIni;
+        document.getElementById('filterAnoFim').value = state.filters.anoFim;
+      } else {
+        state.filters[key] = (state.filters[key] === String(value)) ? '' : String(value);
+        const map = {
+          campus: 'filterCampus',
+          centro: 'filterCentro',
+          curso: 'filterCurso',
+          grau: 'filterGrau',
+          sexo: 'filterSexo',
+          raca: 'filterRaca'
+        };
+        if (map[key]) document.getElementById(map[key]).value = state.filters[key];
+        if (key === 'campus') {
+          updateCentroOptionsByCampus();
+        } else if (key === 'centro') {
+          updateCourseOptionsByCentro();
+        }
+      }
+      applyFiltersAndRender();
+    }
+
+    function toggleDemoCrossFilter(racaVal, sexoVal) {
+      const samePair = (state.filters.raca === racaVal && state.filters.sexo === sexoVal);
+      if (samePair) {
+        state.filters.raca = '';
+        state.filters.sexo = '';
+      } else {
+        state.filters.raca = racaVal;
+        state.filters.sexo = sexoVal;
+      }
+      document.getElementById('filterRaca').value = state.filters.raca;
+      document.getElementById('filterSexo').value = state.filters.sexo;
+      applyFiltersAndRender();
+    }
+
+    function renderActiveChips() {
+      const container = document.getElementById('activeChips');
+      container.innerHTML = '';
+      const labels = {
+        campus: 'Campus', centro: 'Centro', curso: 'Curso', grau: 'Grau',
+        sexo: 'Sexo Biológico', raca: 'Raça/Cor',
+        trabalha: 'Trabalha', assistencia: 'Assistência',
+        anoIni: 'Ingresso ≥', anoFim: 'Ingresso ≤'
+      };
+
+      Object.entries(state.filters).forEach(([k, v]) => {
+        if (!v) return;
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = `${labels[k] || k}: ${v} ✕`;
+        chip.onclick = () => {
+          state.filters[k] = '';
+          const map = {
+            campus: 'filterCampus', centro: 'filterCentro', curso: 'filterCurso', grau: 'filterGrau',
+            sexo: 'filterSexo', raca: 'filterRaca',
+            trabalha: 'filterTrabalha', assistencia: 'filterAssistencia',
+            anoIni: 'filterAnoIni', anoFim: 'filterAnoFim'
+          };
+          if (map[k]) document.getElementById(map[k]).value = '';
+          if (k === 'campus') {
+            updateCentroOptionsByCampus();
+          } else if (k === 'centro') {
+            updateCourseOptionsByCentro();
+          }
+          applyFiltersAndRender();
+        };
+        container.appendChild(chip);
+      });
+    }
+
+    function applyFiltersAndRender() {
+      const f = state.filters;
+      state.filteredData = state.cleanData.filter(d => {
+        if (state.onlyComplete && !d.isComplete) return false;
+        if (f.campus && d.campus !== f.campus) return false;
+        if (f.centro && d.centro !== f.centro) return false;
+        if (f.curso && d.curso !== f.curso) return false;
+        if (f.grau && d.grau !== f.grau) return false;
+        if (f.sexo && d.sexo !== f.sexo) return false;
+        if (f.raca && d.raca !== f.raca) return false;
+        if (f.trabalha && d.trabalha !== f.trabalha) return false;
+        if (f.assistencia && d.assistencia !== f.assistencia) return false;
+        if (f.anoIni && (!d.anoIngresso || d.anoIngresso < parseInt(f.anoIni, 10))) return false;
+        if (f.anoFim && (!d.anoIngresso || d.anoIngresso > parseInt(f.anoFim, 10))) return false;
+        return true;
+      });
+
+      renderActiveChips();
+      updateKPIs();
+      renderAllCharts();
+      buildAndRenderSummaryTable();
+    }
+
+    function updateKPIs() {
+      const data = state.filteredData;
+      const total = data.length;
+
+      document.getElementById('kpiTotal').textContent = total.toLocaleString('pt-BR');
+      const validLikert = data.filter(d => d.indicePermanencia !== null);
+      document.getElementById('kpiTotalSub').textContent = `${validLikert.length.toLocaleString('pt-BR')} com escala Likert preenchida`;
+
+      if (validLikert.length > 0) {
+        const avgPerm = validLikert.reduce((acc, d) => acc + d.indicePermanencia, 0) / validLikert.length;
+        document.getElementById('kpiIndicePerm').textContent = avgPerm.toFixed(2).replace('.', ',') + ' / 5';
+      } else {
+        document.getElementById('kpiIndicePerm').textContent = '—';
+      }
+
+      const validRisk = data.filter(d => d.emRiscoAbandono !== null);
+      const inRisk = validRisk.filter(d => d.emRiscoAbandono).length;
+      document.getElementById('kpiRiscoAbandono').textContent = validRisk.length > 0
+        ? ((inRisk / validRisk.length) * 100).toFixed(1).replace('.', ',') + '%'
+        : '—';
+      document.getElementById('kpiRiscoAbandonoSub').textContent = `${inRisk} de ${validRisk.length} respondentes em alerta`;
+
+      const validTrab = data.filter(d => d.trabalha === 'Sim' || d.trabalha === 'Não');
+      const simTrab = validTrab.filter(d => d.trabalha === 'Sim').length;
+      document.getElementById('kpiTrabalha').textContent = validTrab.length > 0
+        ? ((simTrab / validTrab.length) * 100).toFixed(1).replace('.', ',') + '%'
+        : '—';
+      document.getElementById('kpiTrabalhaSub').textContent = `${simTrab} trabalhadores de ${validTrab.length} válidos`;
+
+      const validAss = data.filter(d => d.assistencia === 'Sim' || d.assistencia === 'Não');
+      const simAss = validAss.filter(d => d.assistencia === 'Sim').length;
+      document.getElementById('kpiAssistencia').textContent = validAss.length > 0
+        ? ((simAss / validAss.length) * 100).toFixed(1).replace('.', ',') + '%'
+        : '—';
+      document.getElementById('kpiAssistenciaSub').textContent = `${simAss} recebem auxílio estudantil`;
+    }
+
+    function getThemeColors() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        text: isDark ? '#cbd5e1' : '#1e3a5f',
+        grid: isDark ? 'rgba(147, 197, 253, 0.14)' : 'rgba(15, 37, 68, 0.08)'
+      };
+    }
+
+    function destroyChart(id) {
+      if (state.charts[id]) {
+        state.charts[id].destroy();
+        delete state.charts[id];
+      }
+    }
+
+    function renderAllCharts() {
+      renderDimensoesChart();
+      renderCoorteChart();
+      renderCursosChart();
+      renderDemografiaChart();
+      renderFatoresChart();
+      renderPeriodosChart();
+    }
+
+    function renderDimensoesChart() {
+      destroyChart('chartDimensoes');
+      const theme = getThemeColors();
+      const labels = Object.keys(DIMENSIONS);
+
+      const means = labels.map(dim => {
+        const items = DIMENSIONS[dim];
+        let sum = 0, count = 0;
+        state.filteredData.forEach(d => {
+          items.forEach(i => {
+            const val = d.answers[i];
+            if (val) {
+              sum += NEGATIVE_ITEMS.has(i) ? (6 - val) : val;
+              count++;
+            }
+          });
+        });
+        return count > 0 ? +(sum / count).toFixed(2) : 0;
+      });
+
+      state.charts.chartDimensoes = new Chart(document.getElementById('chartDimensoes'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Média Favorável (1 a 5)',
+            data: means,
+            backgroundColor: [
+              BLUE_PALETTE.navy,
+              BLUE_PALETTE.royal,
+              BLUE_PALETTE.primary,
+              BLUE_PALETTE.medium,
+              BLUE_PALETTE.sky
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 1, max: 5, ticks: { color: theme.text }, grid: { color: theme.grid } },
+            y: { ticks: { color: theme.text, font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderCoorteChart() {
+      destroyChart('chartCoorte');
+      const theme = getThemeColors();
+      const byYear = {};
+
+      state.filteredData.forEach(d => {
+        if (!d.anoIngresso) return;
+        if (!byYear[d.anoIngresso]) byYear[d.anoIngresso] = { total: 0, risco: 0 };
+        byYear[d.anoIngresso].total++;
+        if (d.emRiscoAbandono) byYear[d.anoIngresso].risco++;
+      });
+
+      const years = Object.keys(byYear).sort((a, b) => a - b);
+
+      state.charts.chartCoorte = new Chart(document.getElementById('chartCoorte'), {
+        type: 'bar',
+        data: {
+          labels: years,
+          datasets: [
+            {
+              label: 'Sem Alerta de Abandono',
+              data: years.map(y => byYear[y].total - byYear[y].risco),
+              backgroundColor: BLUE_PALETTE.medium
+            },
+            {
+              label: 'Em Alerta de Abandono (≥4)',
+              data: years.map(y => byYear[y].risco),
+              backgroundColor: BLUE_PALETTE.navy
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) toggleCrossFilter('anoExact', years[elements[0].index]);
+          },
+          plugins: { legend: { labels: { color: theme.text } } },
+          scales: {
+            x: { stacked: true, ticks: { color: theme.text }, grid: { display: false } },
+            y: { stacked: true, ticks: { color: theme.text }, grid: { color: theme.grid } }
+          }
+        }
+      });
+    }
+
+    function renderCursosChart() {
+      destroyChart('chartCursos');
+      const theme = getThemeColors();
+      const map = {};
+
+      state.filteredData.forEach(d => {
+        if (!d.curso || d.curso === 'Não Informado') return;
+        if (!map[d.curso]) map[d.curso] = { total: 0, risco: 0, validRisk: 0 };
+        map[d.curso].total++;
+        if (d.emRiscoAbandono !== null) {
+          map[d.curso].validRisk++;
+          if (d.emRiscoAbandono) map[d.curso].risco++;
+        }
+      });
+
+      const ranked = Object.entries(map)
+        .map(([curso, v]) => ({
+          curso,
+          total: v.total,
+          riscoPct: v.validRisk > 0 ? +((v.risco / v.validRisk) * 100).toFixed(1) : 0
+        }))
+        .sort((a, b) => b.total - a.total)
+        .slice(0, 12);
+
+      state.charts.chartCursos = new Chart(document.getElementById('chartCursos'), {
+        type: 'bar',
+        data: {
+          labels: ranked.map(r => r.curso),
+          datasets: [
+            {
+              label: 'Respondentes',
+              data: ranked.map(r => r.total),
+              backgroundColor: BLUE_PALETTE.primary,
+              xAxisID: 'x'
+            },
+            {
+              label: 'Risco de Abandono (%)',
+              data: ranked.map(r => r.riscoPct),
+              backgroundColor: BLUE_PALETTE.sky,
+              xAxisID: 'x1'
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) toggleCrossFilter('curso', ranked[elements[0].index].curso);
+          },
+          plugins: { legend: { labels: { color: theme.text } } },
+          scales: {
+            x: { position: 'bottom', ticks: { color: theme.text }, grid: { color: theme.grid } },
+            x1: { position: 'top', max: 100, ticks: { color: theme.text, callback: v => `${v}%` }, grid: { display: false } },
+            y: { ticks: { color: theme.text, font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderDemografiaChart() {
+      destroyChart('chartDemografia');
+      const theme = getThemeColors();
+
+      const racaOrder = ['Branca', 'Parda', 'Negra/Preta', 'Indígena', 'Prefiro não informar'];
+      const presentRacas = racaOrder.filter(r => state.filteredData.some(d => d.raca === r));
+      state.filteredData.forEach(d => {
+        if (d.raca && d.raca !== 'Não Informado' && !presentRacas.includes(d.raca)) {
+          presentRacas.push(d.raca);
+        }
+      });
+
+      const sexos = ['Feminino', 'Masculino'];
+      const gridStats = {};
+      presentRacas.forEach(r => {
+        gridStats[r] = {
+          Feminino: { count: 0, risk: 0, validRisk: 0, permSum: 0, permCnt: 0 },
+          Masculino: { count: 0, risk: 0, validRisk: 0, permSum: 0, permCnt: 0 }
+        };
+      });
+
+      state.filteredData.forEach(d => {
+        if (!gridStats[d.raca] || !gridStats[d.raca][d.sexo]) return;
+        const cell = gridStats[d.raca][d.sexo];
+        cell.count++;
+        if (d.emRiscoAbandono !== null) {
+          cell.validRisk++;
+          if (d.emRiscoAbandono) cell.risk++;
+        }
+        if (d.indicePermanencia !== null) {
+          cell.permSum += d.indicePermanencia;
+          cell.permCnt++;
+        }
+      });
+
+      const getVal = (raca, sexo) => {
+        const c = gridStats[raca][sexo];
+        if (!state.demoMetricRisk) return c.count;
+        return c.validRisk > 0 ? +((c.risk / c.validRisk) * 100).toFixed(1) : 0;
+      };
+
+      state.charts.chartDemografia = new Chart(document.getElementById('chartDemografia'), {
+        type: 'bar',
+        data: {
+          labels: presentRacas,
+          datasets: [
+            {
+              label: 'Feminino',
+              data: presentRacas.map(r => getVal(r, 'Feminino')),
+              backgroundColor: BLUE_PALETTE.navy,
+              borderRadius: 4
+            },
+            {
+              label: 'Masculino',
+              data: presentRacas.map(r => getVal(r, 'Masculino')),
+              backgroundColor: BLUE_PALETTE.sky,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const el = elements[0];
+              const racaClicked = presentRacas[el.index];
+              const sexoClicked = sexos[el.datasetIndex];
+              toggleDemoCrossFilter(racaClicked, sexoClicked);
+            }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { color: theme.text } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const raca = presentRacas[ctx.dataIndex];
+                  const sexo = sexos[ctx.datasetIndex];
+                  const cell = gridStats[raca][sexo];
+                  const riscoPct = cell.validRisk > 0 ? ((cell.risk / cell.validRisk) * 100).toFixed(1) : '0.0';
+                  const permAvg = cell.permCnt > 0 ? (cell.permSum / cell.permCnt).toFixed(2) : '—';
+                  return `${sexo}: ${cell.count} est. | Risco: ${riscoPct}% | Índice Perm.: ${permAvg}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: state.demoMetricRisk ? 100 : undefined,
+              ticks: {
+                color: theme.text,
+                callback: v => state.demoMetricRisk ? `${v}%` : v
+              },
+              grid: { color: theme.grid }
+            },
+            y: { ticks: { color: theme.text, font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderFatoresChart() {
+      destroyChart('chartFatores');
+      const theme = getThemeColors();
+
+      const stats = RISK_HIGHLIGHTS.map(item => {
+        let valid = 0, high = 0;
+        state.filteredData.forEach(d => {
+          const val = d.answers[item.num];
+          if (val) {
+            valid++;
+            if (val >= 4) high++;
+          }
+        });
+        return {
+          label: item.label,
+          pct: valid > 0 ? +((high / valid) * 100).toFixed(1) : 0
+        };
+      }).sort((a, b) => b.pct - a.pct);
+
+      state.charts.chartFatores = new Chart(document.getElementById('chartFatores'), {
+        type: 'bar',
+        data: {
+          labels: stats.map(s => s.label),
+          datasets: [{
+            label: 'Concordam (Nota 4 ou 5) %',
+            data: stats.map(s => s.pct),
+            backgroundColor: BLUE_PALETTE.royal,
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { max: 100, ticks: { color: theme.text, callback: v => `${v}%` }, grid: { color: theme.grid } },
+            y: { ticks: { color: theme.text, font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderPeriodosChart() {
+      destroyChart('chartPeriodos');
+      const theme = getThemeColors();
+      const perMap = {};
+
+      state.filteredData.forEach(d => {
+        if (!d.periodoAtual || d.periodoAtual > 12) return;
+        if (!perMap[d.periodoAtual]) perMap[d.periodoAtual] = { permSum: 0, permCnt: 0, risk: 0, riskCnt: 0 };
+        if (d.indicePermanencia !== null) {
+          perMap[d.periodoAtual].permSum += d.indicePermanencia;
+          perMap[d.periodoAtual].permCnt++;
+        }
+        if (d.emRiscoAbandono !== null) {
+          perMap[d.periodoAtual].riskCnt++;
+          if (d.emRiscoAbandono) perMap[d.periodoAtual].risk++;
+        }
+      });
+
+      const periods = Object.keys(perMap).map(Number).sort((a, b) => a - b);
+
+      state.charts.chartPeriodos = new Chart(document.getElementById('chartPeriodos'), {
+        type: 'line',
+        data: {
+          labels: periods.map(p => `${p}º Per.`),
+          datasets: [
+            {
+              label: 'Risco de Abandono (%)',
+              data: periods.map(p => perMap[p].riskCnt > 0 ? +((perMap[p].risk / perMap[p].riskCnt) * 100).toFixed(1) : 0),
+              borderColor: BLUE_PALETTE.navy,
+              backgroundColor: 'rgba(15, 41, 74, 0.14)',
+              fill: true,
+              tension: 0.3,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Índice Permanência (1–5)',
+              data: periods.map(p => perMap[p].permCnt > 0 ? +(perMap[p].permSum / perMap[p].permCnt).toFixed(2) : null),
+              borderColor: BLUE_PALETTE.medium,
+              borderDash: [5, 4],
+              tension: 0.3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: theme.text } } },
+          scales: {
+            x: { ticks: { color: theme.text }, grid: { display: false } },
+            y: { position: 'left', min: 0, max: 100, ticks: { color: theme.text, callback: v => `${v}%` }, grid: { color: theme.grid } },
+            y1: { position: 'right', min: 1, max: 5, ticks: { color: theme.text }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function getModeLabel(countsObj) {
+      let best = '—', max = 0;
+      Object.entries(countsObj).forEach(([k, v]) => {
+        if (k !== 'Não Informado' && v > max) {
+          max = v;
+          best = k;
+        }
+      });
+      return best;
+    }
+
+    function buildAndRenderSummaryTable() {
+      const group = {};
+      state.filteredData.forEach(d => {
+        if (!d.curso || d.curso === 'Não Informado') return;
+        const key = `${d.campus}||${d.centro}||${d.curso}||${d.grau}`;
+        if (!group[key]) {
+          group[key] = {
+            Campus: d.campus,
+            Centro: d.centro,
+            Curso: d.curso,
+            Grau_Modalidade: d.grau,
+            Respondentes: 0,
+            sexoCounts: {},
+            racaCounts: {},
+            trabSim: 0,
+            trabValid: 0,
+            assSim: 0,
+            assValid: 0,
+            permSum: 0,
+            permCnt: 0,
+            riscoSim: 0,
+            riscoValid: 0
+          };
+        }
+        const r = group[key];
+        r.Respondentes++;
+        r.sexoCounts[d.sexo] = (r.sexoCounts[d.sexo] || 0) + 1;
+        r.racaCounts[d.raca] = (r.racaCounts[d.raca] || 0) + 1;
+
+        if (d.trabalha === 'Sim' || d.trabalha === 'Não') {
+          r.trabValid++;
+          if (d.trabalha === 'Sim') r.trabSim++;
+        }
+        if (d.assistencia === 'Sim' || d.assistencia === 'Não') {
+          r.assValid++;
+          if (d.assistencia === 'Sim') r.assSim++;
+        }
+        if (d.indicePermanencia !== null) {
+          r.permSum += d.indicePermanencia;
+          r.permCnt++;
+        }
+        if (d.emRiscoAbandono !== null) {
+          r.riscoValid++;
+          if (d.emRiscoAbandono) r.riscoSim++;
+        }
+      });
+
+      state.summaryRows = Object.values(group).map(r => {
+        const topSexo = getModeLabel(r.sexoCounts);
+        const topRaca = getModeLabel(r.racaCounts);
+        return {
+          Campus: r.Campus,
+          Centro: r.Centro,
+          Curso: r.Curso,
+          Grau_Modalidade: r.Grau_Modalidade,
+          Respondentes: r.Respondentes,
+          Perfil_Predominante: `${topSexo} • ${topRaca}`,
+          Trabalham_Pct: r.trabValid > 0 ? +((r.trabSim / r.trabValid) * 100).toFixed(1) : null,
+          Assistencia_Pct: r.assValid > 0 ? +((r.assSim / r.assValid) * 100).toFixed(1) : null,
+          Indice_Permanencia: r.permCnt > 0 ? +(r.permSum / r.permCnt).toFixed(2) : null,
+          Risco_Abandono_Pct: r.riscoValid > 0 ? +((r.riscoSim / r.riscoValid) * 100).toFixed(1) : null
+        };
+      }).sort((a, b) => b.Respondentes - a.Respondentes);
+
+      renderSummaryTable();
+    }
+
+    function renderSummaryTable() {
+      const term = document.getElementById('tableSearch').value.trim().toLowerCase();
+      const rows = state.summaryRows.filter(r =>
+        !term ||
+        r.Curso.toLowerCase().includes(term) ||
+        r.Centro.toLowerCase().includes(term) ||
+        r.Campus.toLowerCase().includes(term) ||
+        r.Perfil_Predominante.toLowerCase().includes(term)
+      );
+
+      const fmtPct = (v) => v !== null ? v.toFixed(1).replace('.', ',') + '%' : '—';
+      const fmtNum = (v) => v !== null ? v.toFixed(2).replace('.', ',') : '—';
+
+      document.getElementById('summaryTableBody').innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.Campus}</td>
+          <td><strong>${r.Centro}</strong></td>
+          <td>${r.Curso}</td>
+          <td>${r.Grau_Modalidade}</td>
+          <td>${r.Respondentes}</td>
+          <td>${r.Perfil_Predominante}</td>
+          <td>${fmtPct(r.Trabalham_Pct)}</td>
+          <td>${fmtPct(r.Assistencia_Pct)}</td>
+          <td><span class="pill-blue">${fmtNum(r.Indice_Permanencia)}</span></td>
+          <td><strong>${fmtPct(r.Risco_Abandono_Pct)}</strong></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tableCountInfo').textContent = `Exibindo ${rows.length} curso(s)`;
+    }
+
+    function downloadChartPNG(canvasId, filename) {
+      const chart = state.charts[canvasId];
+      if (!chart) return;
+      const link = document.createElement('a');
+      link.href = chart.toBase64Image('image/png', 1);
+      link.download = filename;
+      link.click();
+    }
+
+    document.getElementById('btnExportCSV').addEventListener('click', () => {
+      const csv = Papa.unparse(state.summaryRows, { delimiter: ';' });
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'permanencia_ufes_consolidado.csv';
+      link.click();
+    });
+
+    document.getElementById('btnExportXLSX').addEventListener('click', () => {
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.summaryRows), 'Resumo_Cursos');
+
+      const detailExport = state.filteredData.map(d => ({
+        ID: d.id,
+        Campus: d.campus,
+        Centro: d.centro,
+        Curso: d.curso,
+        Grau: d.grau,
+        Ano_Ingresso: d.anoIngresso,
+        Periodo_Atual: d.periodoAtual,
+        Sexo_Biologico: d.sexo,
+        Raca_Cor: d.raca,
+        Trabalha: d.trabalha,
+        Assistencia_Estudantil: d.assistencia,
+        Indice_Permanencia: d.indicePermanencia,
+        Alerta_Risco_Abandono: d.emRiscoAbandono === null ? '' : (d.emRiscoAbandono ? 'Sim' : 'Não')
+      }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detailExport), 'Registros_Filtrados');
+
+      XLSX.writeFile(wb, 'permanencia_ufes_consolidado.xlsx');
+    });
+
+    initTheme();
+    tryAutoLoadCSV();
+  </script>
+</body>
+</html>
