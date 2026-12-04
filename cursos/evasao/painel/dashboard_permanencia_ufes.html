@@ -618,6 +618,131 @@
       color: var(--blue-200);
     }
 
+    .about-legal-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--blue-800);
+    color: #4a4a4a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .legal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .legal-title h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.15rem;
+    color: #9e1b24;
+  }
+
+  .legal-title span {
+    font-size: 0.85rem;
+    color: #6c757d;
+  }
+
+  .btn-cite {
+    background-color: #ffffff;
+    color: #9e1b24;
+    border: 1px solid #9e1b24;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-cite:hover {
+    background-color: #9e1b24;
+    color: #ffffff;
+  }
+
+  .citation-box {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #f2a93b;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .citation-label {
+    margin: 0 0 0.6rem 0;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #333333;
+  }
+
+  .citation-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background-color: #f8f9fa;
+    border: 1px solid #ececec;
+    padding: 0.7rem 0.9rem;
+    border-radius: 4px;
+  }
+
+  .citation-content code {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.82rem;
+    color: #222222;
+    word-break: break-word;
+  }
+
+  .btn-copy {
+    background-color: #9e1b24;
+    color: #ffffff;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-copy:hover {
+    background-color: #7d141b;
+  }
+
+  .legal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .legal-card {
+    background-color: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 6px;
+    padding: 1.25rem;
+  }
+
+  .legal-card h4 {
+    margin: 0 0 0.6rem 0;
+    font-size: 0.95rem;
+    color: #2b2b2b;
+  }
+
+  .legal-card p {
+    margin: 0;
+    text-align: justify;
+    color: #555555;
+  }
+</style>
+
   </style>
 </head>
 <body>
@@ -630,7 +755,7 @@
   <!-- <img id="logoLeconImg" src="./images/simpa.jpeg" alt="Logo SiMPA" class="logo" width="180" height="80" style="flex-shrink: 0;" /> -->
   <div>
     <h1 style="margin: 0;">SiMPA - Sistema de Monitoramento da Permanência Acadêmica — Graduação Ufes</h1>
-    <p style="margin: 0.25rem 0 0 0;">Diagnóstico Multidimensional e Demográfico para Coordenações de Curso</p>
+    <p style="margin: 0.25rem 0 0 0;">Diagnóstico Multidimensional de Avaliação da Permanência Estudantil</p>
   </div>
 </div>
 
@@ -1024,9 +1149,51 @@
           </div>
         </section>
       </div>
+          <!-- Seção Legal e Citação (para inserir dentro da aba "Sobre") -->
+<section class="about-legal-section">
+  
+  <div class="legal-header">
+    <div class="legal-title">
+      <h3>Privacidade, Proteção de Dados e Propriedade Intelectual</h3>
+      <span>Diretrizes de conformidade e condições de uso das informações</span>
     </div>
+    <button type="button" id="btnAbrirCitacao" class="btn-cite" onclick="toggleCitacao()">
+      📋 Como citar este painel
+    </button>
+  </div>
+
+  <!-- Caixa Expansível de Citação (oculta por padrão) -->
+  <div id="boxCitacao" class="citation-box" style="display: none;">
+    <p class="citation-label">Sugestão de referência bibliográfica (ABNT):</p>
+    <div class="citation-content">
+      <code id="textoCitacao">FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória, ES: Ufes, 2026. Disponível em: &lt;URL-DO-PAINEL&gt;. Acesso em: dez. 2026.</code>
+      <button type="button" id="btnCopiarCitacao" class="btn-copy" onclick="copiarCitacao()">Copiar</button>
+    </div>
+  </div>
+
+  <!-- Cards de LGPD e Direitos Autorais -->
+  <div class="legal-grid">
+    <div class="legal-card">
+      <h4>1. Proteção de Dados e Privacidade (LGPD)</h4>
+      <p>
+        Os dados apresentados neste painel foram coletados por meio de instrumento próprio e passam por processo de agregação e anonimização, em conformidade com os <strong>arts. 5º (incisos III e XI), 6º e 12 da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)</strong>. Não são exibidas informações que permitam a identificação direta ou indireta dos respondentes. É vedada a utilização das informações aqui disponibilizadas para fins comerciais, de prospecção ou incompatíveis com o objetivo informativo e analítico deste levantamento.
+      </p>
+    </div>
+
+    <div class="legal-card">
+      <h4>2. Direitos Autorais e Condições de Uso (LDA)</h4>
+      <p>
+        A concepção do instrumento de coleta, a estruturação da base de dados, a metodologia de análise e a visualização deste painel constituem criação intelectual protegida pela <strong>Lei de Direitos Autorais (Lei nº 9.610/1998, art. 7º, inciso XIII, e arts. 29 e 33)</strong>. A reprodução de gráficos, tabelas ou indicadores para fins acadêmicos, jornalísticos ou institucionais é permitida mediante <strong>citação obrigatória da fonte e autoria</strong> (art. 46, inciso III). A extração automatizada (<em>web scraping</em>), redistribuição do banco de dados ou uso comercial sem autorização prévia do autor são proibidos.
+      </p>
+    </div>
+  </div>
+
+</section>
+    </div>
+
   </main>
 
+  
   <!-- OPCIONAL: Cole o conteúdo do arquivo CSV entre as tags abaixo para carregamento automático offline (file://) -->
   <script id="embeddedCSV" type="text/csv"></script>
 
@@ -2191,7 +2358,47 @@
 
       XLSX.writeFile(wb, 'permanencia_ufes_consolidado.xlsx');
     });
+    
+  function toggleCitacao() {
+    const box = document.getElementById("boxCitacao");
+    const btn = document.getElementById("btnAbrirCitacao");
+    const estaOculto = box.style.display === "none" || box.style.display === "";
 
+    if (estaOculto) {
+      box.style.display = "block";
+      btn.innerText = "✖ Fechar citação";
+    } else {
+      box.style.display = "none";
+      btn.innerText = "📋 Como citar este painel";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const meses = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+  const hoje = new Date();
+  // const dataAcesso = `${meses[hoje.getMonth()]} ${hoje.getFullYear()}`;
+  const urlAtual = window.location.href;
+  
+  const elCitacao = document.getElementById("textoCitacao");
+  if (elCitacao) {
+    elCitacao.innerText = `FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória: UFES, Departamento de Estatística, Laboratório de Estatística e Computação Natural, 2026. Disponível em: <${urlAtual}>. Acesso em: ${hoje.toLocaleDateString()}.`;
+  }
+});
+
+  function copiarCitacao() {
+    const texto = document.getElementById("textoCitacao").innerText;
+    const btn = document.getElementById("btnCopiarCitacao");
+    
+    navigator.clipboard.writeText(texto).then(() => {
+      const original = btn.innerText;
+      btn.innerText = "Copiado!";
+      btn.style.backgroundColor = "#2e7d32";
+      setTimeout(() => {
+        btn.innerText = original;
+        btn.style.backgroundColor = "#9e1b24";
+      }, 2000);
+    });
+  }
     initTheme();
     tryAutoLoadCSV();
   </script>
