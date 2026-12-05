@@ -1280,7 +1280,7 @@
   </div>
 
   <!-- Caixa Expansível de Citação (oculta por padrão) -->
-  <div id="boxCitacao" class="citation-box" style="display: none;">
+  <div id="boxCitacao2" class="citation-box" style="display: none;">
     <p class="citation-label">Sugestão de referência bibliográfica (ABNT):</p>
     <div class="citation-content">
       <code id="textoCitacao">FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória, ES: Ufes, 2026. Disponível em: &lt;URL-DO-PAINEL&gt;. Acesso em: dez. 2026.</code>
@@ -2653,14 +2653,17 @@
     
   function toggleCitacao() {
     const box = document.getElementById("boxCitacao");
+    const box2 = document.getElementById("boxCitacao2");
     const btn = document.getElementById("btnAbrirCitacao");
     const estaOculto = box.style.display === "none" || box.style.display === "";
 
     if (estaOculto) {
       box.style.display = "block";
+      box2.style.display = "block";
       btn.innerText = "✖ Fechar citação";
     } else {
       box.style.display = "none";
+      box2.style.display = "none";
       btn.innerText = "📋 Como citar este painel";
     }
   }
