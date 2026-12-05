@@ -1283,8 +1283,8 @@
   <div id="boxCitacao2" class="citation-box" style="display: none;">
     <p class="citation-label">Sugestão de referência bibliográfica (ABNT):</p>
     <div class="citation-content">
-      <code id="textoCitacao">FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória, ES: Ufes, 2026. Disponível em: &lt;URL-DO-PAINEL&gt;. Acesso em: dez. 2026.</code>
-      <button type="button" id="btnCopiarCitacao" class="btn-copy" onclick="copiarCitacao()">Copiar</button>
+      <code id="textoCitacao2">FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória, ES: Ufes, 2026. Disponível em: &lt;URL-DO-PAINEL&gt;. Acesso em: dez. 2026.</code>
+      <button type="button" id="btnCopiarCitacao2" class="btn-copy" onclick="copiarCitacao()">Copiar</button>
     </div>
   </div>
 
@@ -2675,22 +2675,33 @@
   const urlAtual = window.location.href;
   
   const elCitacao = document.getElementById("textoCitacao");
+  const elCitacao2 = document.getElementById("textoCitacao2");
   if (elCitacao) {
     elCitacao.innerText = `FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória: UFES, Departamento de Estatística, Laboratório de Estatística e Computação Natural, 2026. Disponível em: <${urlAtual}>. Acesso em: ${hoje.toLocaleDateString()}.`;
+  }
+  if (elCitacao2) {
+    elCitacao2.innerText = `FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória: UFES, Departamento de Estatística, Laboratório de Estatística e Computação Natural, 2026. Disponível em: <${urlAtual}>. Acesso em: ${hoje.toLocaleDateString()}.`;
   }
 });
 
   function copiarCitacao() {
     const texto = document.getElementById("textoCitacao").innerText;
+    const texto2 = document.getElementById("textoCitacao2").innerText;
     const btn = document.getElementById("btnCopiarCitacao");
+    const btn2 = document.getElementById("btnCopiarCitacao2");
     
     navigator.clipboard.writeText(texto).then(() => {
       const original = btn.innerText;
+      const original2 = btn2.innerText;
       btn.innerText = "Copiado!";
       btn.style.backgroundColor = "#2e7d32";
+      btn2.innerText = "Copiado!";
+      btn2.style.backgroundColor = "#2e7d32";
       setTimeout(() => {
         btn.innerText = original;
         btn.style.backgroundColor = "#9e1b24";
+        btn2.innerText = original2;
+        btn2.style.backgroundColor = "#9e1b24";
       }, 2000);
     });
   }
