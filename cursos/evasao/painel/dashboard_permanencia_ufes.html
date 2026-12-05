@@ -741,6 +741,82 @@
     text-align: justify;
     color: #555555;
   }
+
+  /* Grade de Links de Relatórios */
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .report-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--blue-600);
+      border-radius: 10px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .report-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .report-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--blue-100);
+      color: var(--blue-900);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    [data-theme="dark"] .report-badge {
+      background-color: rgba(37, 99, 235, 0.22);
+      color: var(--blue-200);
+    }
+
+    .report-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .report-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-open-report {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: var(--blue-700);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-open-report:hover {
+      background-color: var(--blue-800);
+    }
 </style>
 
   </style>
@@ -762,6 +838,7 @@
     <div class="header-actions">
       <nav class="nav-tabs" aria-label="Navegação principal">
         <button type="button" class="tab-btn active" data-tab="dashboardPanel">📊 Painel Analítico</button>
+        <button type="button" class="tab-btn" data-tab="reportPanel">📑 Relatórios</button>
         <button type="button" class="tab-btn" data-tab="aboutPanel">ℹ️ Sobre</button>
       </nav>
 
@@ -1019,7 +1096,222 @@
     </div>
 
     <!-- =====================================================================
-         ABA 2: SOBRE & CRÉDITOS
+         ABA 2: RELATÓRIOS
+         ===================================================================== -->
+    <div id="reportPanel" class="tab-panel">
+      <div class="section-intro">
+      <h2>Relatórios e Apresentações Disponíveis</h2>
+      <p>Selecione um documento abaixo para acessar a visualização completa.</p>
+      <br></br>
+    </div>  
+
+    <div class="reports-grid">
+      <!-- Relatório Principal Solicitado -->
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • CCE</span>
+          <h3>Evasão no primeiro ano nos cursos de Ciências Exatas da Ufes.</h3>
+          <p>
+            Análise da associação entre as características registradas no ingresso pelo Sisu e a saída no 1º ano nos 7 cursos do Centro de Ciências Exatas (CCE/Ufes), abrangendo 6 coortes (2019 a 2024) — incluindo duas de calendário alterado (ensino remoto e greve).
+          </p>
+        </div>
+        <a href="https://bit.ly/4jxK6vL" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • CCE</span>
+          <h3>Algumas propostas para minimizar a evasão nos cursos de Ciências Exatas da Ufes.</h3>
+          <p>
+            Integração entre os achados longitudinais dos registros acadêmicos do CCE (2019–2024) e os dados primários de 87 estudantes completos das áreas de Exatas (37 do CCE e 50 de Exatas no CCENS, Ceunes e CT) extraídos do levantamento institucional.
+          </p>
+        </div>
+        <a href="https://bit.ly/4AU0xbH" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Perfil</span>
+          <h3>Perfil Sociodemográfico, Vulnerabilidade Psicoemocional e Risco de Evasão na Ufes.</h3>
+          <p>
+            Avaliação estatística da influência de Sexo Biológico, Raça/Cor, Trabalho Atual e Assistência Estudantil sobre os indicadores de evasão e vulnerabilidade psicoemocional nos 11 Centros de Ensino da Ufes.
+          </p>
+        </div>
+        <a href="https://bit.ly/4tjfzVC" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Perfil</span>
+          <h3>Perfil dos Alunos com Alta Chance de Evasão por Centro de Ensino e Curso.</h3>
+          <p>
+            Análise detalhada dos perfis dos alunos que apresentam maior risco de evasão, considerando os dados de cada centro de ensino e curso.
+          </p>
+        </div>
+        <a href="https://bit.ly/4COdntU" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • TRI</span>
+          <h3>Funcionamento Diferencial do Item (DIF) e Consolidado de Fatores de Evasão.</h3>
+          <p>
+            Análise do funcionamento diferencial dos itens de um teste padronizado e a consolidação dos fatores que contribuem para a evasão estudantil.
+          </p>
+        </div>
+        <a href="https://bit.ly/48LC78n" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Perfil</span>
+          <h3>Perfis de Alunos com Alta Chance de Evasão: Administração (Diurno) e Cursos do CCJE.</h3>
+          <p>
+            Análise segmentada dos estudantes em risco crítico de abandono no curso de Administração — Bacharelado (Goiabeiras), contrastada com os demais cursos de graduação do CCJE. 
+          </p>
+        </div>
+        <a href="https://bit.ly/4g7DG4e" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Dimensões</span>
+          <h3>O que ameaça a permanência estudantil na Ufes?</h3>
+          <p>
+            Análise das principais ameaças à permanência estudantil na Ufes, com base em dados e informações coletadas. Os dados confirmam a centralidade da vulnerabilidade psicoemocional (fator mais prevalente) e da vulnerabilidade financeira (maior vetor direto de ideação de abandono por custo). 
+          </p>
+        </div>
+        <a href="https://bit.ly/4tmRBJt" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+       <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Dimensões</span>
+          <h3>Panorama das 7 Dimensões de Permanência e Evasão por Centros Acadêmicos na Ufes.</h3>
+          <p>
+           Análise comparativa integral dos 11 Centros Acadêmicos (Goiabeiras, Alegre, Maruípe e São Mateus) nas 7 dimensões psicométricas (D1 a D7) e no Índice Geral de Vulnerabilidade (IGV), evidenciando onde concentram-se os gargalos de desempenho, pressão financeira e desgaste psicoemocional.
+          </p>
+        </div>
+        <a href="https://bit.ly/3XVc8Ja" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+       <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Dimensões</span>
+          <h3>Dimensões que mais impactam na Vulnerabilidade Psicoemocional.</h3>
+          <p>
+            Análise psicométrica para avaliar como Adaptabilidade de Carreira, Expectativas de Carreira, Vulnerabilidade Financeira e Desempenho Acadêmico se relacionam com o desgaste emocional nos 11 Centros Acadêmicos da Ufes. 
+          </p>
+        </div>
+        <a href="https://bit.ly/4tubHBw" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Dimensões</span>
+          <h3>Vulnerabilidade Psicoemocional e Financeira por Centros Acadêmicos e Cursos na Ufes.</h3>
+          <p>
+            Análise das duas dimensões diretas de risco do instrumento — D7. Vulnerabilidade Psicoemocional (7 itens) e D5. Vulnerabilidade Financeira (8 itens) — integrando médias, percentuais em faixa crítica (≥ 3,5) e Coeficientes de Variação (CV = DP / Média) para distinguir riscos coletivos homogêneos de bolsões focalizados de vulnerabilidade.
+          </p>
+        </div>
+        <a href="https://bit.ly/4CsUgoU" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Dimensões</span>
+          <h3> Impactos Funcionais da Ansiedade, Sobrecarga, Esgotamento, Concentração e Problemas Emocionais na Ufes.</h3>
+          <p>
+            Avaliação operacional dos cinco mecanismos específicos de prejuízo acadêmico relatados pelos discentes — Ansiedade que bloqueia a concentração (P31), Sobrecarga com demandas (P44), Esgotamento/cansaço extremo (P38), Dificuldades de concentração/foco (P48 e P12 inv.) e Problemas emocionais que afetam o desempenho (P45) — sintetizados no Índice de Impacto Funcional nas Atividades Acadêmicas (IFAE) e analisados via Coeficientes de Variação (CV%). 
+          </p>
+        </div>
+        <a href="https://bit.ly/3VoaP4M" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <article class="report-card">
+        <div>
+          <span class="report-badge">Relatório Interativo • Permanência</span>
+          <h3> Algumas propostas para minimizar a evasão nos cursos da Ufes.</h3>
+          <p>
+            A partir das correlações empíricas do Índice de Risco de Abandono (IRAE) na Ufes, este plano estrutura intervenções de alto retorno preventivo — com destaque para Atividades Físicas e Integração Esportiva (ancoradas no efeito protetor observado no CEFD) e Hábitos de Estudo e Planejamento Acadêmico (que reduzem em 24% o risco de evasão e em 27% a vulnerabilidade psicoemocional).
+          </p>
+        </div>
+        <a href="https://bit.ly/4jiX92P" target="_blank" rel="noopener noreferrer" class="btn-open-report">
+          Acessar Relatório ↗
+        </a>
+      </article>
+
+      <!-- Para adicionar novos relatórios no futuro, basta duplicar o bloco <article class="report-card"> acima -->
+    </div>
+
+      <!-- Seção Legal e Citação (para inserir dentro da aba "Sobre") -->
+    <section class="about-legal-section">
+  
+  <div class="legal-header">
+    <div class="legal-title">
+      <h3>Privacidade, Proteção de Dados e Propriedade Intelectual</h3>
+      <span>Diretrizes de conformidade e condições de uso das informações</span>
+    </div>
+    <button type="button" id="btnAbrirCitacao" class="btn-cite" onclick="toggleCitacao()">
+      📋 Como citar este painel
+    </button>
+  </div>
+
+  <!-- Caixa Expansível de Citação (oculta por padrão) -->
+  <div id="boxCitacao" class="citation-box" style="display: none;">
+    <p class="citation-label">Sugestão de referência bibliográfica (ABNT):</p>
+    <div class="citation-content">
+      <code id="textoCitacao">FAJARDO, F. A. M. SiMPA - Sistema de Monitoramento da Permanência Acadêmica: Diagnóstico Multidimensional de Avaliação da Permanência Estudantil. Vitória, ES: Ufes, 2026. Disponível em: &lt;URL-DO-PAINEL&gt;. Acesso em: dez. 2026.</code>
+      <button type="button" id="btnCopiarCitacao" class="btn-copy" onclick="copiarCitacao()">Copiar</button>
+    </div>
+  </div>
+
+  <!-- Cards de LGPD e Direitos Autorais -->
+  <div class="legal-grid">
+    <div class="legal-card">
+      <h4>1. Proteção de Dados e Privacidade (LGPD)</h4>
+      <p>
+        Os dados apresentados neste painel foram coletados por meio de instrumento próprio e passam por processo de agregação e anonimização, em conformidade com os <strong>arts. 5º (incisos III e XI), 6º e 12 da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)</strong>. Não são exibidas informações que permitam a identificação direta ou indireta dos respondentes. É vedada a utilização das informações aqui disponibilizadas para fins comerciais, de prospecção ou incompatíveis com o objetivo informativo e analítico deste levantamento.
+      </p>
+    </div>
+
+    <div class="legal-card">
+      <h4>2. Direitos Autorais e Condições de Uso (LDA)</h4>
+      <p>
+        A concepção do instrumento de coleta, a estruturação da base de dados, a metodologia de análise e a visualização deste painel constituem criação intelectual protegida pela <strong>Lei de Direitos Autorais (Lei nº 9.610/1998, art. 7º, inciso XIII, e arts. 29 e 33)</strong>. A reprodução de gráficos, tabelas ou indicadores para fins acadêmicos, jornalísticos ou institucionais é permitida mediante <strong>citação obrigatória da fonte e autoria</strong> (art. 46, inciso III). A extração automatizada (<em>web scraping</em>), redistribuição do banco de dados ou uso comercial sem autorização prévia do autor são proibidos.
+      </p>
+    </div>
+  </div>
+
+</section>
+    </div>
+
+
+
+    <!-- =====================================================================
+         ABA 3: SOBRE & CRÉDITOS
          ===================================================================== -->
     <div id="aboutPanel" class="tab-panel">
       <div class="about-grid">
@@ -1027,12 +1319,12 @@
         <section class="about-card col-7">
           <h2>Créditos Institucionais</h2>
           <p>
-            O <strong>Observatório de Permanência Estudantil — Graduação UFES</strong> é uma iniciativa de análise estatística e visualização interativa desenvolvida pelo <strong>LECON — Laboratório de Estatística e Computação Natural</strong>, vinculado ao <strong>Departamento de Estatística (DEST)</strong> do Centro de Ciências Exatas (CCE) da Universidade Federal do Espírito Santo (Ufes), coordenado pelo Prof. Dr. Fabio A. Fajardo Molinares (fabio.molinares@ufes.br).
+            O <strong>SiMPA - Sistema de Monitoramento da Permanência Acadêmica</strong> é uma ferramenta interativa que permite explorar dados coletados por meio do instrumento psicométrico <a href="https://bit.ly/49AD9nK" target="_blank">PERMANECE-Ufes</a>, desenvolvido pelo Laboratório de Estatística e Computação Natural (LECON) sob a orientação do Prof. Dr. Fabio A. Fajardo Molinares (fabio.molinares@ufes.br).
           </p>
           <p>
-            O painel tem como objetivo subsidiar coordenações de cursos de graduação, direções de Centros e gestores acadêmicos com diagnósticos multidimensionais e demográficos sobre fatores financeiros, acadêmicos, emocionais, institucionais e vocacionais associados à permanência discente.
+            O objetivo principal do painel é fornecer informações detalhadas sobre a situação de permanência dos estudantes, permitindo identificar fatores de risco e vulnerabilidades que possam impactar a conclusão dos cursos de graduação. Através de filtros dinâmicos, os usuários podem segmentar os dados por campus, centro de ensino, curso, grau/modalidade, sexo biológico, raça/cor, situação de trabalho, assistência estudantil e período de ingresso. Os indicadores-chave são recalculados em tempo real conforme os filtros são aplicados.
           </p>
-
+          
           <div class="logos-showcase">
             <!-- Logo LECON -->
             <div class="logo-slot">
