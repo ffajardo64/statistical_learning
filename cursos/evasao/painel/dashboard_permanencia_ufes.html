@@ -11,35 +11,35 @@
 
   <style>
     :root {
-      --bg-page: #f1f5fb;
+      --bg-page: #f0f7fa;
       --bg-card: #ffffff;
-      --bg-subtle: #e6eef8;
-      --text-primary: #0f2544;
-      --text-secondary: #334e68;
-      --text-muted: #627d98;
-      --border-color: #cbd9ec;
-      --shadow-sm: 0 1px 3px rgba(15, 37, 68, 0.08);
+      --bg-subtle: #e1eff5;
+      --text-primary: #0b2536;
+      --text-secondary: #2c4c63;
+      --text-muted: #587b94;
+      --border-color: #c2dce8;
+      --shadow-sm: 0 1px 3px rgba(11, 37, 54, 0.08);
 
-      --blue-950: #0c1f3d;
-      --blue-900: #102a4c;
-      --blue-800: #1e40af;
-      --blue-700: #1d4ed8;
-      --blue-600: #2563eb;
-      --blue-500: #3b82f6;
-      --blue-400: #60a5fa;
-      --blue-300: #93c5fd;
-      --blue-200: #bfdbfe;
-      --blue-100: #dbeafe;
+      --blue-950: #082032;
+      --blue-900: #0e344d;
+      --blue-800: #134e6f;
+      --blue-700: #0284c7;
+      --blue-600: #0ea5e9;
+      --blue-500: #38bdf8;
+      --blue-400: #7dd3fc;
+      --blue-300: #bae6fd;
+      --blue-200: #e0f2fe;
+      --blue-100: #f0f9ff;
     }
 
     [data-theme="dark"] {
-      --bg-page: #071120;
-      --bg-card: #0d1b30;
-      --bg-subtle: #152847;
-      --text-primary: #e6f0ff;
-      --text-secondary: #b6c9e6;
-      --text-muted: #7f9bc2;
-      --border-color: #1e3a63;
+      --bg-page: #06131c;
+      --bg-card: #0b1f2d;
+      --bg-subtle: #122e42;
+      --text-primary: #e6f6fc;
+      --text-secondary: #aed4e6;
+      --text-muted: #72a1ba;
+      --border-color: #1b435e;
       --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
@@ -136,7 +136,7 @@
     .status-bar {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-left: 4px solid var(--blue-600);
+      border-left: 4px solid var(--blue-800);
       border-radius: 8px;
       padding: 0.75rem 1rem;
       margin-bottom: 1.25rem;
@@ -752,7 +752,7 @@
     .report-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-top: 4px solid var(--blue-600);
+      border-top: 4px solid var(--blue-800);
       border-radius: 10px;
       padding: 1.4rem;
       box-shadow: var(--shadow-sm);
@@ -804,7 +804,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      background-color: var(--blue-700);
+      background-color: var(--blue-800);
       color: #ffffff;
       text-decoration: none;
       font-size: 0.85rem;
@@ -815,7 +815,7 @@
     }
 
     .btn-open-report:hover {
-      background-color: var(--blue-800);
+      background-color: var(--blue-900);
     }
 </style>
 
@@ -1493,14 +1493,14 @@
     const DEFAULT_CSV_FILES = ['dataset_final20261103.csv'];
 
     const BLUE_PALETTE = {
-      navy: '#0f294a',
-      royal: '#1d4ed8',
-      primary: '#2563eb',
-      medium: '#3b82f6',
-      sky: '#60a5fa',
-      ice: '#93c5fd',
-      pale: '#bfdbfe',
-      slateBlue: '#476b99'
+      navy: '#0e344d',
+      royal: '#0284c7',
+      primary: '#0ea5e9',
+      medium: '#38bdf8',
+      sky: '#7dd3fc',
+      ice: '#bae6fd',
+      pale: '#e0f2fe',
+      slateBlue: '#487694'
     };
 
     const NEGATIVE_ITEMS = new Set([
@@ -1825,7 +1825,7 @@
 
       updateStatusBar(
         'Leitura local (file://):',
-        'Clique no botão branco "📂 Selecionar CSV" no topo direito e selecione o arquivo dataset_final20261103.csv.',
+        'Carregando arquivo CSV automaticamente: dataset_final20261103.csv.',
         ['Aguardando seleção do arquivo']
       );
     }
@@ -2120,8 +2120,8 @@
     function getThemeColors() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       return {
-        text: isDark ? '#cbd5e1' : '#1e3a5f',
-        grid: isDark ? 'rgba(147, 197, 253, 0.14)' : 'rgba(15, 37, 68, 0.08)'
+        text: isDark ? '#cbe7f5' : '#134e6f',
+        grid: isDark ? 'rgba(186, 230, 253, 0.14)' : 'rgba(11, 37, 54, 0.08)'
       };
     }
 
