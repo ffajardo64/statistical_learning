@@ -2609,8 +2609,8 @@
       document.getElementById('tableCountInfo').textContent = `Exibindo ${rows.length} curso(s)`;
     }
 
-    function downloadChart(chartId, filename = 'grafico-simpa.png') {
-  const sourceCanvas = document.getElementById(chartId);
+    function downloadChart(canvasId, filename = 'grafico-simpa.png') {
+  const sourceCanvas = document.getElementById(canvasId);
   if (!sourceCanvas) return;
 
   // 1. Cria um canvas temporário com as mesmas dimensões do gráfico
