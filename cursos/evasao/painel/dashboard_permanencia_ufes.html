@@ -2609,72 +2609,14 @@
       document.getElementById('tableCountInfo').textContent = `Exibindo ${rows.length} curso(s)`;
     }
 
-    function downloadChart(canvasId, filename = 'grafico-simpa.png') {
-  const sourceCanvas = document.getElementById(canvasId);
-  if (!sourceCanvas) return;
-
-  // 1. Cria um canvas temporário com as mesmas dimensões do gráfico
-  const tempCanvas = document.createElement('canvas');
-  tempCanvas.width = sourceCanvas.width;
-  tempCanvas.height = sourceCanvas.height;
-  const ctx = tempCanvas.getContext('2d');
-
-  // 2. Define a cor de fundo conforme o tema atual (claro ou escuro)
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  ctx.fillStyle = isDark ? '#1e293b' : '#ffffff';
-  ctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
-
-  // 3. Desenha o gráfico original do Chart.js por cima do fundo
-  ctx.drawImage(sourceCanvas, 0, 0);
-
-  // 4. Configura e desenha a marca d'água
-  // ctx.save();
-  
-/*   // Opção A: Texto diagonal centralizado (translúcido)
-  const fontSize = Math.max(20, Math.floor(tempCanvas.width / 18));
-  ctx.font = `bold ${fontSize}px system-ui, -apple-system, sans-serif`;
-  ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(30, 58, 95, 0.08)';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  ctx.translate(tempCanvas.width / 2, tempCanvas.height / 2);
-  ctx.rotate(-25 * Math.PI / 180); // Inclinação de -25 graus
-  ctx.fillText('SiMPA • LECON / DEST-UFES', 0, 0);
-  
-  ctx.restore();
-
-  // Opção B (Rodapé discreto institucional - pode ser usado junto ou no lugar da Opção A)
-  ctx.save();
-  const footerSize = Math.max(11, Math.floor(tempCanvas.width / 65));
-  ctx.font = `600 ${footerSize}px system-ui, -apple-system, sans-serif`;
-  ctx.fillStyle = isDark ? 'rgba(203, 213, 225, 0.55)' : 'rgba(71, 85, 105, 0.55)';
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText('Fonte: Observatório de Permanência Estudantil (LECON / UFES)', tempCanvas.width - 14, tempCanvas.height - 10);
-  ctx.restore(); */
-
-  const logoImg = document.getElementById('logoLeconImg');
-  if (logoImg && logoImg.complete) {
-    ctx.save();
-    ctx.globalAlpha = 0.15; // 15% de opacidade
-    const logoWidth = tempCanvas.width * 0.25; // 25% da largura do gráfico
-    const logoHeight = (logoImg.naturalHeight / logoImg.naturalWidth) * logoWidth;
-    ctx.drawImage(
-      logoImg,
-      (tempCanvas.width - logoWidth) / 2,
-      (tempCanvas.height - logoHeight) / 2,
-      logoWidth,
-      logoHeight
-    );
-    ctx.restore();
-  }
-
-  // 5. Dispara o download do arquivo PNG com a marca d'água
-  const link = document.createElement('a');
-  link.download = filename;
-  link.href = tempCanvas.toDataURL('image/png', 1.0);
-  link.click();
-}
+    function downloadChartPNG(canvasId, filename) {
+      const chart = state.charts[canvasId];
+      if (!chart) return;
+      const link = document.createElement('a');
+      link.href = chart.toBase64Image('image/png', 1);
+      link.download = filename;
+      link.click();
+    }
 
     document.getElementById('btnExportCSV').addEventListener('click', () => {
       const csv = Papa.unparse(state.summaryRows, { delimiter: ';' });
