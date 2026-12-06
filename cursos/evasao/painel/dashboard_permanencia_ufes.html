@@ -2609,11 +2609,11 @@
       document.getElementById('tableCountInfo').textContent = `Exibindo ${rows.length} curso(s)`;
     }
 
-    function downloadChartPNG(canvasId, filename) {
+    function downloadChartPNG(canvasId, filename="figura_simpa.png") {
       const chart = state.charts[canvasId];
       if (!chart) return;
       const link = document.createElement('a');
-      link.href = chart.toBase64Image('image/png', 1);
+      link.href = chart.toBase64Image('image/png', 1.0);
       link.download = filename;
       link.click();
     }
