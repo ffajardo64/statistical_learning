@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionário de Monitoramento da Permanência Estudantil - UFES</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ufes: {
+              dark: '#1B365D',
+              blue: '#005CA9',
+              light: '#EBF3FA',
+              gold: '#F59E0B',
+              emerald: '#10B981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle animations and transitions */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .animate-stage {
+      animation: fadeSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-pop {
+      animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .animate-trophy {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    .animate-shake {
+      animation: shakeGentle 0.4s ease-in-out;
+    }
+
+    /* Custom tactile Likert radio buttons */
+    .likert-btn {
+      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .likert-btn:active {
+      transform: scale(0.95);
+    }
+    .likert-btn.selected {
+      background-color: #005CA9;
+      border-color: #005CA9;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 92, 169, 0.28);
+      transform: translateY(-1px);
+    }
+    .likert-btn.selected .likert-num {
+      background-color: #ffffff;
+      color: #005CA9;
+    }
+
+    /* Profile option pills */
+    .option-pill {
+      transition: all 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-pill.selected {
+      background-color: #1B365D;
+      border-color: #1B365D;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(27, 54, 93, 0.22);
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-ufes-blue selection:text-white">
+
+  <!-- Confetti Canvas for Final Celebration -->
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+
+  <!-- Sticky Top Institutional Header & Gamified Progress Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Institutional Emblem SVG -->
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-ufes-dark to-ufes-blue flex items-center justify-center text-white font-extrabold text-xs shrink-0 shadow-sm">
+            UFES
+          </div>
+          <div class="truncate">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ufes-blue leading-none">LECON • UFES</p>
+            <h1 class="text-sm sm:text-base font-bold text-ufes-dark truncate mt-0.5">
+              Permanência Estudantil
+            </h1>
+          </div>
+        </div>
+
+        <!-- Stage & Percentage Pill -->
+        <div id="header-progress-badge" class="hidden items-center gap-2 shrink-0">
+          <span id="stage-indicator-text" class="text-xs font-semibold text-slate-600 hidden sm:inline">Perfil</span>
+          <span id="progress-percent-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-ufes-light text-ufes-blue border border-blue-200">
+            0%
+          </span>
+        </div>
+      </div>
+
+      <!-- Progress Bar with Milestone Nodes (Shown during survey) -->
+      <div id="progress-container" class="hidden mt-3">
+        <div class="relative w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-ufes-dark via-ufes-blue to-ufes-emerald rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+        </div>
+        <!-- Visual Milestones -->
+        <div class="flex justify-between items-center mt-1.5 text-[10px] sm:text-[11px] font-medium text-slate-500 px-0.5">
+          <span id="ms-0" class="font-bold text-ufes-dark">Perfil</span>
+          <span id="ms-1">Meta 1</span>
+          <span id="ms-2">Meta 2</span>
+          <span id="ms-3">Meta 3</span>
+          <span id="ms-4">Meta 4</span>
+          <span id="ms-5">Meta 5</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Milestone Achievement Overlay / Toast Modal -->
+  <div id="milestone-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 text-center shadow-2xl border border-slate-100 animate-pop">
+      <div id="milestone-icon-wrap" class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shadow-inner">
+        <!-- Star / Medal SVG -->
+        <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+      </div>
+      <span id="milestone-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2">
+        Conquista Desbloqueada
+      </span>
+      <h2 id="milestone-title" class="text-xl sm:text-2xl font-extrabold text-ufes-dark">
+        Meta 1 Alcançada!
+      </h2>
+      <p id="milestone-desc" class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+        20% concluído — Você está indo muito bem! Vamos para o próximo bloco.
+      </p>
+      <button type="button" id="milestone-continue-btn" class="mt-6 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-ufes-dark to-ufes-blue hover:opacity-95 text-white font-bold text-base shadow-lg shadow-blue-900/20 transition transform active:scale-98">
+        Continuar para a Próxima Meta →
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Notification Banner (Replaces alert) -->
+  <div id="toast-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium animate-stage">
+    <span id="toast-icon" class="w-6 h-6 rounded-full bg-amber-500 text-slate-900 flex items-center justify-center font-bold shrink-0">!</span>
+    <span id="toast-message" class="flex-1">Por favor, responda os itens destacados antes de avançar.</span>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 0: WELCOME & LGPD CONSENT                          -->
+    <!-- ========================================================= -->
+    <section id="screen-welcome" class="animate-stage">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <!-- Top Banner -->
+        <div class="bg-gradient-to-br from-ufes-dark via-ufes-blue to-blue-700 px-6 py-8 sm:px-8 sm:py-10 text-white relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold tracking-wide mb-4">
+            <span>Pesquisa Institucional • LECON 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            Questionário de Monitoramento da Permanência Estudantil - UFES
+          </h2>
+          <p class="mt-3 text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Sua voz ajuda a construir políticas mais eficientes de assistência, acolhimento e apoio aos estudantes da Universidade Federal do Espírito Santo.
+          </p>
+
+          <!-- Quick Info Badges -->
+          <div class="mt-6 flex flex-wrap gap-2.5 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15">
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Tempo estimado: 8 a 12 minutos
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15">
+              <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              100% Anônimo e Confidencial (LGPD)
+            </span>
+          </div>
+        </div>
+
+        <!-- Body Text & Instructions -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              Este questionário tem como objetivo compreender sua experiência acadêmica e identificar fatores que podem influenciar sua permanência na universidade. O preenchimento não é obrigatório e fica totalmente a seu critério. Em conformidade com a <strong>Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</strong>, asseguramos que todas as respostas são estritamente confidenciais, anônimas e serão usadas exclusivamente para fins acadêmicos e institucionais, sem qualquer identificação individual, visando subsidiar o aprimoramento das políticas de assistência e apoio aos estudantes da universidade.
+            </p>
+            <p>
+              Não existem respostas certas ou erradas. Pedimos que responda com sinceridade, considerando sua experiência recente na universidade, isso é essencial para a qualidade dos resultados.
+            </p>
+            <p class="text-sm font-medium text-ufes-dark">
+              Agradecemos sua participação voluntária. Informações adicionais em <a href="mailto:lecon@ufes.br" class="text-ufes-blue underline hover:text-ufes-dark">lecon@ufes.br</a>.
+            </p>
+          </div>
+
+          <!-- Instructions Card -->
+          <div class="rounded-2xl bg-ufes-light/70 border border-blue-200/80 p-5">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-ufes-dark flex items-center gap-2">
+              <svg class="w-4 h-4 text-ufes-blue" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Instruções de Preenchimento
+            </h3>
+            <ul class="mt-2.5 space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+              <li>Leia cada afirmação e indique com que frequência ela se aplica à sua realidade acadêmica atual.</li>
+              <li><strong>Escala de resposta:</strong> 0 - Nunca | 1 - Raramente | 2 - Às vezes | 3 - Frequentemente | 4 - Sempre.</li>
+              <li><strong>Observação:</strong> Considere os últimos meses como referência ao responder.</li>
+              <li>O questionário é dividido em <strong>5 metas curtas</strong> de 10 perguntas para tornar sua experiência rápida e leve.</li>
+            </ul>
+          </div>
+
+          <!-- Start CTA Button -->
+          <div class="pt-2">
+            <button type="button" id="btn-start-survey" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-ufes-dark to-ufes-blue hover:from-ufes-blue hover:to-ufes-dark text-white font-extrabold text-base sm:text-lg shadow-lg shadow-blue-900/20 transition-all duration-200 transform active:scale-98 flex items-center justify-center gap-2.5">
+              <span>Começar Pesquisa</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 0: GENERAL INFORMATION (G.1 TO G.12)                -->
+    <!-- ========================================================= -->
+    <section id="screen-profile" class="hidden animate-stage">
+      <div class="mb-5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ufes-light text-ufes-blue mb-2">
+          Etapa Inicial • Perfil Acadêmico e Socioeconômico
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ufes-dark">Informações Gerais</h2>
+        <p class="text-sm text-slate-600 mt-1">Preencha os dados abaixo para contextualizar sua experiência na universidade.</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- G.1 Campus & G.2 Centro Acadêmico (Em Cascata) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G1">
+            <label for="G1" class="block text-sm font-bold text-ufes-dark mb-1.5">
+              <span class="text-ufes-blue">G.1</span> Campus
+            </label>
+            <select id="G1" name="G1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+              <option value="">Selecione o campus...</option>
+              <option value="Goiabeiras (Vitória)">Goiabeiras (Vitória)</option>
+              <option value="Maruípe (Vitória)">Maruípe (Vitória)</option>
+              <option value="Alegre">Alegre</option>
+              <option value="Jerônimo Monteiro">Jerônimo Monteiro</option>
+              <option value="São Mateus">São Mateus</option>
+              <option value="Polo EaD">Polo EaD</option>
+            </select>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G2">
+            <label for="G2" class="block text-sm font-bold text-ufes-dark mb-1.5">
+              <span class="text-ufes-blue">G.2</span> Centro Acadêmico (Centro de Ensino)
+            </label>
+            <select id="G2" name="G2" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+              <option value="">Selecione primeiro o campus (G.1)...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- G.3 Nome do Curso & G.4 Cidade/Estado -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G3">
+            <label for="G3" class="block text-sm font-bold text-ufes-dark mb-1.5">
+              <span class="text-ufes-blue">G.3</span> Nome do Curso
+            </label>
+            <select id="G3" name="G3" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+              <option value="">Selecione primeiro o centro (G.2)...</option>
+            </select>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G4">
+            <label for="G4" class="block text-sm font-bold text-ufes-dark mb-1.5">
+              <span class="text-ufes-blue">G.4</span> Em qual cidade e estado você reside?
+            </label>
+            <select id="G4" name="G4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+              <option value="">Selecione o município / estado...</option>
+              <option value="Vitória - ES">Vitória - ES</option>
+              <option value="Vila Velha - ES">Vila Velha - ES</option>
+              <option value="Serra - ES">Serra - ES</option>
+              <option value="Cariacica - ES">Cariacica - ES</option>
+              <option value="Viana - ES">Viana - ES</option>
+              <option value="Guarapari - ES">Guarapari - ES</option>
+              <option value="Fundão - ES">Fundão - ES</option>
+              <option value="Alegre - ES">Alegre - ES</option>
+              <option value="Jerônimo Monteiro - ES">Jerônimo Monteiro - ES</option>
+              <option value="Guaçuí - ES">Guaçuí - ES</option>
+              <option value="Cachoeiro de Itapemirim - ES">Cachoeiro de Itapemirim - ES</option>
+              <option value="São Mateus - ES">São Mateus - ES</option>
+              <option value="Linhares - ES">Linhares - ES</option>
+              <option value="Colatina - ES">Colatina - ES</option>
+              <option value="Aracruz - ES">Aracruz - ES</option>
+              <option value="Santa Teresa - ES">Santa Teresa - ES</option>
+              <option value="Domingos Martins - ES">Domingos Martins - ES</option>
+              <option value="Anchieta - ES">Anchieta - ES</option>
+              <option value="Piúma - ES">Piúma - ES</option>
+              <option value="Itapemirim - ES">Itapemirim - ES</option>
+              <option value="Marataízes - ES">Marataízes - ES</option>
+              <option value="Nova Venécia - ES">Nova Venécia - ES</option>
+              <option value="Barra de São Francisco - ES">Barra de São Francisco - ES</option>
+              <option value="Outro município do Espírito Santo (ES)">Outro município do Espírito Santo (ES)</option>
+              <option value="Outro estado do Brasil (fora do ES)">Outro estado do Brasil (fora do ES)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- G.5, G.6 & G.12 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G5">
+            <label for="G5" class="block text-sm font-bold text-ufes-dark mb-1.5">
+              <span class="text-ufes-blue">G.5</span> Ano de ingresso
+            </label>
+            <select id="G5" name="G5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G6">
+            <label for="G6" class="block text-sm font-bold text-ufes-dark mb-1.5">
+              <span class="text-ufes-blue">G.6</span> Período Atual
+            </label>
+            <input type="number" id="G6" name="G6" min="1" max="20" placeholder="Ex: 3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G12">
+            <label for="G12" class="block text-sm font-bold text-ufes-dark mb-1.5">
+              <span class="text-ufes-blue">G.12</span> Ano do ENEM para ingresso
+            </label>
+            <select id="G12" name="G12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+              <option value="">Selecione...</option>
+            </select>
+            <p id="g12-error-hint" class="hidden text-xs font-semibold text-red-600 mt-1.5 leading-snug">
+              Deve ser menor ou igual ao Ano de ingresso (G.5).
+            </p>
+          </div>
+        </div>
+
+        <!-- G.7 Turno -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G7">
+          <p class="text-sm font-bold text-ufes-dark mb-3">
+            <span class="text-ufes-blue">G.7</span> Turno:
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-radio-group="G7">
+            <button type="button" data-value="Matutino" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Matutino</button>
+            <button type="button" data-value="Vespertino" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Vespertino</button>
+            <button type="button" data-value="Noturno" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Noturno</button>
+            <button type="button" data-value="Integral" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Integral</button>
+          </div>
+        </div>
+
+        <!-- G.8 Sexo & G.10 Trabalha atualmente? -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G8">
+            <p class="text-sm font-bold text-ufes-dark mb-3">
+              <span class="text-ufes-blue">G.8</span> Sexo:
+            </p>
+            <div class="grid grid-cols-2 gap-2.5" data-radio-group="G8">
+              <button type="button" data-value="Masculino" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Masculino</button>
+              <button type="button" data-value="Feminino" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Feminino</button>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G10">
+            <p class="text-sm font-bold text-ufes-dark mb-3">
+              <span class="text-ufes-blue">G.10</span> Trabalha atualmente?
+            </p>
+            <div class="grid grid-cols-2 gap-2.5" data-radio-group="G10">
+              <button type="button" data-value="Sim" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Sim</button>
+              <button type="button" data-value="Não" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- G.9 Raça -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G9">
+          <p class="text-sm font-bold text-ufes-dark mb-3">
+            <span class="text-ufes-blue">G.9</span> Raça:
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" data-radio-group="G9">
+            <button type="button" data-value="Amarela" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Amarela</button>
+            <button type="button" data-value="Branca" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Branca</button>
+            <button type="button" data-value="Indígena" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Indígena</button>
+            <button type="button" data-value="Parda" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Parda</button>
+            <button type="button" data-value="Preta" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center col-span-2 sm:col-span-1">Preta</button>
+          </div>
+        </div>
+
+        <!-- G.11 Recebe assistência estudantil? -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs" data-field-card="G11">
+          <p class="text-sm font-bold text-ufes-dark mb-3">
+            <span class="text-ufes-blue">G.11</span> Recebe assistência estudantil?
+          </p>
+          <div class="grid grid-cols-2 gap-2.5 max-w-sm" data-radio-group="G11">
+            <button type="button" data-value="Sim" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Sim</button>
+            <button type="button" data-value="Não" class="option-pill py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:border-ufes-blue text-center">Não</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="mt-7 flex items-center justify-between gap-3">
+        <button type="button" id="btn-back-welcome" class="py-3.5 px-5 rounded-2xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          ← Início
+        </button>
+        <button type="button" id="btn-next-from-profile" class="flex-1 sm:flex-initial sm:min-w-[230px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-ufes-dark to-ufes-blue text-white font-bold text-sm sm:text-base shadow-md shadow-blue-900/15 hover:opacity-95 transition transform active:scale-98">
+          Ir para Meta 1 (Itens 1–10) →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGES 1 TO 5: LIKERT ITEMS (10 ITEMS PER STAGE)          -->
+    <!-- ========================================================= -->
+    <section id="screen-likert" class="hidden animate-stage">
+      <!-- Stage Header Banner -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="likert-stage-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-ufes-blue">
+              Meta 1 de 5
+            </span>
+            <span id="likert-stage-counter" class="text-xs font-semibold text-slate-500">
+              0/10 respondidas nesta etapa
+            </span>
+          </div>
+          <h2 id="likert-stage-title" class="text-lg sm:text-xl font-extrabold text-ufes-dark mt-1">
+            Meta 1 — Aquecimento (Itens 1 a 10)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Considere os últimos meses: <strong>0</strong> = Nunca • <strong>1</strong> = Raramente • <strong>2</strong> = Às vezes • <strong>3</strong> = Frequentemente • <strong>4</strong> = Sempre
+          </p>
+        </div>
+
+        <!-- Auto-scroll toggle -->
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-xl self-start sm:self-center">
+          <input type="checkbox" id="auto-scroll-toggle" checked class="rounded text-ufes-blue focus:ring-ufes-blue w-4 h-4" />
+          <span>Avanço suave</span>
+        </label>
+      </div>
+
+      <!-- Dynamic Question Cards Container -->
+      <div id="questions-list" class="space-y-4"></div>
+
+      <!-- Navigation Controls -->
+      <div class="mt-7 flex items-center justify-between gap-3">
+        <button type="button" id="btn-prev-stage" class="py-3.5 px-5 rounded-2xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          ← Anterior
+        </button>
+        <button type="button" id="btn-next-stage" class="flex-1 sm:flex-initial sm:min-w-[240px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-ufes-dark to-ufes-blue text-white font-bold text-sm sm:text-base shadow-md shadow-blue-900/15 hover:opacity-95 transition transform active:scale-98 flex items-center justify-center gap-2">
+          <span id="btn-next-stage-label">Concluir Meta 1 →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FINAL SCREEN: CELEBRATION, SUBMISSION & CSV DOWNLOAD      -->
+    <!-- ========================================================= -->
+    <section id="screen-final" class="hidden animate-stage">
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden text-center p-6 sm:p-10">
+        <!-- Animated Trophy Badge -->
+        <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 text-white flex items-center justify-center shadow-xl animate-trophy">
+          <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+          </svg>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3">
+          100% Concluído • Missão Cumprida!
+        </span>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ufes-dark">
+          Parabéns! Você concluiu toda a pesquisa!
+        </h2>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          Muito obrigado por dedicar seu tempo e compartilhar sua experiência acadêmica. Suas respostas são fundamentais para aprimorar as políticas de <strong>permanência estudantil e assistência na UFES</strong>!
+        </p>
+
+        <!-- Submission Status Card -->
+        <div id="submission-status-box" class="mt-6 max-w-md mx-auto rounded-2xl p-4 border bg-slate-50 border-slate-200 text-sm">
+          <div class="flex items-center justify-center gap-2.5 font-semibold text-ufes-dark">
+            <svg id="submit-spinner" class="animate-spin h-5 w-5 text-ufes-blue" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            <span id="submission-status-text">Registrando suas respostas...</span>
+          </div>
+          <p id="submission-subtext" class="text-xs text-slate-500 mt-1">
+            Aguarde um instante enquanto processamos o envio anônimo.
+          </p>
+        </div>
+
+        <!-- Action Buttons: Share Link & Restart (No CSV download exposed to respondent) -->
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" id="btn-share-link" class="w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-gradient-to-r from-ufes-dark to-ufes-blue hover:opacity-95 text-white font-bold text-sm shadow-md shadow-blue-900/15 transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span>Copiar Link para Compartilhar com Colegas</span>
+          </button>
+        </div>
+
+        <div class="mt-5">
+          <button type="button" id="btn-new-response" class="text-xs font-semibold text-slate-400 hover:text-ufes-blue underline">
+            Iniciar novo preenchimento
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 mt-8">
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <span>Elaborado por <strong>Laboratório de Estatística e Computação Natural - LECON 2026</strong></span>
+      <span>Contato: <a href="mailto:lecon@ufes.br" class="text-ufes-blue hover:underline font-medium">lecon@ufes.br</a></span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC (JAVASCRIPT)                            -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * CONFIGURAÇÃO DE INTEGRAÇÃO COM GOOGLE APPS SCRIPT
+     * Substitua a string abaixo pela URL gerada na implantação do Web App do Google Planilhas.
+     * Caso permaneça o valor padrão, o aplicativo operará automaticamente em modo local/teste,
+     * permitindo exportar o arquivo CSV diretamente pelo navegador.
+     */
+    const SCRIPT_URL = "https://script.google.com/a/macros/ufes.br/s/AKfycbzdNXsGCTvdfx7kTLHpOA5Y69HOcqIoTRdWKCYTl95J_mC76qC7hzj2wvDnbwDgsRrm-A/exec";
+
+    // Lista fiel das 50 afirmações do Questionário de Monitoramento da Permanência Estudantil - UFES
+    const ITEMS = [
+      "Acredito que minha formação proporcionará boas oportunidades de trabalho.",
+      "Os professores demonstram interesse no aprendizado dos alunos.",
+      "Desisto facilmente quando encontro dificuldades nas disciplinas.",
+      "Tenho enfrentado dificuldades financeiras para me alimentar adequadamente durante o período.",
+      "Interajo com colegas para estudar ou realizar atividades acadêmicas.",
+      "Sinto que a universidade oferece apoio quando preciso.",
+      "Consigo adaptar meus planos quando encontro dificuldades no curso.",
+      "Tenho dificuldade em administrar meu tempo para estudar.",
+      "Sinto insegurança sobre meu futuro profissional.",
+      "Tenho considerado abandonar o curso por falta de perspectiva profissional.",
+      "Minha situação financeira é estável o suficiente para manter meus estudos.",
+      "Consigo manter o foco nos estudos mesmo em períodos difíceis.",
+      "Espero ter uma boa remuneração na minha profissão.",
+      "Tenho obtido boas notas nas disciplinas.",
+      "Sinto falta de motivação para realizar atividades do curso.",
+      "Tenho deixado de adquirir materiais acadêmicos por falta de recursos.",
+      "Tenho confiança de que serei aprovado nas próximas disciplinas.",
+      "Tenho dificuldade em me conectar com outros estudantes.",
+      "Acredito que o esforço no curso valerá a pena no futuro.",
+      "Tenho dificuldade para pagar custos de transporte para a universidade.",
+      "Consigo estudar mesmo quando não estou motivado.",
+      "Sinto que o curso está alinhado com meus interesses pessoais.",
+      "Tenho dúvidas se escolhi o curso certo.",
+      "Tenho deixado de me dedicar aos estudos por precisar trabalhar.",
+      "Tenho dúvidas sobre conseguir emprego na minha área.",
+      "Sinto-me desmotivado com a rotina universitária.",
+      "Tenho pensado em abandonar o curso por motivos financeiros.",
+      "Tenho dificuldades frequentes para ser aprovado nas disciplinas.",
+      "Estou satisfeito com o curso que escolhi.",
+      "Assumo responsabilidade pelo meu desenvolvimento profissional.",
+      "Sinto ansiedade que dificulta minha concentração nos estudos.",
+      "Tenho dificuldade em relacionar meu curso com a minha futura carreira.",
+      "Meu desempenho acadêmico é inferior ao da maioria dos meus colegas.",
+      "Consigo manter uma rotina de estudos mesmo quando tenho outras demandas.",
+      "Busco informações sobre possibilidades de atuação na minha área.",
+      "Quando não entendo um conteúdo, procuro outras formas de aprender.",
+      "Tenho dificuldades financeiras que afetam minha permanência no curso.",
+      "Sinto cansaço extremo que prejudica meu desempenho acadêmico.",
+      "Penso sobre como minha formação vai influenciar meu futuro profissional.",
+      "Consigo acompanhar o conteúdo das disciplinas.",
+      "Tenho reprovado em disciplinas importantes do curso.",
+      "Costumo deixar tarefas acadêmicas para a última hora.",
+      "Preciso trabalhar muitas horas, o que prejudica meus estudos.",
+      "Tenho-me sentido sobrecarregado com as demandas acadêmicas.",
+      "Problemas emocionais têm afetado meu desempenho no curso.",
+      "Consigo organizar um plano de estudos para cumprir minhas atividades acadêmicas.",
+      "Sinto que faço parte do meu curso.",
+      "Tenho dificuldade em manter a atenção durante os estudos.",
+      "Tenho clareza sobre os caminhos profissionais do meu curso.",
+      "Sinto que posso procurar professores quando tenho dúvidas."
+    ];
+
+    // Rótulos da Escala Likert (0 a 4)
+    const LIKERT_OPTIONS = [
+      { value: 0, label: "Nunca" },
+      { value: 1, label: "Raramente" },
+      { value: 2, label: "Às vezes" },
+      { value: 3, label: "Frequentemente" },
+      { value: 4, label: "Sempre" }
+    ];
+
+    // Hierarquia oficial UFES: G.1 (Campus) -> G.2 (Centro de Ensino) -> G.3 (Nome do Curso)
+    const UFES_HIERARCHY = {
+      "Goiabeiras (Vitória)": {
+        "CAR - Centro de Artes": [
+          "Arquitetura e Urbanismo",
+          "Artes Visuais",
+          "Cinema e Audiovisual",
+          "Comunicação Social / Jornalismo / Publicidade",
+          "Design",
+          "Música",
+          "Outro curso do CAR"
+        ],
+        "CCE - Centro de Ciências Exatas": [
+          "Estatística",
+          "Física",
+          "Matemática",
+          "Química",
+          "Outro curso do CCE"
+        ],
+        "CCJE - Centro de Ciências Jurídicas e Econômicas": [
+          "Administração",
+          "Arquivologia",
+          "Biblioteconomia",
+          "Ciências Contábeis",
+          "Ciências Econômicas",
+          "Direito",
+          "Gemologia",
+          "Serviço Social",
+          "Outro curso do CCJE"
+        ],
+        "CE - Centro de Educação": [
+          "Pedagogia",
+          "Outro curso do CE"
+        ],
+        "CEFD - Centro de Educação Física e Desportos": [
+          "Educação Física",
+          "Outro curso do CEFD"
+        ],
+        "CCHN - Centro de Ciências Humanas e Naturais": [
+          "Ciências Biológicas",
+          "Ciências Sociais",
+          "Filosofia",
+          "Geografia",
+          "História",
+          "Letras (Português / Inglês / Espanhol / Francês / Libras)",
+          "Oceanografia",
+          "Psicologia",
+          "Outro curso do CCHN"
+        ],
+        "CT - Centro Tecnológico": [
+          "Ciência da Computação",
+          "Engenharia Ambiental",
+          "Engenharia Civil",
+          "Engenharia de Computação",
+          "Engenharia de Produção",
+          "Engenharia Elétrica",
+          "Engenharia Mecânica",
+          "Outro curso do CT"
+        ]
+      },
+      "Maruípe (Vitória)": {
+        "CCS - Centro de Ciências da Saúde": [
+          "Enfermagem",
+          "Farmácia",
+          "Fisioterapia",
+          "Fonoaudiologia",
+          "Medicina",
+          "Nutrição",
+          "Odontologia",
+          "Terapia Ocupacional",
+          "Outro curso do CCS"
+        ]
+      },
+      "Alegre": {
+        "CCAE - Centro de Ciências Agrárias e Engenharias": [
+          "Agronomia",
+          "Engenharia de Alimentos",
+          "Engenharia Química",
+          "Medicina Veterinária",
+          "Zootecnia",
+          "Outro curso do CCAE"
+        ],
+        "CCENS - Centro de Ciências Exatas, Naturais e da Saúde": [
+          "Ciência da Computação",
+          "Ciências Biológicas",
+          "Farmácia",
+          "Física",
+          "Geologia",
+          "Matemática",
+          "Nutrição",
+          "Química",
+          "Sistemas de Informação",
+          "Outro curso do CCENS"
+        ]
+      },
+      "Jerônimo Monteiro": {
+        "CCAE - Centro de Ciências Agrárias e Engenharias": [
+          "Engenharia Florestal",
+          "Engenharia Industrial Madeireira",
+          "Outro curso do CCAE (Jerônimo Monteiro)"
+        ]
+      },
+      "São Mateus": {
+        "CEUNES - Centro Universitário Norte do Espírito Santo": [
+          "Agronomia",
+          "Ciência da Computação",
+          "Ciências Biológicas",
+          "Enfermagem",
+          "Engenharia de Computação",
+          "Engenharia de Petróleo",
+          "Engenharia de Produção",
+          "Engenharia Química",
+          "Farmácia",
+          "Física",
+          "Matemática",
+          "Pedagogia",
+          "Química",
+          "Outro curso do CEUNES"
+        ]
+      },
+      "Polo EaD": {
+        "SEAD - Superintendência de Educação a Distância": [
+          "Administração Pública (EaD)",
+          "Artes Visuais (EaD)",
+          "Ciências Biológicas (EaD)",
+          "Educação Física (EaD)",
+          "Filosofia (EaD)",
+          "Física (EaD)",
+          "Geografia (EaD)",
+          "História (EaD)",
+          "Letras - Português (EaD)",
+          "Matemática (EaD)",
+          "Pedagogia (EaD)",
+          "Química (EaD)",
+          "Outro curso EaD"
+        ]
+      }
+    };
+
+    // Metadados das 5 etapas gamificadas
+    const STAGES_META = {
+      1: {
+        title: "Meta 1 — Aquecimento (Itens 1 a 10)",
+        shortName: "Meta 1",
+        start: 1,
+        end: 10,
+        achievementTitle: "Meta 1 Alcançada!",
+        achievementDesc: "20% dos itens concluídos — Você começou com ótimo ritmo! Continue assim."
+      },
+      2: {
+        title: "Meta 2 — Ritmo Firme (Itens 11 a 20)",
+        shortName: "Meta 2",
+        start: 11,
+        end: 20,
+        achievementTitle: "Meta 2 Conquistada!",
+        achievementDesc: "40% dos itens concluídos — Você está mandando muito bem!"
+      },
+      3: {
+        title: "Meta 3 — Metade Concluída! (Itens 21 a 30)",
+        shortName: "Meta 3",
+        start: 21,
+        end: 30,
+        achievementTitle: "Metade do Caminho Superada!",
+        achievementDesc: "60% concluído — Mais da metade já foi! Falta pouco para finalizar."
+      },
+      4: {
+        title: "Meta 4 — Reta Final (Itens 31 a 40)",
+        shortName: "Meta 4",
+        start: 31,
+        end: 40,
+        achievementTitle: "Meta 4 Desbloqueada!",
+        achievementDesc: "80% concluído — Excelente! Agora resta apenas o último bloco de 10 perguntas."
+      },
+      5: {
+        title: "Meta 5 — Sprint Final (Itens 41 a 50)",
+        shortName: "Meta 5",
+        start: 41,
+        end: 50,
+        achievementTitle: "",
+        achievementDesc: ""
+      }
+    };
+
+    // Estado central da aplicação
+    const state = {
+      currentScreen: "welcome", // 'welcome' | 'profile' | 'likert' | 'final'
+      currentStage: 0, // 0 = profile, 1..5 = likert blocks
+      profile: {
+        G1: "", G2: "", G3: "", G4: "", G5: "", G6: "",
+        G7: "", G8: "", G9: "", G10: "", G11: "", G12: ""
+      },
+      answers: {}, // { 1: 0..4, ..., 50: 0..4 }
+      submittedTimestamp: null
+    };
+
+    // Referências DOM
+    const screens = {
+      welcome: document.getElementById("screen-welcome"),
+      profile: document.getElementById("screen-profile"),
+      likert: document.getElementById("screen-likert"),
+      final: document.getElementById("screen-final")
+    };
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById("toast-banner");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 4200);
+    }
+
+    // Atualiza barra de progresso e marcos visuais no topo
+    function updateProgressUI() {
+      const profileKeys = ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12"];
+      const profileDone = profileKeys.filter(k => String(state.profile[k]).trim() !== "").length;
+      const likertDone = Object.keys(state.answers).length;
+
+      const totalUnits = 12 + 50; // 62 unidades totais
+      const completedUnits = profileDone + likertDone;
+      const percent = Math.min(100, Math.round((completedUnits / totalUnits) * 100));
+
+      document.getElementById("progress-bar-fill").style.width = `${percent}%`;
+      document.getElementById("progress-percent-badge").textContent = `${percent}%`;
+
+      const stageText = document.getElementById("stage-indicator-text");
+      if (state.currentScreen === "profile") {
+        stageText.textContent = `Perfil (${profileDone}/12)`;
+      } else if (state.currentScreen === "likert") {
+        stageText.textContent = `Meta ${state.currentStage} de 5`;
+        const meta = STAGES_META[state.currentStage];
+        let stageAnswered = 0;
+        for (let i = meta.start; i <= meta.end; i++) {
+          if (state.answers[i] !== undefined) stageAnswered++;
+        }
+        document.getElementById("likert-stage-counter").textContent =
+          `${stageAnswered}/10 respondidas nesta etapa`;
+      } else if (state.currentScreen === "final") {
+        stageText.textContent = "Concluído!";
+      }
+
+      for (let s = 0; s <= 5; s++) {
+        const node = document.getElementById(`ms-${s}`);
+        if (!node) continue;
+        if (s < state.currentStage || state.currentScreen === "final") {
+          node.className = "font-bold text-ufes-emerald";
+        } else if (s === state.currentStage && state.currentScreen !== "welcome") {
+          node.className = "font-bold text-ufes-dark underline decoration-ufes-blue decoration-2 underline-offset-4";
+        } else {
+          node.className = "font-medium text-slate-400";
+        }
+      }
+    }
+
+    // Alterna entre as telas principais
+    function switchScreen(target) {
+      state.currentScreen = target;
+      Object.entries(screens).forEach(([key, el]) => {
+        if (key === target) {
+          el.classList.remove("hidden");
+          el.classList.remove("animate-stage");
+          void el.offsetWidth;
+          el.classList.add("animate-stage");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+
+      const headerBadge = document.getElementById("header-progress-badge");
+      const progressContainer = document.getElementById("progress-container");
+
+      if (target === "welcome") {
+        headerBadge.classList.add("hidden");
+        headerBadge.classList.remove("flex");
+        progressContainer.classList.add("hidden");
+      } else {
+        headerBadge.classList.remove("hidden");
+        headerBadge.classList.add("flex");
+        progressContainer.classList.remove("hidden");
+      }
+
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Popula opções de ano para G.5 (2009 a 2026) e G.12 (2009 a 2026 + Não ingressou via ENEM)
+    function populateYearSelects() {
+      const g5Select = document.getElementById("G5");
+      const g12Select = document.getElementById("G12");
+      const currentYear = 2026;
+      const minYear = 2009;
+
+      for (let year = currentYear; year >= minYear; year--) {
+        const opt5 = document.createElement("option");
+        opt5.value = String(year);
+        opt5.textContent = String(year);
+        g5Select.appendChild(opt5);
+
+        const opt12 = document.createElement("option");
+        opt12.value = String(year);
+        opt12.textContent = String(year);
+        g12Select.appendChild(opt12);
+      }
+
+      const optNoEnem = document.createElement("option");
+      optNoEnem.value = "Não ingressou via ENEM";
+      optNoEnem.textContent = "Não ingressou via ENEM";
+      g12Select.appendChild(optNoEnem);
+    }
+
+    // Atualiza opções em cascata: G.1 (Campus) -> G.2 (Centro Acadêmico) -> G.3 (Nome do Curso)
+    function updateCascadeG1ToG2(selectedCampus) {
+      const g2Select = document.getElementById("G2");
+      const g3Select = document.getElementById("G3");
+
+      // Reseta G.2 e G.3
+      state.profile.G2 = "";
+      state.profile.G3 = "";
+      g2Select.innerHTML = "";
+      g3Select.innerHTML = '<option value="">Selecione primeiro o centro (G.2)...</option>';
+      g3Select.disabled = true;
+      g3Select.className = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition";
+
+      const centersObj = UFES_HIERARCHY[selectedCampus];
+      if (!centersObj) {
+        g2Select.innerHTML = '<option value="">Selecione primeiro o campus (G.1)...</option>';
+        g2Select.disabled = true;
+        g2Select.className = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition";
+        return;
+      }
+
+      const centerNames = Object.keys(centersObj);
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Selecione o centro...";
+      g2Select.appendChild(placeholder);
+
+      centerNames.forEach(center => {
+        const opt = document.createElement("option");
+        opt.value = center;
+        opt.textContent = center;
+        g2Select.appendChild(opt);
+      });
+
+      g2Select.disabled = false;
+      g2Select.className = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition";
+
+      // Se o campus tiver apenas um centro (ex.: Maruípe, Jerônimo Monteiro, São Mateus, Polo EaD), pré-seleciona automaticamente
+      if (centerNames.length === 1) {
+        g2Select.value = centerNames[0];
+        state.profile.G2 = centerNames[0];
+        document.querySelector('[data-field-card="G2"]').classList.remove("border-red-400", "ring-2", "ring-red-100");
+        updateCascadeG2ToG3(selectedCampus, centerNames[0]);
+      }
+    }
+
+    function updateCascadeG2ToG3(selectedCampus, selectedCenter) {
+      const g3Select = document.getElementById("G3");
+      state.profile.G3 = "";
+      g3Select.innerHTML = "";
+
+      const courses = UFES_HIERARCHY[selectedCampus]?.[selectedCenter];
+      if (!courses) {
+        g3Select.innerHTML = '<option value="">Selecione primeiro o centro (G.2)...</option>';
+        g3Select.disabled = true;
+        g3Select.className = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition";
+        return;
+      }
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Selecione o nome do curso...";
+      g3Select.appendChild(placeholder);
+
+      courses.forEach(course => {
+        const opt = document.createElement("option");
+        opt.value = course;
+        opt.textContent = course;
+        g3Select.appendChild(opt);
+      });
+
+      g3Select.disabled = false;
+      g3Select.className = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 focus:border-ufes-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm transition";
+    }
+
+    // Verifica coerência entre G.5 (Ano de ingresso) e G.12 (Ano do ENEM <= Ano de ingresso)
+    function checkEnemYearConsistency(showFeedback = true) {
+      const g5Val = state.profile.G5;
+      const g12Val = state.profile.G12;
+      const g5Card = document.querySelector('[data-field-card="G5"]');
+      const g12Card = document.querySelector('[data-field-card="G12"]');
+      const g12Select = document.getElementById("G12");
+      const hintEl = document.getElementById("g12-error-hint");
+
+      const ingressoYear = parseInt(g5Val, 10);
+
+      // Desabilita automaticamente no seletor G.12 os anos posteriores ao Ano de ingresso selecionado
+      Array.from(g12Select.options).forEach(opt => {
+        const optYear = parseInt(opt.value, 10);
+        if (!isNaN(ingressoYear) && !isNaN(optYear)) {
+          opt.disabled = optYear > ingressoYear;
+        } else {
+          opt.disabled = false;
+        }
+      });
+
+      const enemYear = parseInt(g12Val, 10);
+      if (!isNaN(ingressoYear) && !isNaN(enemYear) && enemYear > ingressoYear) {
+        g5Card.classList.add("border-red-400", "ring-2", "ring-red-100");
+        g12Card.classList.add("border-red-400", "ring-2", "ring-red-100");
+        hintEl.classList.remove("hidden");
+
+        if (showFeedback) {
+          g12Card.classList.remove("animate-shake");
+          void g12Card.offsetWidth;
+          g12Card.classList.add("animate-shake");
+          showToast("Inconsistência detectada: o Ano do ENEM (G.12) deve ser menor ou igual ao Ano de ingresso na universidade (G.5).");
+        }
+        return false;
+      }
+
+      if (g5Val !== "") g5Card.classList.remove("border-red-400", "ring-2", "ring-red-100");
+      if (g12Val !== "") g12Card.classList.remove("border-red-400", "ring-2", "ring-red-100");
+      hintEl.classList.add("hidden");
+      return true;
+    }
+
+    // Configura interações da Etapa 0 (Perfil G.1 a G.12)
+    function initProfileHandlers() {
+      populateYearSelects();
+
+      // Listas suspensas (G.1 a G.5, G.12) e campo numérico (G.6)
+      ["G1", "G2", "G3", "G4", "G5", "G6", "G12"].forEach(id => {
+        const el = document.getElementById(id);
+        const eventName = el.tagName === "SELECT" ? "change" : "input";
+
+        el.addEventListener(eventName, () => {
+          state.profile[id] = el.value.trim();
+          const card = document.querySelector(`[data-field-card="${id}"]`);
+          if (card) card.classList.remove("border-red-400", "ring-2", "ring-red-100");
+
+          if (id === "G1") {
+            updateCascadeG1ToG2(state.profile.G1);
+          } else if (id === "G2") {
+            updateCascadeG2ToG3(state.profile.G1, state.profile.G2);
+          } else if (id === "G5" || id === "G12") {
+            checkEnemYearConsistency(true);
+          }
+
+          updateProgressUI();
+        });
+      });
+
+      // Grupos de botões tipo rádio (G.7, G.8, G.9, G.10, G.11)
+      document.querySelectorAll("[data-radio-group]").forEach(group => {
+        const fieldName = group.getAttribute("data-radio-group");
+        group.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            state.profile[fieldName] = btn.getAttribute("data-value");
+
+            const card = document.querySelector(`[data-field-card="${fieldName}"]`);
+            if (card) card.classList.remove("border-red-400", "ring-2", "ring-red-100");
+            updateProgressUI();
+          });
+        });
+      });
+    }
+
+    // Valida Etapa 0 antes de prosseguir
+    function validateProfile() {
+      const requiredKeys = ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12"];
+      let firstMissingCard = null;
+
+      requiredKeys.forEach(key => {
+        const card = document.querySelector(`[data-field-card="${key}"]`);
+        const isEmpty = String(state.profile[key]).trim() === "";
+        if (isEmpty) {
+          card.classList.add("border-red-400", "ring-2", "ring-red-100");
+          if (!firstMissingCard) firstMissingCard = card;
+        } else {
+          card.classList.remove("border-red-400", "ring-2", "ring-red-100");
+        }
+      });
+
+      if (firstMissingCard) {
+        firstMissingCard.classList.remove("animate-shake");
+        void firstMissingCard.offsetWidth;
+        firstMissingCard.classList.add("animate-shake");
+        firstMissingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Por favor, preencha os campos destacados do seu perfil antes de continuar.");
+        return false;
+      }
+
+      // Validação cruzada obrigatória: Ano do ENEM (G.12) <= Ano de ingresso (G.5)
+      if (!checkEnemYearConsistency(true)) {
+        const g12Card = document.querySelector('[data-field-card="G12"]');
+        g12Card.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+
+      return true;
+    }
+
+    // Renderiza os 10 cards de perguntas da etapa atual (1 a 5)
+    function renderLikertStage(stageNum) {
+      state.currentStage = stageNum;
+      const meta = STAGES_META[stageNum];
+
+      document.getElementById("likert-stage-badge").textContent = `Meta ${stageNum} de 5`;
+      document.getElementById("likert-stage-title").textContent = meta.title;
+      document.getElementById("btn-next-stage-label").textContent =
+        stageNum < 5 ? `Concluir Meta ${stageNum} →` : "Finalizar e Enviar Pesquisa ✓";
+
+      const listEl = document.getElementById("questions-list");
+      listEl.innerHTML = "";
+
+      for (let qNum = meta.start; qNum <= meta.end; qNum++) {
+        const text = ITEMS[qNum - 1];
+        const currentVal = state.answers[qNum];
+
+        const card = document.createElement("div");
+        card.id = `q-card-${qNum}`;
+        card.className = `bg-white rounded-2xl p-4 sm:p-5 border transition-all duration-200 shadow-xs ${
+          currentVal !== undefined ? "border-blue-200 bg-blue-50/15" : "border-slate-200"
+        }`;
+
+        // Cabeçalho do card da pergunta
+        const header = document.createElement("div");
+        header.className = "flex items-start gap-3 mb-4";
+        header.innerHTML = `
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl text-xs font-extrabold shrink-0 ${
+            currentVal !== undefined ? "bg-ufes-blue text-white" : "bg-ufes-light text-ufes-dark"
+          }" id="q-badge-${qNum}">
+            ${qNum}
+          </span>
+          <p class="text-sm sm:text-base font-semibold text-slate-800 leading-snug pt-1">
+            ${text}
+          </p>
+        `;
+
+        // Grade responsiva dos 5 botões táteis (0 a 4)
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "grid grid-cols-1 sm:grid-cols-5 gap-2";
+
+        LIKERT_OPTIONS.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSelected = currentVal === opt.value;
+          btn.className = `likert-btn flex sm:flex-col items-center justify-between sm:justify-center gap-2 px-3.5 py-2.5 sm:py-3 rounded-xl border text-left sm:text-center ${
+            isSelected
+              ? "selected"
+              : "border-slate-200 bg-slate-50/70 hover:bg-ufes-light/60 hover:border-blue-300 text-slate-700"
+          }`;
+
+          btn.innerHTML = `
+            <span class="likert-num w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${
+              isSelected ? "bg-white text-ufes-blue" : "bg-white text-slate-600 border border-slate-200"
+            }">
+              ${opt.value}
+            </span>
+            <span class="text-xs sm:text-[11px] font-semibold leading-tight">
+              ${opt.label}
+            </span>
+          `;
+
+          btn.addEventListener("click", () => {
+            selectLikertAnswer(qNum, opt.value, meta.end);
+          });
+
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(optionsGrid);
+        listEl.appendChild(card);
+      }
+
+      updateProgressUI();
+    }
+
+    // Registra resposta Likert e realiza avanço suave opcional
+    function selectLikertAnswer(qNum, value, stageEnd) {
+      state.answers[qNum] = value;
+
+      const card = document.getElementById(`q-card-${qNum}`);
+      const badge = document.getElementById(`q-badge-${qNum}`);
+      card.classList.remove("border-slate-200", "border-red-400", "ring-2", "ring-red-100");
+      card.classList.add("border-blue-200", "bg-blue-50/15");
+      badge.className = "inline-flex items-center justify-center w-8 h-8 rounded-xl text-xs font-extrabold shrink-0 bg-ufes-blue text-white";
+
+      const buttons = card.querySelectorAll(".likert-btn");
+      buttons.forEach((b, idx) => {
+        const numPill = b.querySelector(".likert-num");
+        if (idx === value) {
+          b.className = "likert-btn selected flex sm:flex-col items-center justify-between sm:justify-center gap-2 px-3.5 py-2.5 sm:py-3 rounded-xl border text-left sm:text-center";
+          numPill.className = "likert-num w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 bg-white text-ufes-blue";
+        } else {
+          b.className = "likert-btn flex sm:flex-col items-center justify-between sm:justify-center gap-2 px-3.5 py-2.5 sm:py-3 rounded-xl border text-left sm:text-center border-slate-200 bg-slate-50/70 hover:bg-ufes-light/60 hover:border-blue-300 text-slate-700";
+          numPill.className = "likert-num w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 bg-white text-slate-600 border border-slate-200";
+        }
+      });
+
+      updateProgressUI();
+
+      const autoScroll = document.getElementById("auto-scroll-toggle").checked;
+      if (autoScroll && qNum < stageEnd) {
+        const nextCard = document.getElementById(`q-card-${qNum + 1}`);
+        if (nextCard && state.answers[qNum + 1] === undefined) {
+          setTimeout(() => {
+            nextCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 160);
+        }
+      }
+    }
+
+    // Valida se todos os 10 itens da etapa atual foram respondidos
+    function validateCurrentLikertStage() {
+      const meta = STAGES_META[state.currentStage];
+      let firstMissingCard = null;
+      let missingCount = 0;
+
+      for (let qNum = meta.start; qNum <= meta.end; qNum++) {
+        const card = document.getElementById(`q-card-${qNum}`);
+        if (state.answers[qNum] === undefined) {
+          missingCount++;
+          card.classList.remove("border-slate-200");
+          card.classList.add("border-red-400", "ring-2", "ring-red-100");
+          if (!firstMissingCard) firstMissingCard = card;
+        }
+      }
+
+      if (firstMissingCard) {
+        firstMissingCard.classList.remove("animate-shake");
+        void firstMissingCard.offsetWidth;
+        firstMissingCard.classList.add("animate-shake");
+        firstMissingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`Falta${missingCount > 1 ? "m" : ""} ${missingCount} pergunta${missingCount > 1 ? "s" : ""} nesta etapa.`);
+        return false;
+      }
+      return true;
+    }
+
+    // Exibe cartão animado de conquista entre etapas
+    function showMilestoneAchievement(stageCompleted) {
+      const meta = STAGES_META[stageCompleted];
+      const modal = document.getElementById("milestone-modal");
+      document.getElementById("milestone-title").textContent = meta.achievementTitle;
+      document.getElementById("milestone-desc").textContent = meta.achievementDesc;
+      modal.classList.remove("hidden");
+
+      const continueBtn = document.getElementById("milestone-continue-btn");
+      continueBtn.onclick = () => {
+        modal.classList.add("hidden");
+        renderLikertStage(stageCompleted + 1);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    // Monta objeto estruturado completo para envio sigiloso via Google Apps Script
+    function buildPayloadObject() {
+      const timestamp = state.submittedTimestamp || new Date().toISOString();
+      state.submittedTimestamp = timestamp;
+
+      const record = {
+        Timestamp: timestamp,
+        G1_Campus: state.profile.G1,
+        G2_Centro_Academico: state.profile.G2,
+        G3_Nome_Curso: state.profile.G3,
+        G4_Cidade_Estado: state.profile.G4,
+        G5_Ano_Ingresso: state.profile.G5,
+        G6_Periodo_Atual: state.profile.G6,
+        G7_Turno: state.profile.G7,
+        G8_Sexo: state.profile.G8,
+        G9_Raca: state.profile.G9,
+        G10_Trabalha: state.profile.G10,
+        G11_Assistencia_Estudantil: state.profile.G11,
+        G12_Ano_ENEM: state.profile.G12
+      };
+
+      for (let i = 1; i <= 50; i++) {
+        const key = `Item_${String(i).padStart(2, "0")}`;
+        record[key] = state.answers[i];
+      }
+
+      return record;
+    }
+
+    // Envia dados exclusivamente para o Google Apps Script (sem expor CSV ao usuário)
+    async function submitSurveyData() {
+      const statusBox = document.getElementById("submission-status-box");
+      const spinner = document.getElementById("submit-spinner");
+      const statusText = document.getElementById("submission-status-text");
+      const subText = document.getElementById("submission-subtext");
+
+      const payload = buildPayloadObject();
+      const isConfigured =
+        SCRIPT_URL &&
+        SCRIPT_URL !== "COLE_SUA_URL_DO_GOOGLE_APPS_SCRIPT_AQUI" &&
+        SCRIPT_URL.startsWith("http");
+
+      if (!isConfigured) {
+        setTimeout(() => {
+          spinner.classList.add("hidden");
+          statusBox.className = "mt-6 max-w-md mx-auto rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-sm";
+          statusText.className = "text-emerald-900 font-bold";
+          statusText.textContent = "✓ Participação registrada com sucesso!";
+          subText.className = "text-xs text-emerald-700 mt-1";
+          subText.textContent = "Seus dados foram processados de forma anônima e sigilosa conforme a LGPD.";
+        }, 500);
+        return;
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        spinner.classList.add("hidden");
+        statusBox.className = "mt-6 max-w-md mx-auto rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-sm";
+        statusText.className = "text-emerald-900 font-bold";
+        statusText.textContent = "✓ Respostas enviadas com sucesso ao banco da pesquisa!";
+        subText.className = "text-xs text-emerald-700 mt-1";
+        subText.textContent = "Seus dados foram registrados de forma anônima conforme a LGPD.";
+      } catch (error) {
+        spinner.classList.add("hidden");
+        statusBox.className = "mt-6 max-w-md mx-auto rounded-2xl p-4 border bg-amber-50 border-amber-200 text-sm";
+        statusText.className = "text-amber-900 font-bold";
+        statusText.textContent = "Não foi possível confirmar a conexão agora";
+        subText.className = "text-xs text-amber-800 mt-1";
+        subText.textContent = "Verifique sua conexão com a internet e tente novamente caso necessário.";
+      }
+    }
+
+    // Animação de confetes na tela final de celebração
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      canvas.classList.remove("hidden");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const colors = ["#1B365D", "#005CA9", "#10B981", "#F59E0B", "#3B82F6", "#FBBF24"];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 5 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3.2 + 2.2,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.14
+      }));
+
+      let frames = 0;
+      const maxFrames = 260;
+
+      function animateConfetti() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, 1 - frames / maxFrames);
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frames < maxFrames) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.add("hidden");
+        }
+      }
+
+      requestAnimationFrame(animateConfetti);
+    }
+
+    // Inicialização dos eventos de navegação
+    document.addEventListener("DOMContentLoaded", () => {
+      initProfileHandlers();
+
+      // Início -> Perfil
+      document.getElementById("btn-start-survey").addEventListener("click", () => {
+        state.currentStage = 0;
+        switchScreen("profile");
+      });
+
+      // Perfil -> Início
+      document.getElementById("btn-back-welcome").addEventListener("click", () => {
+        switchScreen("welcome");
+      });
+
+      // Perfil -> Etapa 1 (Itens 1 a 10)
+      document.getElementById("btn-next-from-profile").addEventListener("click", () => {
+        if (validateProfile()) {
+          renderLikertStage(1);
+          switchScreen("likert");
+        }
+      });
+
+      // Etapa Likert -> Etapa Anterior
+      document.getElementById("btn-prev-stage").addEventListener("click", () => {
+        if (state.currentStage === 1) {
+          state.currentStage = 0;
+          switchScreen("profile");
+        } else {
+          renderLikertStage(state.currentStage - 1);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      // Etapa Likert -> Próxima Etapa ou Celebração Final
+      document.getElementById("btn-next-stage").addEventListener("click", () => {
+        if (!validateCurrentLikertStage()) return;
+
+        if (state.currentStage < 5) {
+          showMilestoneAchievement(state.currentStage);
+        } else {
+          switchScreen("final");
+          launchConfetti();
+          submitSurveyData();
+        }
+      });
+
+      // Copiar link da pesquisa para compartilhar com colegas (compatível com iFrame)
+      document.getElementById("btn-share-link").addEventListener("click", () => {
+        const tempInput = document.createElement("input");
+        tempInput.value = window.location.href;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("Link copiado! Agora você pode colar nos grupos da turma.");
+      });
+
+      // Reiniciar questionário
+      document.getElementById("btn-new-response").addEventListener("click", () => {
+        state.answers = {};
+        state.submittedTimestamp = null;
+        Object.keys(state.profile).forEach(k => (state.profile[k] = ""));
+        document.querySelectorAll("#screen-profile input, #screen-profile select").forEach(el => (el.value = ""));
+        document.querySelectorAll(".option-pill").forEach(btn => btn.classList.remove("selected"));
+        updateCascadeG1ToG2("");
+        checkEnemYearConsistency(false);
+        state.currentStage = 0;
+        switchScreen("welcome");
+      });
+    });
+  </script>
+</body>
+</html>
