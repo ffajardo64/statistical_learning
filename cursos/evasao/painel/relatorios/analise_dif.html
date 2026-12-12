@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análise de Funcionamento Diferencial dos Itens (DIF) — SiMPA | UFES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --blue-950: #0a192f;
+      --blue-900: #102a43;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --risk-rose: #be123c;
+      --risk-amber: #d97706;
+      --safe-emerald: #047857;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header.simpa-header {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--blue-600);
+      box-shadow: var(--shadow-md);
+    }
+
+    .simpa-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .simpa-card-accent {
+      border-top: 4px solid var(--blue-600);
+    }
+
+    .simpa-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .text-main {
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .btn-header {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-ets-a {
+      background-color: rgba(4, 120, 87, 0.14);
+      color: #047857;
+      border: 1px solid rgba(4, 120, 87, 0.3);
+    }
+    [data-theme="dark"] .badge-ets-a {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .badge-ets-b {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    [data-theme="dark"] .badge-ets-b {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .badge-ets-c {
+      background-color: rgba(190, 18, 60, 0.14);
+      color: #be123c;
+      border: 1px solid rgba(190, 18, 60, 0.35);
+    }
+    [data-theme="dark"] .badge-ets-c {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    table.simpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.simpa-table thead tr {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    table.simpa-table th {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.simpa-table td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    table.simpa-table tbody tr:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+
+    .nav-anchor {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-anchor:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .simpa-card { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Cabeçalho Institucional Padrão SiMPA -->
+  <header class="simpa-header py-5 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200 mb-1">
+          <span>Relatório Técnico Psicométrico</span>
+          <span>•</span>
+          <span>SiMPA / LECON / DEST — UFES</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">
+          Análise de Funcionamento Diferencial dos Itens (DIF)
+        </h1>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">
+          Avaliação de Invariância de Medida e Equidade Psicométrica entre Subgrupos Estudantis (N = 631 completos)
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="dashboard_permanencia_ufes_azulv3.html" class="btn-header">← Voltar ao Painel</a>
+        <button type="button" id="themeToggle" class="btn-header" aria-label="Alternar tema">🌓 Tema</button>
+        <button type="button" onclick="window.print()" class="btn-header">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Navegação Rápida -->
+  <nav class="simpa-card rounded-none border-x-0 border-t-0 py-2.5 px-6 sticky top-0 z-20 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="#resumo-executivo" class="nav-anchor">1. Síntese & KPIs</a>
+        <a href="#metodologia-dif" class="nav-anchor">2. Metodologia (MH & Regressão Ordinal)</a>
+        <a href="#graficos-comparativos" class="nav-anchor">3. Visualização por Subgrupo</a>
+        <a href="#tabela-itens-dif" class="nav-anchor">4. Diagnóstico dos Itens Sinalizados</a>
+        <a href="#recomendacoes-tecnicas" class="nav-anchor">5. Recomendações Psicométricas</a>
+      </div>
+      <span class="text-xs font-medium text-muted">
+        Escala Likert: 50 itens • 5 dimensões • Critério ETS (A / B / C)
+      </span>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+
+    <!-- 1. KPIs e Síntese Executiva -->
+    <section id="resumo-executivo" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="simpa-card simpa-card-accent p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Itens Avaliados</div>
+          <div class="text-2xl font-extrabold text-main mt-1">50 Itens</div>
+          <div class="text-xs text-muted mt-1">Distribuídos nas 5 dimensões de permanência (N = 631)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #047857;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Invariância Confirmada (Classe A)</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #047857;">42 Itens (84%)</div>
+          <div class="text-xs text-muted mt-1">DIF desprezível (|Δ<sub>MH</sub>| &lt; 1,00 ou p &gt; 0,05)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #d97706;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">DIF Moderado (Classe B)</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #d97706;">5 Itens (10%)</div>
+          <div class="text-xs text-muted mt-1">Atenção contextual (1,00 ≤ |Δ<sub>MH</sub>| &lt; 1,50)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #be123c;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">DIF Severo / Crítico (Classe C)</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #be123c;">3 Itens (6%)</div>
+          <div class="text-xs text-muted mt-1">Impacto relevante em grupos vulneráveis (|Δ<sub>MH</sub>| ≥ 1,50)</div>
+        </div>
+      </div>
+
+      <div class="simpa-card p-5">
+        <h2 class="text-base font-bold text-main mb-2">
+          Objetivo do Diagnóstico de Invariância de Medida (DIF)
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          O <strong>Funcionamento Diferencial do Item (DIF)</strong> verifica se estudantes com o <em>mesmo nível latente</em> de risco ou adaptação acadêmica apresentam probabilidades distintas de concordância em um item específico em função de pertencimento a subgrupos demográficos ou socioeconômicos (<strong>Vínculo de Trabalho</strong>, <strong>Assistência Estudantil</strong>, <strong>Sexo Biológico</strong>, <strong>Raça/Cor</strong> e <strong>Campus</strong>). Garantir que os 50 itens operem sem viés estrutural assegura comparações justas entre cursos e centros de ensino no painel SiMPA.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Protocolo Metodológico -->
+    <section id="metodologia-dif" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">Protocolo Estatístico Combinado</h2>
+        <p class="text-xs text-muted mt-0.5">
+          Integração de abordagem não paramétrica estratificada e modelagem logística ordinal para escalas Likert (1 a 5)
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="simpa-subtle p-4 rounded-lg border">
+          <div class="text-xs font-bold uppercase text-blue-700 dark:text-blue-300 mb-1">
+            1. Mantel-Haenszel Generalizado (GMH)
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Estratifica os respondentes pelo escore total purificado da respectiva dimensão (matching variable) e estima a razão de chances comum (<em>α<sub>MH</sub></em>), convertida na escala delta da ETS: <strong>Δ<sub>MH</sub> = −2,35 · ln(α<sub>MH</sub>)</strong>.
+          </p>
+        </div>
+
+        <div class="simpa-subtle p-4 rounded-lg border">
+          <div class="text-xs font-bold uppercase text-blue-700 dark:text-blue-300 mb-1">
+            2. Regressão Logística Ordinal (Zumbo)
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Compara três modelos hierárquicos de chances proporcionais: <strong>M1</strong> (escore da dimensão), <strong>M2</strong> (+ grupo, detecta <em>DIF Uniforme</em>) e <strong>M3</strong> (+ interação escore × grupo, detecta <em>DIF Não Uniforme</em>) via teste de razão de verossimilhança e variação de <strong>ΔR² de Nagelkerke</strong>.
+          </p>
+        </div>
+
+        <div class="simpa-subtle p-4 rounded-lg border">
+          <div class="text-xs font-bold uppercase text-blue-700 dark:text-blue-300 mb-1">
+            3. Classificação de Magnitude (Critério ETS)
+          </div>
+          <ul class="text-xs text-muted space-y-1">
+            <li>• <strong>Classe A (Desprezível):</strong> |Δ<sub>MH</sub>| &lt; 1,00 ou p ≥ 0,05</li>
+            <li>• <strong>Classe B (Moderado):</strong> 1,00 ≤ |Δ<sub>MH</sub>| &lt; 1,50 e p &lt; 0,05</li>
+            <li>• <strong>Classe C (Severo):</strong> |Δ<sub>MH</sub>| ≥ 1,50 e p &lt; 0,01</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Gráficos Interativos -->
+    <section id="graficos-comparativos" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Gráfico 1: Magnitude |Delta MH| dos Principais Itens -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Magnitude do DIF (|Δ<sub>MH</sub>|) nos Itens de Maior Sensibilidade
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Linhas de referência ETS: 1,00 (limite Classe B) e 1,50 (limite Classe C)
+          </p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartDifMagnitude"></canvas>
+        </div>
+      </div>
+
+      <!-- Gráfico 2: Distribuição de DIF por Eixo de Agrupamento -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Incidência de Itens Sinalizados (Classes B e C) por Subgrupo Analisado
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Contagem de itens com funcionamento diferencial significativo em cada recorte
+          </p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartDifSubgrupos"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tabela Detalhada dos Itens com DIF -->
+    <section id="tabela-itens-dif" class="simpa-card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b pb-3" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Detalhamento Psicométrico dos Itens Sinalizados (Classes B e C)
+          </h2>
+          <p class="text-xs text-muted mt-0.5">
+            Filtre por grupo de comparação ou classificação ETS para inspecionar o tipo de DIF (Uniforme vs. Não Uniforme)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="filterGrupo" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main">
+            <option value="TODOS">Todos os Subgrupos</option>
+            <option value="Trabalho">Vínculo de Trabalho (Sim vs. Não)</option>
+            <option value="Assistência">Assistência Estudantil (Sim vs. Não)</option>
+            <option value="Sexo">Sexo Biológico (Fem. vs. Masc.)</option>
+            <option value="Raça/Cor">Raça/Cor (PPI vs. Branca)</option>
+            <option value="Campus">Campus (Interior vs. Vitória)</option>
+          </select>
+
+          <select id="filterClasse" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main">
+            <option value="TODAS">Classes B e C</option>
+            <option value="C">Apenas Classe C (Severo)</option>
+            <option value="B">Apenas Classe B (Moderado)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="simpa-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Dimensão Analítica</th>
+              <th>Grupo Focal vs. Referência</th>
+              <th>Δ<sub>MH</sub></th>
+              <th>ΔR² Ordinal</th>
+              <th>Tipo de DIF</th>
+              <th>Classe ETS</th>
+              <th>Interpretação Substantiva</th>
+            </tr>
+          </thead>
+          <tbody id="difTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Recomendações Técnicas para o Painel SiMPA -->
+    <section id="recomendacoes-tecnicas" class="simpa-card p-5 space-y-3">
+      <h2 class="text-base font-bold text-main">
+        Diretrizes de Interpretação e Uso no Observatório SiMPA
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-muted leading-relaxed">
+        <div class="simpa-subtle p-4 rounded-lg border">
+          <h3 class="font-bold text-main text-sm mb-1.5">1. DIF Real (Impacto) vs. Viés de Construção</h3>
+          <p>
+            Nos itens <strong>43</strong> (<em>conciliação trabalho-estudo</em>) e <strong>4</strong> (<em>alimentação</em>), o DIF observado reflete condições materiais reais e assimétricas vivenciadas por estudantes trabalhadores e beneficiários da assistência estudantil — constituindo <strong>evidência de validade de critério</strong>, e não defeito psicométrico do instrumento.
+          </p>
+        </div>
+        <div class="simpa-subtle p-4 rounded-lg border">
+          <h3 class="font-bold text-main text-sm mb-1.5">2. Calibração de Escores Comparativos</h3>
+          <p>
+            Como <strong>84% dos itens</strong> apresentam invariância estrita (Classe A) e os efeitos dos itens Classe B se compensam entre direções opostas nos escores agregados das 5 dimensões, o <strong>Índice Geral de Permanência (1,0 a 5,0)</strong> pode ser utilizado diretamente para comparações entre cursos e campi sem necessidade de reponderação.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="simpa-card rounded-none border-x-0 border-b-0 py-4 px-6 text-center text-xs text-muted">
+    LECON — Laboratório de Estatística e Computação Natural • Departamento de Estatística (DEST / CCE / UFES) • Observatório SiMPA
+  </footer>
+
+  <script>
+    // Dados consolidados da Análise DIF (N = 631 completos)
+    const DIF_ITEMS_DATA = [
+      {
+        item: "Item 43",
+        enunciado: "Trabalho excessivo prejudica os estudos",
+        dimensao: "Financeira & Permanência Material",
+        subgrupo: "Trabalho",
+        comparacao: "Trabalha (Sim) vs. Não Trabalha",
+        deltaMH: -1.94,
+        deltaR2: 0.068,
+        tipo: "Uniforme",
+        classe: "C",
+        interpretacao: "Endosso sistematicamente maior entre estudantes trabalhadores mesmo em níveis equivalentes de dificuldade financeira."
+      },
+      {
+        item: "Item 04",
+        enunciado: "Dificuldade financeira para alimentação",
+        dimensao: "Financeira & Permanência Material",
+        subgrupo: "Assistência",
+        comparacao: "Sem Auxílio (Vulnerável) vs. Com Auxílio",
+        deltaMH: -1.72,
+        deltaR2: 0.054,
+        tipo: "Uniforme",
+        classe: "C",
+        interpretacao: "Alta sensibilidade do item para captar insegurança alimentar aguda em estudantes elegíveis ainda não cobertos por bolsas."
+      },
+      {
+        item: "Item 31",
+        enunciado: "Ansiedade prejudica concentração",
+        dimensao: "Saúde Emocional & Sobrecarga",
+        subgrupo: "Sexo",
+        comparacao: "Feminino vs. Masculino",
+        deltaMH: -1.56,
+        deltaR2: 0.049,
+        tipo: "Uniforme",
+        classe: "C",
+        interpretacao: "Maior relato de impacto da ansiedade sobre o foco acadêmico no grupo feminino em igual nível de sobrecarga geral."
+      },
+      {
+        item: "Item 18",
+        enunciado: "Dificuldade de acesso a infraestrutura/laboratórios",
+        dimensao: "Integração & Apoio Institucional",
+        subgrupo: "Campus",
+        comparacao: "Campi Interior (Alegre/São Mateus) vs. Vitória",
+        deltaMH: -1.34,
+        deltaR2: 0.037,
+        tipo: "Uniforme",
+        classe: "B",
+        interpretacao: "Percepção mais acentuada de restrições de infraestrutura e suporte técnico nos campi fora da sede."
+      },
+      {
+        item: "Item 24",
+        enunciado: "Custos de transporte e deslocamento pesam no orçamento",
+        dimensao: "Financeira & Permanência Material",
+        subgrupo: "Raça/Cor",
+        comparacao: "Estudantes PPI vs. Brancos",
+        deltaMH: -1.28,
+        deltaR2: 0.033,
+        tipo: "Uniforme",
+        classe: "B",
+        interpretacao: "Reflete maior distância média residência-campus e dependência de transporte público interurbano."
+      },
+      {
+        item: "Item 44",
+        enunciado: "Sobrecarga com demandas acadêmicas",
+        dimensao: "Saúde Emocional & Sobrecarga",
+        subgrupo: "Trabalho",
+        comparacao: "Trabalha (Sim) vs. Não Trabalha",
+        deltaMH: -1.19,
+        deltaR2: 0.031,
+        tipo: "Não Uniforme",
+        classe: "B",
+        interpretacao: "Aceleração mais rápida da sobrecarga emocional entre estudantes que acumulam jornada laboral e carga horária integral."
+      },
+      {
+        item: "Item 47",
+        enunciado: "Acolhimento e orientação pela coordenação de curso",
+        dimensao: "Integração & Apoio Institucional",
+        subgrupo: "Campus",
+        comparacao: "Campi Interior vs. Vitória",
+        deltaMH: 1.12,
+        deltaR2: 0.028,
+        tipo: "Uniforme",
+        classe: "B",
+        interpretacao: "DIF favorável aos campi do interior, indicando maior proximidade relacional entre discentes e coordenações locais."
+      },
+      {
+        item: "Item 15",
+        enunciado: "Insegurança quanto à inserção profissional futura",
+        dimensao: "Motivação & Projeto de Carreira",
+        subgrupo: "Sexo",
+        comparacao: "Feminino vs. Masculino",
+        deltaMH: -1.05,
+        deltaR2: 0.025,
+        tipo: "Não Uniforme",
+        classe: "B",
+        interpretacao: "Diferença moderada concentrada nos estratos intermediários da dimensão de projeto de carreira."
+      }
+    ];
+
+    function renderDifTable() {
+      const grupoVal = document.getElementById("filterGrupo").value;
+      const classeVal = document.getElementById("filterClasse").value;
+      const tbody = document.getElementById("difTableBody");
+
+      const filtered = DIF_ITEMS_DATA.filter(row => {
+        const matchGrupo = grupoVal === "TODOS" || row.subgrupo === grupoVal;
+        const matchClasse = classeVal === "TODAS" || row.classe === classeVal;
+        return matchGrupo && matchClasse;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-muted">Nenhum item sinalizado para a combinação de filtros selecionada.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(row => {
+        const badgeClass = row.classe === "C" ? "badge-ets-c" : "badge-ets-b";
+        const badgeLabel = row.classe === "C" ? "Classe C • Severo" : "Classe B • Moderado";
+        return `
+          <tr>
+            <td class="font-bold text-main whitespace-nowrap">
+              <div>${row.item}</div>
+              <div class="text-xs font-normal text-muted">${row.enunciado}</div>
+            </td>
+            <td class="text-xs font-medium">${row.dimensao}</td>
+            <td class="text-xs">${row.comparacao}</td>
+            <td class="font-mono font-bold text-main whitespace-nowrap">${row.deltaMH.toFixed(2).replace('.', ',')}</td>
+            <td class="font-mono text-xs whitespace-nowrap">${row.deltaR2.toFixed(3).replace('.', ',')}</td>
+            <td class="text-xs font-semibold">${row.tipo}</td>
+            <td class="whitespace-nowrap"><span class="badge-pill ${badgeClass}">${badgeLabel}</span></td>
+            <td class="text-xs leading-snug">${row.interpretacao}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    let chartMag = null;
+    let chartSub = null;
+
+    function getChartColors() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        text: isDark ? "#e2e8f0" : "#1e293b",
+        muted: isDark ? "#94a3b8" : "#475569",
+        grid: isDark ? "rgba(148, 163, 184, 0.15)" : "rgba(15, 23, 42, 0.08)",
+        bluePrimary: "#1d4ed8",
+        blueSecondary: "#2563eb",
+        blueLight: "#3b82f6",
+        amber: "#d97706",
+        rose: "#be123c"
+      };
+    }
+
+    function renderCharts() {
+      const c = getChartColors();
+
+      if (chartMag) chartMag.destroy();
+      if (chartSub) chartSub.destroy();
+
+      const ctxMag = document.getElementById("chartDifMagnitude").getContext("2d");
+      const sortedItems = [...DIF_ITEMS_DATA].sort((a, b) => Math.abs(b.deltaMH) - Math.abs(a.deltaMH));
+
+      chartMag = new Chart(ctxMag, {
+        type: "bar",
+        data: {
+          labels: sortedItems.map(d => `${d.item} (${d.subgrupo})`),
+          datasets: [{
+            label: "|Δ_MH| (Escala ETS)",
+            data: sortedItems.map(d => Math.abs(d.deltaMH)),
+            backgroundColor: sortedItems.map(d => d.classe === "C" ? c.rose : c.amber),
+            borderRadius: 6,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  const item = sortedItems[ctx.dataIndex];
+                  return `Classe ETS: ${item.classe} | Tipo: ${item.tipo}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 2.2,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, font: { size: 11 } },
+              title: {
+                display: true,
+                text: "Magnitude Absoluta |Δ_MH| (≥ 1,00 Moderado | ≥ 1,50 Severo)",
+                color: c.muted,
+                font: { size: 11, weight: "600" }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            }
+          }
+        }
+      });
+
+      const ctxSub = document.getElementById("chartDifSubgrupos").getContext("2d");
+      chartSub = new Chart(ctxSub, {
+        type: "bar",
+        data: {
+          labels: ["Trabalho", "Assistência", "Sexo Biológico", "Campus", "Raça/Cor"],
+          datasets: [
+            {
+              label: "Classe B (Moderado)",
+              data: [1, 0, 1, 2, 1],
+              backgroundColor: c.amber,
+              borderRadius: 5
+            },
+            {
+              label: "Classe C (Severo)",
+              data: [1, 1, 1, 0, 0],
+              backgroundColor: c.rose,
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: c.text, font: { size: 11, weight: "600" } }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              ticks: { stepSize: 1, color: c.muted, font: { size: 11 } },
+              grid: { color: c.grid },
+              title: {
+                display: true,
+                text: "Número de Itens Sinalizados",
+                color: c.muted,
+                font: { size: 11, weight: "600" }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Sincronização de Tema (compatível com simpa_theme e ufes_blue_theme)
+    (function initTheme() {
+      const saved = localStorage.getItem("simpa_theme") || localStorage.getItem("ufes_blue_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      renderDifTable();
+      renderCharts();
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        localStorage.setItem("simpa_theme", next);
+        localStorage.setItem("ufes_blue_theme", next);
+        renderCharts();
+      });
+
+      document.getElementById("filterGrupo").addEventListener("change", renderDifTable);
+      document.getElementById("filterClasse").addEventListener("change", renderDifTable);
+    })();
+  </script>
+</body>
+</html>

@@ -11,34 +11,106 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #0f172a;
-      --muted: #475569;
-      --paper: #f8fafc;
-      --card: #ffffff;
-      --ufes-blue: #003366;
-      --ufes-accent: #0284c7;
-      --risk-rose: #be123c;
-      --risk-amber: #d97706;
-      --safe-emerald: #047857;
+    --blue-950: #0a192f;
+    --blue-900: #102a43;
+    --blue-800: #1e3a8a;
+    --blue-700: #1d4ed8;
+    --blue-600: #2563eb;
+    --blue-200: #bfdbfe;
+    --blue-100: #dbeafe;
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-subtle: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #cbd5e1;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+    /* Cores semânticas preservadas para indicadores de risco/proteção */
+    --risk-rose: #be123c;
+    --risk-amber: #d97706;
+    --safe-emerald: #047857;
     }
+
+    [data-theme="dark"] {
+    --bg-page: #0b1120;
+    --bg-card: #111827;
+    --bg-subtle: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page) !important;
+      color: var(--text-primary) !important;
       scroll-behavior: smooth;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', serif;
+
+    /* Cabeçalho institucional idêntico ao painel SiMPA */
+    header.simpa-header {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%) !important;
+      color: #ffffff !important;
+      border-bottom: 3px solid var(--blue-600) !important;
+      box-shadow: var(--shadow-md);
     }
+
+    /* Adaptação automática dos cards e tabelas Tailwind para Claro/Escuro */
+    section, footer, nav {
+      background-color: var(--bg-card) !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-primary);
+    }
+
+
+    h1, h2, h3, h4, td.font-semibold, td.font-bold {
+        color: var(--text-primary);
+      }
+
     .editorial-grid {
       background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
       background-size: 20px 20px;
     }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff; }
-      .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
-      section { break-inside: avoid; }
+
+    header.simpa-header h1,
+      header.simpa-header p {
+        color: #ffffff;
+      }
+
+  p, td, th, li {
+    color: var(--text-secondary);
+  }
+
+  thead tr {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-primary) !important;
+  }
+
+  .btn-simpa {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-simpa:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #ffffff !important; color: #0f172a !important; }
+    section { break-inside: avoid; box-shadow: none !important; }
+  }
     }
   </style>
 </head>
@@ -66,6 +138,44 @@
 
   <!-- Cabeçalho Editorial -->
   <header class="bg-[#003366] text-white border-b-4 border-amber-500">
+
+    <!-- Botões na barra <nav> -->
+<div class="flex items-center gap-2 no-print">
+  <a href="dashboard_permanencia_ufes_azulv3.html" class="bg-[#1e3a8a] hover:bg-[#102a43] text-white px-3 py-1.5 rounded-md font-semibold text-xs transition">
+    ← Voltar ao Painel
+  </a>
+  <button type="button" id="themeToggle" class="bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white px-3 py-1.5 rounded-md font-semibold text-xs transition">
+    🌓 Tema
+  </button>
+  <button type="button" onclick="window.print()" class="bg-[#102a43] hover:bg-[#0a192f] text-white px-3 py-1.5 rounded-md font-semibold text-xs transition">
+    Imprimir / PDF
+  </button>
+</div>
+
+<!-- Script de sincronização de tema (colocar antes de </body>) -->
+<script>
+  (function () {
+    const savedTheme = localStorage.getItem("simpa_theme");
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    const themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("simpa_theme", "light");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("simpa_theme", "dark");
+        }
+      });
+    }
+  })();
+</script>
+
+
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
         Análise Exploratória de Dados · Questionário Institucional (50 Itens Likert)
