@@ -3,526 +3,749 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plano Estratégico de Permanência e Prevenção à Evasão — Ufes</title>
+  <title>Plano de Ação e Propostas para Minimizar a Evasão na UFES — SiMPA</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --ink: #0f172a;
-      --paper: #f8fafc;
-      --ufes-navy: #003366;
-      --emerald-pro: #047857;
-      --sky-pro: #0284c7;
-      --rose-risk: #be123c;
-      --amber-risk: #d97706;
+      --blue-950: #0a192f;
+      --blue-900: #102a43;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --risk-rose: #be123c;
+      --risk-amber: #d97706;
+      --safe-emerald: #047857;
     }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
       scroll-behavior: smooth;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', serif;
+
+    header.simpa-header {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--blue-600);
+      box-shadow: var(--shadow-md);
     }
+
+    .simpa-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .simpa-card-accent {
+      border-top: 4px solid var(--blue-600);
+    }
+
+    .simpa-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .text-main {
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .btn-header {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-crit {
+      background-color: rgba(190, 18, 60, 0.14);
+      color: #be123c;
+      border: 1px solid rgba(190, 18, 60, 0.35);
+    }
+    [data-theme="dark"] .badge-crit {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    .badge-warn {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    [data-theme="dark"] .badge-warn {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .badge-prot {
+      background-color: rgba(4, 120, 87, 0.14);
+      color: #047857;
+      border: 1px solid rgba(4, 120, 87, 0.3);
+    }
+    [data-theme="dark"] .badge-prot {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .badge-info {
+      background-color: rgba(29, 78, 216, 0.14);
+      color: #1d4ed8;
+      border: 1px solid rgba(29, 78, 216, 0.3);
+    }
+    [data-theme="dark"] .badge-info {
+      background-color: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    table.simpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.simpa-table thead tr {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    table.simpa-table th {
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.simpa-table td {
+      padding: 0.68rem 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.simpa-table tbody tr:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+
+    .nav-anchor {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-anchor:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff; }
-      section { break-inside: avoid; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .simpa-card { break-inside: avoid; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-100 selection:text-emerald-950">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Barra de Navegação -->
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
-      <div class="flex items-center gap-2 font-bold text-[#003366]">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
-        <span>OBSERVATÓRIO DE PERMANÊNCIA · PROPOSTAS CONTRA A EVASÃO NA UFES</span>
+  <!-- Cabeçalho Institucional Padrão SiMPA -->
+  <header class="simpa-header py-5 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200 mb-1">
+          <span>Políticas de Permanência & Plano de Intervenção Baseado em Evidências</span>
+          <span>•</span>
+          <span>SiMPA / LECON / DEST — UFES</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">
+          Propostas Estratégicas para Minimizar a Evasão na UFES
+        </h1>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">
+          Matriz de Intervenções Articuladas (PROGRAD, PROAECI, Colegiados e Centros de Ensino) Fundamentada nos 5 Eixos Analíticos e Modelos Preditivos
+        </p>
       </div>
-      <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
-        <a href="#diagnostico-evasao" class="hover:text-[#003366] transition">1. Motores da Evasão</a>
-        <a href="#proposta-esporte" class="hover:text-[#003366] transition">2. Esporte & Integração</a>
-        <a href="#proposta-estudos" class="hover:text-[#003366] transition">3. Hábitos de Estudo</a>
-        <a href="#arquitetura-integrada" class="hover:text-[#003366] transition">4. Plano Multicampi</a>
-      </div>
-      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm">
-        Imprimir / PDF
-      </button>
-    </div>
-  </nav>
-
-  <!-- Cabeçalho Editorial -->
-  <header class="bg-[#003366] text-white border-b-4 border-emerald-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-4">
-        Plano de Ação Baseado em Evidências · Base Multicampi Ufes (N = 631 · 11 Centros · 85 Cursos)
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
-        Propostas Integradas para Minimizar a Evasão nos Cursos da Ufes
-      </h1>
-      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
-        A partir das correlações empíricas do Índice de Risco de Abandono (<strong>IRAE</strong>) na Ufes, este plano estrutura intervenções de alto retorno preventivo — com destaque para <strong>Atividades Físicas e Integração Esportiva</strong> (ancoradas no efeito protetor observado no <strong>CEFD</strong>) e <strong>Hábitos de Estudo e Planejamento Acadêmico</strong> (que reduzem em <strong>24% o risco de evasão</strong> e em <strong>27% a vulnerabilidade psicoemocional</strong>).
-      </p>
-
-      <!-- 4 KPIs de Evidência -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-        <div class="bg-rose-950/50 border border-rose-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">Principal Fator Protetor</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-rose-300">Pertencimento (r = −0,72)</div>
-          <div class="text-xs text-rose-100/85 mt-1">Integração Social/Acadêmica (D2) e Perspectiva Profissional (D4, r = −0,66) blindam contra abandono</div>
-        </div>
-        <div class="bg-emerald-950/50 border border-emerald-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Evidência Esportiva (CEFD)</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-emerald-300">−19,6% Risco de Evasão</div>
-          <div class="text-xs text-emerald-100/85 mt-1">CEFD tem o menor IRAE da Ufes (1,76 vs. 2,19), maior pertencimento (4,18) e −26% sobrecarga</div>
-        </div>
-        <div class="bg-sky-950/50 border border-sky-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Efeito do Planejamento (P46)</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-sky-300">−24,4% Risco de Evasão</div>
-          <div class="text-xs text-sky-100/85 mt-1">Quem organiza plano de estudos tem IRAE 1,83 (vs. 2,42), +19% desempenho e −30% falta de foco</div>
-        </div>
-        <div class="bg-amber-950/45 border border-amber-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Alvos Prioritários (IRAE)</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-amber-300">CCAE · CCE · CCENS · CEUNES</div>
-          <div class="text-xs text-amber-100/85 mt-1">Lideram risco de abandono nos centros; Física Lic. (2,92) e C. Sociais Lic. (2,83) lideram cursos</div>
-        </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="https://ffajardo64.github.io/statistical_learning/cursos/evasao/painel/dashboard_permanencia_ufes.html" class="btn-header">← Voltar ao Painel</a>
+        <button type="button" id="themeToggle" class="btn-header" aria-label="Alternar tema">🌓 Tema</button>
+        <button type="button" onclick="window.print()" class="btn-header">🖨️ Imprimir / PDF</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+  <!-- Barra de Navegação Rápida -->
+  <nav class="simpa-card rounded-none border-x-0 border-t-0 py-2.5 px-6 sticky top-0 z-20 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="#pilares-estrategicos" class="nav-anchor">1. Pilares da Estratégia</a>
+        <a href="#cinco-eixos-acao" class="nav-anchor">2. Propostas por Eixo (5 Dimensões)</a>
+        <a href="#simulador-politicas" class="nav-anchor">3. Simulador de Impacto Institucional</a>
+        <a href="#matriz-governanca" class="nav-anchor">4. Matriz de Governança & Prazos</a>
+        <a href="#protocolo-busca-ativa" class="nav-anchor">5. Protocolo de Busca Ativa</a>
+      </div>
+      <span class="text-xs font-medium text-muted">
+        Meta de Referência: Reduzir Zona de Alerta (22,19%) para &lt; 14% em 2 ciclos letivos
+      </span>
+    </div>
+  </nav>
 
-    <!-- SEÇÃO 1: DIAGNÓSTICO EMPÍRICO DOS MOTORES DA EVASÃO -->
-    <section id="diagnostico-evasao" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">01 · Diagnóstico Empírico na Base Ufes (N = 631)</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">O Que Realmente Impulsiona ou Previne a Intenção de Abandono?</h2>
-        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
-          O <strong>Índice de Risco de Evasão (IRAE)</strong> — composto por desmotivação com a rotina (P26, média 2,81), dúvida sobre a escolha do curso (P23, 2,17), intenção de abandono financeiro (P27, 2,02) e falta de perspectiva profissional (P10, 1,73) — apresenta suas maiores correlações negativas com a <strong>Integração Social e Pertencimento (D2: r = −0,72)</strong> e a <strong>Perspectiva de Carreira (D4: r = −0,66)</strong>, e forte associação positiva com a <strong>Vulnerabilidade Psicoemocional (D7: r = +0,57)</strong>.
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+
+    <!-- 1. Pilares da Estratégia Institucional -->
+    <section id="pilares-estrategicos" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #1d4ed8;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Pilar 1 • Priorização Dupla</div>
+          <div class="text-xl font-extrabold text-main mt-1">Carreira + Material</div>
+          <div class="text-xs text-muted mt-1">Os dois eixos concentram &gt; 60% do poder preditivo sobre a intenção de abandono</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #be123c;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Pilar 2 • Janela Crítica</div>
+          <div class="text-xl font-extrabold mt-1" style="color: #be123c;">1º ao 4º Período</div>
+          <div class="text-xs text-muted mt-1">Intervenção preventiva nos primeiros semestres antes da ruptura definitiva</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #d97706;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Pilar 3 • Cuidado Transversal</div>
+          <div class="text-xl font-extrabold mt-1" style="color: #d97706;">Saúde Emocional (2,72)</div>
+          <div class="text-xs text-muted mt-1">Pior indicador médio da universidade; atua como mediador do desempenho</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #047857;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Pilar 4 • Gestão Orientada</div>
+          <div class="text-xl font-extrabold mt-1" style="color: #047857;">Alerta Precoce SiMPA</div>
+          <div class="text-xs text-muted mt-1">Triagem semestral nos Colegiados com sensibilidade (Recall) de 81,4%</div>
+        </div>
+      </div>
+
+      <div class="simpa-card p-5">
+        <h2 class="text-base font-bold text-main mb-2">
+          Premissa Central: Por que Políticas Isoladas Não Resolvem a Evasão?
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Os modelos estatísticos e de aprendizado de máquina aplicados aos dados do <strong>SiMPA (N = 631 completos)</strong> comprovam que a evasão na UFES possui <strong>causalidade bifurcada</strong>. Políticas exclusivamente assistenciais (bolsas e auxílios) não retêm estudantes em crise vocacional ou sem perspectiva profissional no curso (<strong>Item 10</strong>); reciprocamente, ações estritamente pedagógicas não impedem o abandono de estudantes em insegurança alimentar, habitacional ou de transporte (<strong>Item 27</strong>). Portanto, o plano institucional organiza-se em <strong>5 eixos integrados</strong> que articulam a <strong>PROGRAD</strong>, a <strong>PROAECI</strong>, os <strong>Centros de Ensino</strong> e os <strong>Colegiados de Curso</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Propostas Estruturadas nos 5 Eixos Analíticos -->
+    <section id="cinco-eixos-acao" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Portfólio de Propostas Acionáveis por Dimensão de Permanência
+          </h2>
+          <p class="text-xs text-muted">
+            Cada proposta está diretamente vinculada aos itens críticos diagnosticados no questionário Likert e nos modelos preditivos
+          </p>
+        </div>
+        <div class="no-print">
+          <select id="filterEixoProposta" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main">
+            <option value="TODOS">Todos os 5 Eixos Estratégicos</option>
+            <option value="Motivação">Eixo 1: Motivação & Projeto de Carreira</option>
+            <option value="Financeira">Eixo 2: Permanência Material & Assistência</option>
+            <option value="Acadêmica">Eixo 3: Desempenho & Inovação Pedagógica</option>
+            <option value="Emocional">Eixo 4: Saúde Emocional & Bem-Estar</option>
+            <option value="Integração">Eixo 5: Integração & Pertencimento Institucional</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="gridPropostas" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 3. Simulador Interativo de Impacto das Políticas na Redução da Evasão -->
+    <section id="simulador-politicas" class="simpa-card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-3" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Simulador de Impacto Institucional (Projeção sobre a Coorte UFES)
+          </h2>
+          <p class="text-xs text-muted mt-0.5">
+            Simule o ganho médio esperado nas dimensões-alvo a partir da implantação das propostas e observe a queda na taxa de estudantes em alerta (limiar ≥ 35%)
+          </p>
+        </div>
+        <button type="button" id="btnResetPol" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main cursor-pointer no-print">
+          ↺ Zerar Intervenções
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- Controles de Intervenção -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <label class="flex justify-between text-xs font-bold text-main">
+              <span>🧭 Eixo Carreira & Mentoria (Ganho Motivação)</span>
+              <span id="valPolMot" class="font-mono text-blue-600 dark:text-blue-400">+0,00 pt</span>
+            </label>
+            <input type="range" id="slPolMot" min="0" max="0.80" step="0.05" value="0.30" class="w-full mt-1.5" />
+            <p class="text-[11px] text-muted mt-1">Ex.: Seminários de profissão, mentoria de egressos e currículo conectado à prática.</p>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <label class="flex justify-between text-xs font-bold text-main">
+              <span>💰 Eixo Assistência & Bolsas (Ganho Financeiro)</span>
+              <span id="valPolFin" class="font-mono text-blue-600 dark:text-blue-400">+0,00 pt</span>
+            </label>
+            <input type="range" id="slPolFin" min="0" max="0.80" step="0.05" value="0.35" class="w-full mt-1.5" />
+            <p class="text-[11px] text-muted mt-1">Ex.: Ampliação de auxílios PROAECI, RU subsidiado e bolsas de iniciação/monitoria.</p>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <label class="flex justify-between text-xs font-bold text-main">
+              <span>🤝 Eixo Acolhimento & Tutoria (Ganho Integração)</span>
+              <span id="valPolInt" class="font-mono text-blue-600 dark:text-blue-400">+0,00 pt</span>
+            </label>
+            <input type="range" id="slPolInt" min="0" max="0.80" step="0.05" value="0.25" class="w-full mt-1.5" />
+            <p class="text-[11px] text-muted mt-1">Ex.: Apadrinhamento de calouros e tutoria docente nos 2 primeiros semestres.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="simpa-subtle p-3 rounded-lg border text-center">
+              <div class="text-[11px] font-bold uppercase text-muted">Risco Médio Base</div>
+              <div class="text-xl font-extrabold text-rose-700 dark:text-rose-400 mt-0.5">22,2%</div>
+              <div class="text-[11px] text-muted">140 alunos em alerta</div>
+            </div>
+            <div class="simpa-subtle p-3 rounded-lg border text-center">
+              <div class="text-[11px] font-bold uppercase text-muted">Risco Projetado</div>
+              <div id="polRiscoProj" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5">13,6%</div>
+              <div id="polAlunosRetidos" class="text-[11px] font-semibold text-main">~54 estudantes retidos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico de Impacto Antes vs. Depois -->
+        <div class="lg:col-span-7">
+          <div class="relative h-72 w-full">
+            <canvas id="chartSimuladorPoliticas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Matriz de Governança, Responsáveis e Horizonte Temporal -->
+    <section id="matriz-governanca" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Matriz de Implementação, Governança e Indicadores de Monitoramento
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Distribuição institucional de competências entre Administração Central, Centros de Ensino e Colegiados de Graduação
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
-        <div class="lg:col-span-6 h-80">
-          <canvas id="dropoutCorrelationsChart"></canvas>
-        </div>
-
-        <div class="lg:col-span-6 h-80">
-          <canvas id="centersDropoutChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Tabela Sintética Centros & Top Cursos Prioritários -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 overflow-x-auto border border-slate-200 rounded-xl">
-          <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800 border-b border-slate-200">
-            Risco de Evasão (IRAE) e Dimensões-Chave por Centro (11 Centros)
-          </div>
-          <table class="w-full text-left border-collapse text-[11px]">
-            <thead>
-              <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
-                <th class="py-2 px-2">Pos.</th>
-                <th class="py-2 px-2">Centro · Campus</th>
-                <th class="py-2 px-2 text-center">n</th>
-                <th class="py-2 px-2 text-center bg-slate-200/60">IRAE</th>
-                <th class="py-2 px-2 text-center">CV%</th>
-                <th class="py-2 px-2 text-center">P10</th>
-                <th class="py-2 px-2 text-center">P27</th>
-                <th class="py-2 px-2 text-center text-[#003366]">D1</th>
-                <th class="py-2 px-2 text-center text-emerald-700">D2</th>
-                <th class="py-2 px-2 text-center text-rose-700">D7</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700">
-              <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">1º</td><td class="py-2 px-2 font-semibold text-slate-900">CCAE · Alegre</td><td class="py-2 px-2 text-center">17</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.37</td><td class="py-2 px-2 text-center">40.7%</td><td class="py-2 px-2 text-center">2.00</td><td class="py-2 px-2 text-center">2.06</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.24</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.65</td><td class="py-2 px-2 text-center text-rose-700">3.41</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">2º</td><td class="py-2 px-2 font-semibold text-slate-900">CCE · Goiabeiras</td><td class="py-2 px-2 text-center">37</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.35</td><td class="py-2 px-2 text-center">46.6%</td><td class="py-2 px-2 text-center">2.11</td><td class="py-2 px-2 text-center">2.03</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.15</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.39</td><td class="py-2 px-2 text-center text-rose-700">3.22</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">3º</td><td class="py-2 px-2 font-semibold text-slate-900">CCENS · Alegre</td><td class="py-2 px-2 text-center">52</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.33</td><td class="py-2 px-2 text-center">47.4%</td><td class="py-2 px-2 text-center">1.79</td><td class="py-2 px-2 text-center">2.17</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.15</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.54</td><td class="py-2 px-2 text-center text-rose-700">3.17</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">4º</td><td class="py-2 px-2 font-semibold text-slate-900">CEUNES · São Mateus</td><td class="py-2 px-2 text-center">47</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">2.27</td><td class="py-2 px-2 text-center">47.6%</td><td class="py-2 px-2 text-center">1.81</td><td class="py-2 px-2 text-center">2.40</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.15</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.83</td><td class="py-2 px-2 text-center text-rose-700">3.26</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">5º</td><td class="py-2 px-2 font-semibold text-slate-900">CT · Goiabeiras</td><td class="py-2 px-2 text-center">64</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">2.20</td><td class="py-2 px-2 text-center">41.0%</td><td class="py-2 px-2 text-center">1.67</td><td class="py-2 px-2 text-center">2.06</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.36</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.51</td><td class="py-2 px-2 text-center text-rose-700">3.09</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">6º</td><td class="py-2 px-2 font-semibold text-slate-900">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">93</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">2.19</td><td class="py-2 px-2 text-center">41.4%</td><td class="py-2 px-2 text-center">1.71</td><td class="py-2 px-2 text-center">2.11</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.22</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.65</td><td class="py-2 px-2 text-center text-rose-700">3.40</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">7º</td><td class="py-2 px-2 font-semibold text-slate-900">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">139</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">2.14</td><td class="py-2 px-2 text-center">43.6%</td><td class="py-2 px-2 text-center">1.73</td><td class="py-2 px-2 text-center">1.87</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.13</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.60</td><td class="py-2 px-2 text-center text-rose-700">3.14</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">8º</td><td class="py-2 px-2 font-semibold text-slate-900">CAR · Goiabeiras</td><td class="py-2 px-2 text-center">66</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">2.14</td><td class="py-2 px-2 text-center">47.1%</td><td class="py-2 px-2 text-center">1.86</td><td class="py-2 px-2 text-center">1.91</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.36</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.75</td><td class="py-2 px-2 text-center text-rose-700">3.01</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">9º</td><td class="py-2 px-2 font-semibold text-slate-900">CE · Goiabeiras</td><td class="py-2 px-2 text-center">29</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">2.13</td><td class="py-2 px-2 text-center">52.6%</td><td class="py-2 px-2 text-center">1.66</td><td class="py-2 px-2 text-center">2.00</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.33</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.90</td><td class="py-2 px-2 text-center text-rose-700">2.97</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">10º</td><td class="py-2 px-2 font-semibold text-slate-900">CCS · Maruípe</td><td class="py-2 px-2 text-center">70</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">2.10</td><td class="py-2 px-2 text-center">39.4%</td><td class="py-2 px-2 text-center">1.37</td><td class="py-2 px-2 text-center">1.94</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.32</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.72</td><td class="py-2 px-2 text-center text-rose-700">3.29</td></tr>
-            <tr class="bg-emerald-50/35"><td class="py-2 px-2 font-bold text-emerald-800">11º</td><td class="py-2 px-2 font-semibold text-slate-900">CEFD · Goiabeiras</td><td class="py-2 px-2 text-center">17</td><td class="py-2 px-2 text-center font-bold text-emerald-800 bg-slate-100/70">1.76</td><td class="py-2 px-2 text-center">38.9%</td><td class="py-2 px-2 text-center">1.65</td><td class="py-2 px-2 text-center">1.65</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.10</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.91</td><td class="py-2 px-2 text-center text-rose-700">2.96</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="lg:col-span-6 overflow-x-auto border border-slate-200 rounded-xl max-h-[395px] overflow-y-auto">
-          <div class="sticky top-0 bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800 border-b border-slate-200 z-10">
-            Top 15 Cursos Prioritários para Intervenção (n ≥ 5)
-          </div>
-          <table class="w-full text-left border-collapse text-[11px]">
-            <thead class="sticky top-[33px] bg-slate-50 text-slate-700 border-b border-slate-200 z-10">
-              <tr>
-                <th class="py-2 px-2">Pos.</th>
-                <th class="py-2 px-2">Curso</th>
-                <th class="py-2 px-2">Centro</th>
-                <th class="py-2 px-2 text-center">n</th>
-                <th class="py-2 px-2 text-center bg-slate-200/60">IRAE</th>
-                <th class="py-2 px-2 text-center">CV%</th>
-                <th class="py-2 px-2 text-center">P10</th>
-                <th class="py-2 px-2 text-center">P27</th>
-                <th class="py-2 px-2 text-center text-[#003366]">D1</th>
-                <th class="py-2 px-2 text-center text-emerald-700">D2</th>
-                <th class="py-2 px-2 text-center text-rose-700">D7</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700">
-              <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">1º</td><td class="py-2 px-2 font-semibold text-slate-900">Física - Licenciatura</td><td class="py-2 px-2 font-medium">CCE · Goiabeiras</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.92</td><td class="py-2 px-2 text-center">41.5%</td><td class="py-2 px-2 text-center">2.83</td><td class="py-2 px-2 text-center">2.33</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.02</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">2.89</td><td class="py-2 px-2 text-center text-rose-700">3.38</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">2º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciências Sociais - Licenciatura</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.83</td><td class="py-2 px-2 text-center">17.4%</td><td class="py-2 px-2 text-center">2.33</td><td class="py-2 px-2 text-center">3.33</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.76</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.19</td><td class="py-2 px-2 text-center text-rose-700">3.98</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">3º</td><td class="py-2 px-2 font-semibold text-slate-900">Farmácia</td><td class="py-2 px-2 font-medium">CCENS · Alegre</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.79</td><td class="py-2 px-2 text-center">49.8%</td><td class="py-2 px-2 text-center">2.33</td><td class="py-2 px-2 text-center">2.17</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.26</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.48</td><td class="py-2 px-2 text-center text-rose-700">3.64</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">4º</td><td class="py-2 px-2 font-semibold text-slate-900">Artes Plásticas - Bacharelado</td><td class="py-2 px-2 font-medium">CAR · Goiabeiras</td><td class="py-2 px-2 text-center">8</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.78</td><td class="py-2 px-2 text-center">46.4%</td><td class="py-2 px-2 text-center">2.75</td><td class="py-2 px-2 text-center">2.00</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.93</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.24</td><td class="py-2 px-2 text-center text-rose-700">3.54</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">5º</td><td class="py-2 px-2 font-semibold text-slate-900">Matemática - Licenciatura</td><td class="py-2 px-2 font-medium">CCE · Goiabeiras</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">2.71</td><td class="py-2 px-2 text-center">39.8%</td><td class="py-2 px-2 text-center">2.33</td><td class="py-2 px-2 text-center">2.50</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.83</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.41</td><td class="py-2 px-2 text-center text-rose-700">3.71</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">6º</td><td class="py-2 px-2 font-semibold text-slate-900">Engenharia Mecânica - Bacharelado</td><td class="py-2 px-2 font-medium">CT · Goiabeiras</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">2.58</td><td class="py-2 px-2 text-center">34.6%</td><td class="py-2 px-2 text-center">1.92</td><td class="py-2 px-2 text-center">2.33</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.06</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.25</td><td class="py-2 px-2 text-center text-rose-700">3.45</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">7º</td><td class="py-2 px-2 font-semibold text-slate-900">Sistemas de Informação</td><td class="py-2 px-2 font-medium">CCENS · Alegre</td><td class="py-2 px-2 text-center">13</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">2.58</td><td class="py-2 px-2 text-center">39.7%</td><td class="py-2 px-2 text-center">1.85</td><td class="py-2 px-2 text-center">2.54</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.15</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.41</td><td class="py-2 px-2 text-center text-rose-700">2.87</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">8º</td><td class="py-2 px-2 font-semibold text-slate-900">Terapia Ocupacional</td><td class="py-2 px-2 font-medium">CCS · Maruípe</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">2.50</td><td class="py-2 px-2 text-center">34.1%</td><td class="py-2 px-2 text-center">1.50</td><td class="py-2 px-2 text-center">2.50</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.19</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.19</td><td class="py-2 px-2 text-center text-rose-700">3.83</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">9º</td><td class="py-2 px-2 font-semibold text-slate-900">Geografia - Bacharelado</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">5</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">2.50</td><td class="py-2 px-2 text-center">24.5%</td><td class="py-2 px-2 text-center">1.80</td><td class="py-2 px-2 text-center">2.80</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.03</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.47</td><td class="py-2 px-2 text-center text-rose-700">3.63</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">10º</td><td class="py-2 px-2 font-semibold text-slate-900">Serviço Social - Bacharelado</td><td class="py-2 px-2 font-medium">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">2.50</td><td class="py-2 px-2 text-center">42.9%</td><td class="py-2 px-2 text-center">2.50</td><td class="py-2 px-2 text-center">2.17</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.62</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.37</td><td class="py-2 px-2 text-center text-rose-700">3.60</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">11º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciências Biológicas - Licenciatura</td><td class="py-2 px-2 font-medium">CCENS · Alegre</td><td class="py-2 px-2 text-center">9</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">2.50</td><td class="py-2 px-2 text-center">62.0%</td><td class="py-2 px-2 text-center">2.00</td><td class="py-2 px-2 text-center">2.44</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.86</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.40</td><td class="py-2 px-2 text-center text-rose-700">3.44</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">12º</td><td class="py-2 px-2 font-semibold text-slate-900">Artes Visuais - Licenciatura</td><td class="py-2 px-2 font-medium">CAR · Goiabeiras</td><td class="py-2 px-2 text-center">15</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">2.45</td><td class="py-2 px-2 text-center">33.9%</td><td class="py-2 px-2 text-center">2.07</td><td class="py-2 px-2 text-center">2.13</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.89</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.60</td><td class="py-2 px-2 text-center text-rose-700">3.28</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">13º</td><td class="py-2 px-2 font-semibold text-slate-900">História - Licenciatura</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">16</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">2.44</td><td class="py-2 px-2 text-center">47.1%</td><td class="py-2 px-2 text-center">2.06</td><td class="py-2 px-2 text-center">2.31</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.71</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.38</td><td class="py-2 px-2 text-center text-rose-700">3.89</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">14º</td><td class="py-2 px-2 font-semibold text-slate-900">Administração - Bacharelado</td><td class="py-2 px-2 font-medium">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">28</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">2.44</td><td class="py-2 px-2 text-center">35.6%</td><td class="py-2 px-2 text-center">1.86</td><td class="py-2 px-2 text-center">1.96</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">2.82</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.37</td><td class="py-2 px-2 text-center text-rose-700">3.44</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">15º</td><td class="py-2 px-2 font-semibold text-slate-900">Enfermagem</td><td class="py-2 px-2 font-medium">CCS · Maruípe</td><td class="py-2 px-2 text-center">7</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">2.43</td><td class="py-2 px-2 text-center">28.9%</td><td class="py-2 px-2 text-center">1.71</td><td class="py-2 px-2 text-center">2.00</td><td class="py-2 px-2 text-center text-[#003366] font-semibold">3.00</td><td class="py-2 px-2 text-center text-emerald-700 font-semibold">3.70</td><td class="py-2 px-2 text-center text-rose-700">3.43</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="overflow-x-auto">
+        <table class="simpa-table">
+          <thead>
+            <tr>
+              <th>Ação Estratégica</th>
+              <th>Eixo / Foco</th>
+              <th>Órgãos Responsáveis</th>
+              <th>Horizonte</th>
+              <th>KPI de Acompanhamento (SiMPA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-main">1. Programa "Primeiros Passos na Profissão" & Mentoria de Egressos</td>
+              <td><span class="badge-pill badge-crit">Motivação</span></td>
+              <td class="text-xs">Colegiados de Curso, NDEs e PROGRAD</td>
+              <td class="text-xs font-semibold whitespace-nowrap">Curto Prazo (1 semestre)</td>
+              <td class="text-xs">Elevação da média dos Itens 9, 23 e 25 acima de 3,80 nos 1º–3º períodos.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">2. Edital Unificado de Bolsas Formativas (Iniciação, Monitoria e Extensão)</td>
+              <td><span class="badge-pill badge-crit">Financeira</span></td>
+              <td class="text-xs">PROAECI, PROGRAD, PRPPG e PROEX</td>
+              <td class="text-xs font-semibold whitespace-nowrap">Médio Prazo (1–2 semestres)</td>
+              <td class="text-xs">Redução em 30% da parcela de alunos vulneráveis (Fin &lt; 2,8) sem bolsa/auxílio.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">3. Plano de Integralização Flexível para Estudantes Trabalhadores</td>
+              <td><span class="badge-pill badge-warn">Acadêmica</span></td>
+              <td class="text-xs">Colegiados de Curso e Câmaras de Graduação</td>
+              <td class="text-xs font-semibold whitespace-nowrap">Curto Prazo (1 semestre)</td>
+              <td class="text-xs">Queda da taxa de reprovação por falta/sobrecarga (Itens 24, 41 e 43).</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">4. Rede Descentralizada de Acolhimento Psicopedagógico nos Centros</td>
+              <td><span class="badge-pill badge-warn">Saúde Emoc.</span></td>
+              <td class="text-xs">PROAECI (DASE), Direções de Centro e PETs</td>
+              <td class="text-xs font-semibold whitespace-nowrap">Médio Prazo (1–2 semestres)</td>
+              <td class="text-xs">Elevação do escore de Saúde Emocional de 2,72 para ≥ 3,15 pontos.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">5. Tutoria Docente e Apadrinhamento Discente (Calouro–Veterano)</td>
+              <td><span class="badge-pill badge-info">Integração</span></td>
+              <td class="text-xs">Colegiados, Centros Acadêmicos (CAs) e PROGRAD</td>
+              <td class="text-xs font-semibold whitespace-nowrap">Imediato (Início do período)</td>
+              <td class="text-xs">Aumento do sentimento de pertencimento (Item 47) e acesso docente (Item 50).</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">6. Painel Semestral de Alerta Precoce (SiMPA) nas Reuniões de Colegiado</td>
+              <td><span class="badge-pill badge-prot">Governança</span></td>
+              <td class="text-xs">LECON / DEST, STI e Coordenadores de Curso</td>
+              <td class="text-xs font-semibold whitespace-nowrap">Contínuo (Semestral)</td>
+              <td class="text-xs">100% dos estudantes classificados nos Perfis Críticos A e B contatados até a 6ª semana.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- SEÇÃO 2: PROPOSTA ESTRATÉGICA 1 — ATIVIDADES FÍSICAS E INTEGRAÇÃO ESPORTIVA -->
-    <section id="proposta-esporte" class="bg-white rounded-2xl border-2 border-emerald-600/40 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider">
-            Proposta Pilar 01 · Saúde Física, Pertencimento e Vínculo Comunitário
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">Programa "Ufes em Movimento": Atividades Físicas e Integração Esportiva</h2>
-        </div>
-        <div class="mt-2 md:mt-0 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-2 rounded-lg font-semibold">
-          Benchmark Interno: CEFD apresenta o menor Risco de Evasão da Ufes (1,76 vs. 2,19)
-        </div>
+    <!-- 5. Protocolo Operacional de Busca Ativa nos Colegiados -->
+    <section id="protocolo-busca-ativa" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Protocolo Operacional de Busca Ativa (Fluxo Semestral Recomendado)
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Roteiro prático em 4 etapas para transformar os indicadores do painel SiMPA em retenção efetiva no curso
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-6">
-        <div class="lg:col-span-5 h-72">
-          <canvas id="cefdBenchmarkChart"></canvas>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-muted leading-relaxed">
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <div class="font-extrabold text-blue-700 dark:text-blue-400">ETAPA 1 • Semanas 1 a 3</div>
+          <h3 class="font-bold text-main text-sm">Mapeamento Diagnóstico</h3>
+          <p>Aplicação do questionário SiMPA aos ingressantes e veteranos, identificando automaticamente estudantes com escore preditivo ≥ 35% ou reprovação recorrente.</p>
         </div>
 
-        <div class="lg:col-span-7 space-y-3 text-xs">
-          <p class="text-sm text-slate-700 leading-relaxed">
-            <strong>Por que o esporte combate a evasão na Ufes?</strong> Na base de dados, o <strong>Centro de Educação Física e Desportos (CEFD)</strong> registra o <strong>maior senso de pertencimento ao curso (P47 = 4,18 vs. 3,63 na Ufes)</strong>, a <strong>maior integração social/acadêmica (D2 = 3,91 vs. 3,64)</strong>, <strong>26% menos sobrecarga acadêmica (P44 = 2,41 vs. 3,26)</strong> e o <strong>menor índice de risco de evasão (1,76 vs. 2,19)</strong>. Como <strong>D2 (r = −0,72)</strong> e <strong>D7 (r = +0,57)</strong> são os principais preditores do abandono, democratizar a vivência esportiva ataca simultaneamente o isolamento social (27,9% têm dificuldade de conexão) e o esgotamento mental (46,4%).
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-              <div class="font-bold text-emerald-950 mb-1">1. Acolhimento Esportivo de Calouros (1º–2º Períodos)</div>
-              <p class="text-slate-600 leading-relaxed">
-                Torneios mistos intercursos e oficinas recreativas na Semana de Recepção e nos primeiros 60 dias, quebrando a barreira inicial de conexão (P18) em centros com baixo D2 como <strong>CCE (3,39)</strong> e <strong>CT (3,51)</strong>.
-              </p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-              <div class="font-bold text-emerald-950 mb-1">2. Pausas Ativas & Clínicas Antiestresse Multicampi</div>
-              <p class="text-slate-600 leading-relaxed">
-                Sessões guiadas de 45 min (corrida, funcional, alongamento, lutas e dança) em horários-janela (12h–13h30 e 17h30–19h) nos campi de <strong>Goiabeiras, Maruípe, Alegre e São Mateus</strong>, em parceria com estágios do CEFD.
-              </p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-              <div class="font-bold text-emerald-950 mb-1">3. Crédito de Extensão & Bolsas-Atleta/Monitor</div>
-              <p class="text-slate-600 leading-relaxed">
-                Integralização de horas de extensão para participação regular em grupos esportivos e criação de bolsas de monitoria esportiva para discentes em vulnerabilidade financeira (D5), unindo permanência material e saúde mental.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: PROPOSTA ESTRATÉGICA 2 — HÁBITOS DE ESTUDO E PLANEJAMENTO ACADÊMICO -->
-    <section id="proposta-estudos" class="bg-white rounded-2xl border-2 border-[#003366]/30 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-sky-100 text-[#003366] text-xs font-bold uppercase tracking-wider">
-            Proposta Pilar 02 · Autorregulação, Gestão de Tempo e Foco
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">Programa "Rota Acadêmica": Hábitos de Estudo e Planejamento Estruturado</h2>
-        </div>
-        <div class="mt-2 md:mt-0 text-xs bg-sky-50 border border-sky-200 text-[#003366] px-3 py-2 rounded-lg font-semibold">
-          Evidência CSV: Planejamento alto (P46 ≥ 4) reduz Evasão em 24,4% e Psicoemocional em 27,1%
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-6">
-        <div class="lg:col-span-5 h-72">
-          <canvas id="studyHabitsImpactChart"></canvas>
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <div class="font-extrabold text-blue-700 dark:text-blue-400">ETAPA 2 • Semanas 4 a 6</div>
+          <h3 class="font-bold text-main text-sm">Triagem por Perfil (A, B, C)</h3>
+          <p>Classificação do motivo predominante: vocacional/acadêmico (encaminhamento ao tutor docente) ou material/financeiro (encaminhamento prioritário à PROAECI).</p>
         </div>
 
-        <div class="lg:col-span-7 space-y-3 text-xs">
-          <p class="text-sm text-slate-700 leading-relaxed">
-            <strong>Por que hábitos de estudo blindam contra a evasão?</strong> Na Ufes, <strong>45,2% dos estudantes têm dificuldade em gerir o tempo (P8)</strong> e apenas <strong>31,2% conseguem organizar um plano de estudos (P46)</strong>. Comparando estudantes com planejamento estruturado (P46 ≥ 4, <em>n</em> = 197) contra aqueles sem planejamento (P46 ≤ 2, <em>n</em> = 204), observa-se <strong>queda de 24,4% no risco de evasão (1,83 vs. 2,42)</strong>, <strong>redução de 30,0% na dificuldade de concentração (2,52 vs. 3,60)</strong>, <strong>queda de 20,8% na sobrecarga (2,81 vs. 3,55)</strong> e <strong>salto de +18,7% no desempenho acadêmico (D6 = 4,12 vs. 3,47)</strong>.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200">
-              <div class="font-bold text-[#003366] mb-1">1. Oficinas Práticas de Planejamento Semestral</div>
-              <p class="text-slate-600 leading-relaxed">
-                Workshops obrigatórios/optativos no início do semestre ensinando blocos de estudo ativo, revisão espaçada e quebra de tarefas para combater a procrastinação (P42 = 2,76) e a dificuldade de gestão de tempo (P8 = 3,29).
-              </p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200">
-              <div class="font-bold text-[#003366] mb-1">2. Grupos de Estudo Guiados & Monitoria de Pares</div>
-              <p class="text-slate-600 leading-relaxed">
-                Células semanais de estudo colaborativo (P5) lideradas por veteranos bolsistas nas disciplinas-gargalo (Cálculo, Física, Química, Metodologia), focadas nos cursos de menor D1 e maior evasão (<strong>C. Sociais Lic., Serviço Social, Matemática Lic. e Física Lic.</strong>).
-              </p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200">
-              <div class="font-bold text-[#003366] mb-1">3. "Salas de Foco" & Check-in de Rotina</div>
-              <p class="text-slate-600 leading-relaxed">
-                Turnos silenciosos de estudo acompanhado nas bibliotecas setoriais (técnica Pomodoro coletiva) e trilhas digitais de autodiagnóstico no AVA/Ufes para identificar precocemente queda de foco (P48) antes do período de provas.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 4: ARQUITETURA COMPLEMENTAR DE PERMANÊNCIA (CARREIRA, ASSISTÊNCIA E SAÚDE MENTAL) -->
-    <section id="arquitetura-integrada" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">04 · Ecossistema Completo de Prevenção à Evasão</span>
-        <h2 class="text-2xl font-bold text-slate-900 mt-1">Três Pilares Complementares para Cobrir Todos os Preditores do Modelo</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="p-4 rounded-xl bg-violet-50/60 border border-violet-200">
-          <div class="font-bold text-violet-950 text-sm mb-1.5">3. Conexão Precoce com Carreira & Mercado (D4)</div>
-          <p class="text-slate-700 leading-relaxed">
-            Como <strong>D4 (r = −0,66)</strong> explica diretamente o abandono por falta de perspectiva (P10, líder em <strong>Física Lic., Artes Plásticas, Serviço Social e CCE</strong>), propor feiras de egressos, estágios internos desde o 2º período e mentorias profissionais nos cursos de licenciatura e ciências básicas.
-          </p>
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <div class="font-extrabold text-blue-700 dark:text-blue-400">ETAPA 3 • Semanas 7 a 12</div>
+          <h3 class="font-bold text-main text-sm">Intervenção Focalizada</h3>
+          <p>Inserção em monitoria dirigida, ajuste de plano de estudos para trabalhadores, concessão de auxílios emergenciais e oficinas de gestão emocional.</p>
         </div>
 
-        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
-          <div class="font-bold text-amber-950 text-sm mb-1.5">4. Auxílio Permanência & Flexibilização para Trabalhadores (D5)</div>
-          <p class="text-slate-700 leading-relaxed">
-            O abandono financeiro (<strong>P27, r = +0,72 com D5</strong>) atinge fortemente <strong>CEUNES (2,40), CCENS (2,17)</strong> e cursos como <strong>C. Sociais Lic. (3,33)</strong> e <strong>Geografia (2,80)</strong>. Ampliar auxílios emergenciais, bolsas de iniciação e horários noturnos/flexíveis reduz o conflito trabalho-estudo.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
-          <div class="font-bold text-rose-950 text-sm mb-1.5">5. Triagem Ativa & Acolhimento Psicoemocional (D7)</div>
-          <p class="text-slate-700 leading-relaxed">
-            Com <strong>38,4% dos alunos em faixa crítica psicoemocional</strong> (e > 75% em cursos como <strong>C. Sociais Lic., Geografia e História Lic.</strong>), articular grupos de escuta nos centros <strong>CCAE, CCHN e CCS</strong> integrados às práticas esportivas e oficinas de estudo.
-          </p>
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <div class="font-extrabold text-blue-700 dark:text-blue-400">ETAPA 4 • Fechamento do Semestre</div>
+          <h3 class="font-bold text-main text-sm">Avaliação de Retenção</h3>
+          <p>Verificação da renovação de matrícula no semestre subsequente e recalibração dos coeficientes preditivos no observatório SiMPA.</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-    Fonte: <code>dataset_final20261103.csv</code> · Análise preditiva do Índice de Risco de Evasão (IRAE: P10, P23, P26, P27) e benchmarks internos (CEFD e P46) · N = 631 Ufes.
+  <!-- Rodapé Institucional -->
+  <footer class="simpa-card rounded-none border-x-0 border-b-0 py-4 px-6 text-center text-xs text-muted">
+    LECON — Laboratório de Estatística e Computação Natural • Departamento de Estatística (DEST / CCE / UFES) • Observatório SiMPA
   </footer>
 
   <script>
-    // 1. Gráfico de Correlações com o Risco de Evasão (IRAE)
-    new Chart(document.getElementById('dropoutCorrelationsChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'D2. Integração Social & Pertencimento',
-          'D4. Perspectiva Profissional',
-          'D3. Planejamento de Carreira',
-          'P47. Senso de Pertencimento (Item)',
-          'D1. Autorregulação & Hábitos Estudo',
-          'D6. Desempenho & Autoeficácia',
-          'D5. Vulnerabilidade Financeira',
-          'D7. Vulnerabilidade Psicoemocional'
-        ],
-        datasets: [{
-          label: 'Correlação de Pearson (r) com Risco de Evasão (IRAE)',
-          data: [-0.72, -0.66, -0.54, -0.47, -0.46, -0.45, 0.50, 0.57],
-          backgroundColor: [
-            '#047857', '#047857', '#0284c7', '#0284c7', '#003366', '#003366',
-            '#d97706', '#be123c'
-          ],
-          borderRadius: 4
-        }]
+    const PROPOSTAS_DATA = [
+      {
+        eixo: "Motivação",
+        badge: "badge-crit",
+        tag: "Eixo 1 • Motivação & Carreira (Peso Preditivo: 36,4%)",
+        titulo: "1.1 Seminários de Atuação Profissional e Mentoria com Egressos",
+        problema: "Dúvidas quanto à escolha do curso (Item 23) e insegurança sobre empregabilidade (Itens 9 e 25) multiplicam em 4,2x a chance de evasão.",
+        acao: "Inserir, já no 1º e 2º períodos, encontros semestrais com egressos da UFES, visitas técnicas e projetos integradores conectados ao mundo do trabalho, demonstrando aplicações concretas da formação."
       },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: -0.8,
-            max: 0.7,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: '← Fatores Protetores (Reduzem Evasão) | Fatores de Risco (Aumentam Evasão) →', font: { size: 10.5 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 10.5, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: { display: false }
-        }
-      }
-    });
-
-    // 2. Gráfico de Risco de Evasão (IRAE) por Centro Acadêmico
-    new Chart(document.getElementById('centersDropoutChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'CCAE · Alegre (CV 40,7%)',
-          'CCE · Goiabeiras (CV 46,6%)',
-          'CCENS · Alegre (CV 47,4%)',
-          'CEUNES · São Mateus (CV 47,6%)',
-          'CT · Goiabeiras (CV 41,0%)',
-          'CCHN · Goiabeiras (CV 41,4%)',
-          'CCJE · Goiabeiras (CV 43,7%)',
-          'CAR · Goiabeiras (CV 47,1%)',
-          'CE · Goiabeiras (CV 52,6%)',
-          'CCS · Maruípe (CV 39,4%)',
-          'CEFD · Goiabeiras (CV 39,0%)'
-        ],
-        datasets: [{
-          label: 'Índice de Risco de Evasão (IRAE Médio 1–5)',
-          data: [2.37, 2.35, 2.33, 2.27, 2.20, 2.19, 2.14, 2.14, 2.13, 2.10, 1.76],
-          backgroundColor: [
-            '#be123c', '#be123c', '#be123c', '#d97706',
-            '#0284c7', '#0284c7', '#0284c7', '#0284c7', '#0284c7', '#0284c7',
-            '#047857'
-          ],
-          borderRadius: 4
-        }]
+      {
+        eixo: "Motivação",
+        badge: "badge-crit",
+        tag: "Eixo 1 • Motivação & Carreira (Mobilidade Interna)",
+        titulo: "1.2 Orientação Vocacional e Reopção Interna Assistida",
+        problema: "Estudantes insatisfeitos com o curso abandonam a universidade por desconhecerem caminhos de mobilidade interna entre graduações da UFES.",
+        acao: "Criar canal articulado entre os Colegiados e a PROGRAD para identificar precocemente perfis com desajuste vocacional (Perfil Crítico A) e orientar aproveitamento de créditos ou reopção interna."
       },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 1.4,
-            max: 2.6,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'IRAE Médio por Centro (Escala 1–5)', font: { size: 10.5 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 10.5, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: { display: false }
-        }
+      {
+        eixo: "Financeira",
+        badge: "badge-crit",
+        tag: "Eixo 2 • Permanência Material (Peso Preditivo: 26,8%)",
+        titulo: "2.1 Priorização de Auxílio Alimentação, Transporte e Moradia",
+        problema: "Abaixo de 2,6 pontos na dimensão financeira (Itens 4, 16 e 20), a probabilidade de intenção de abandono salta de 14% para mais de 58%.",
+        acao: "Utilizar o escore financeiro do SiMPA como indicador complementar de vulnerabilidade para agilizar a concessão de isenção no Restaurante Universitário (RU) e auxílio-transporte logo no ingresso."
+      },
+      {
+        eixo: "Financeira",
+        badge: "badge-crit",
+        tag: "Eixo 2 • Permanência Material (Estudantes Trabalhadores)",
+        titulo: "2.2 Substituição de Subempregos por Bolsas Acadêmicas Remuneradas",
+        problema: "Estudantes que trabalham muitas horas fora da área (Item 43) sem assistência estudantil apresentam taxa de risco de 31,4%.",
+        acao: "Reservar cota estratégica de bolsas de iniciação científica, extensão, monitoria e estágio interno remunerado para discentes de baixa renda, convertendo horas de trabalho em formação acadêmica."
+      },
+      {
+        eixo: "Acadêmica",
+        badge: "badge-warn",
+        tag: "Eixo 3 • Desempenho & Rotina Acadêmica (Média: 3,41)",
+        titulo: "3.1 Monitoria Proativa nas Disciplinas de Alta Retenção (1º Ano)",
+        problema: "Reprovações precoces em disciplinas básicas (Item 41) geram efeito cascata de desmotivação e bloqueio de pré-requisitos.",
+        acao: "Mapear as 3 disciplinas com maior taxa de reprovação por curso e implantar monitorias obrigatórias de acompanhamento contínuo após a primeira avaliação parcial."
+      },
+      {
+        eixo: "Acadêmica",
+        badge: "badge-warn",
+        tag: "Eixo 3 • Desempenho & Rotina Acadêmica (Flexibilização)",
+        titulo: "3.2 Plano Individualizado de Integralização para Trabalhadores",
+        problema: "A matrícula automática em grade integral gera sobrecarga e abandono semestral entre estudantes que exercem atividade laboral.",
+        acao: "Instituir orientação de matrícula assistida pelo Colegiado para ajustar a carga horária semestral à disponibilidade real do estudante trabalhador, prevenindo reprovações múltiplas."
+      },
+      {
+        eixo: "Emocional",
+        badge: "badge-warn",
+        tag: "Eixo 4 • Saúde Emocional & Sobrecarga (Pior Média: 2,72)",
+        titulo: "4.1 Núcleos Descentralizados de Escuta e Oficinas de Gestão do Tempo",
+        problema: "A saúde emocional apresenta o menor escore médio da UFES (2,72), com alta ansiedade acadêmica (Item 31) e exaustão (Item 44).",
+        acao: "Descentralizar o acolhimento psicopedagógico da PROAECI para os Centros de Ensino (Goiabeiras, Maruípe, Alegre e São Mateus), ofertando grupos de apoio e oficinas de organização de estudos."
+      },
+      {
+        eixo: "Integração",
+        badge: "badge-info",
+        tag: "Eixo 5 • Integração & Pertencimento Institucional (Média: 3,62)",
+        titulo: "5.1 Programa Institucional de Tutoria Docente e Apadrinhamento",
+        problema: "Estudantes deslocados do interior ou sem rede de apoio demoram a criar vínculo com docentes e grupos de pesquisa (Itens 47 e 50).",
+        acao: "Vincular cada turma ingressante a professores-tutores e veteranos padrinhos (em parceria com os Centros Acadêmicos e grupos PET) durante os dois primeiros semestres letivos."
       }
-    });
+    ];
 
-    // 3. Benchmark CEFD (Esporte/EF) vs Demais Centros Ufes
-    new Chart(document.getElementById('cefdBenchmarkChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Pertencimento (P47)',
-          'Integração Social (D2)',
-          'Sobrecarga Acad. (P44)',
-          'Prob. Emocionais (P45)',
-          'Risco de Evasão (IRAE)'
-        ],
-        datasets: [
-          {
-            label: 'CEFD (Vivência Esportiva · n = 17)',
-            data: [4.18, 3.91, 2.41, 2.65, 1.76],
-            backgroundColor: '#047857',
-            borderRadius: 4
-          },
-          {
-            label: 'Demais Centros Ufes (n = 614)',
-            data: [3.63, 3.64, 3.26, 3.18, 2.19],
-            backgroundColor: '#94a3b8',
-            borderRadius: 4
-          }
+    function renderPropostasCards() {
+      const filter = document.getElementById("filterEixoProposta").value;
+      const grid = document.getElementById("gridPropostas");
+      const items = PROPOSTAS_DATA.filter(p => filter === "TODOS" || p.eixo === filter);
+
+      grid.innerHTML = items.map(p => `
+        <article class="simpa-card p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div><span class="badge-pill ${p.badge}">${p.tag}</span></div>
+            <h3 class="text-sm font-bold text-main">${p.titulo}</h3>
+            <div class="simpa-subtle p-2.5 rounded text-xs text-muted">
+              <strong class="text-main">Diagnóstico Empírico:</strong> ${p.problema}
+            </div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            <strong class="text-main">Proposta de Intervenção:</strong> ${p.acao}
+          </p>
+        </article>
+      `).join("");
+    }
+
+    let chartPol = null;
+
+    function getChartColors() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        text: isDark ? "#e2e8f0" : "#1e293b",
+        muted: isDark ? "#94a3b8" : "#475569",
+        grid: isDark ? "rgba(148, 163, 184, 0.15)" : "rgba(15, 23, 42, 0.08)",
+        rose: "#be123c",
+        amber: "#d97706",
+        bluePrimary: "#1d4ed8",
+        emerald: "#047857"
+      };
+    }
+
+    function updatePolicySimulator() {
+      const dMot = parseFloat(document.getElementById("slPolMot").value);
+      const dFin = parseFloat(document.getElementById("slPolFin").value);
+      const dInt = parseFloat(document.getElementById("slPolInt").value);
+
+      document.getElementById("valPolMot").textContent = `+${dMot.toFixed(2).replace(".", ",")} pt`;
+      document.getElementById("valPolFin").textContent = `+${dFin.toFixed(2).replace(".", ",")} pt`;
+      document.getElementById("valPolInt").textContent = `+${dInt.toFixed(2).replace(".", ",")} pt`;
+
+      // Calibração baseada nos coeficientes da Regressão Logística UFES (N = 631)
+      // Coeficientes: mot = -1.562, fin = -1.058, int = -0.445
+      const deltaLogit = (-1.56226 * dMot) + (-1.05824 * dFin) + (-0.44501 * dInt);
+
+      // Riscos base por perfil CART (A: 76.4%, B: 68.9%, C: 44.2%, Geral: 22.2%)
+      function shiftProb(pBase, factor = 1.0) {
+        const logit0 = Math.log(pBase / (1 - pBase));
+        const logit1 = logit0 + (deltaLogit * factor);
+        return (1 / (1 + Math.exp(-logit1))) * 100;
+      }
+
+      const pGeralNew = shiftProb(0.2219, 0.92);
+      const pProfANew = shiftProb(0.764, 0.85);
+      const pProfBNew = shiftProb(0.689, 0.95);
+      const pProfCNew = shiftProb(0.442, 0.80);
+
+      const retidos = Math.max(0, Math.round(((22.19 - pGeralNew) / 100) * 631));
+
+      document.getElementById("polRiscoProj").textContent = `${pGeralNew.toFixed(1).replace(".", ",")}%`;
+      document.getElementById("polAlunosRetidos").textContent = `~${retidos} estudantes saem do alerta`;
+
+      renderPolicyChart(
+        [22.2, 76.4, 68.9, 44.2],
+        [
+          Number(pGeralNew.toFixed(1)),
+          Number(pProfANew.toFixed(1)),
+          Number(pProfBNew.toFixed(1)),
+          Number(pProfCNew.toFixed(1))
         ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            min: 1.0,
-            max: 4.5,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Escore Médio (1–5)', font: { size: 10.5 } }
-          },
-          x: {
-            grid: { display: false },
-            ticks: { font: { size: 10, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10.5 } } }
-        }
-      }
-    });
+      );
+    }
 
-    // 4. Impacto do Planejamento de Estudos (P46 >= 4 vs P46 <= 2)
-    new Chart(document.getElementById('studyHabitsImpactChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Desempenho Acad. (D6)',
-          'Vuln. Psicoemocional (D7)',
-          'Dif. Atenção (P48)',
-          'Sobrecarga (P44)',
-          'Risco de Evasão (IRAE)'
-        ],
-        datasets: [
-          {
-            label: 'Com Plano de Estudos (P46 ≥ 4 · n = 197)',
-            data: [4.12, 2.63, 2.52, 2.81, 1.83],
-            backgroundColor: '#003366',
-            borderRadius: 4
-          },
-          {
-            label: 'Sem Plano de Estudos (P46 ≤ 2 · n = 204)',
-            data: [3.47, 3.61, 3.60, 3.55, 2.42],
-            backgroundColor: '#be123c',
-            borderRadius: 4
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            min: 1.0,
-            max: 4.5,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Escore Médio (1–5)', font: { size: 10.5 } }
-          },
-          x: {
-            grid: { display: false },
-            ticks: { font: { size: 10, weight: '600' } }
-          }
+    function renderPolicyChart(baseData, projData) {
+      const c = getChartColors();
+      const ctx = document.getElementById("chartSimuladorPoliticas").getContext("2d");
+      if (chartPol) chartPol.destroy();
+
+      chartPol = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: [
+            "Média Geral UFES (N=631)",
+            "Perfil A (Vocacional Agudo)",
+            "Perfil B (Estrang. Material)",
+            "Perfil C (Trabalho-Estudo)"
+          ],
+          datasets: [
+            {
+              label: "Cenário Atual (Sem Intervenção)",
+              data: baseData,
+              backgroundColor: c.rose,
+              borderRadius: 5
+            },
+            {
+              label: "Cenário Projetado (Com Políticas)",
+              data: projData,
+              backgroundColor: c.emerald,
+              borderRadius: 5
+            }
+          ]
         },
-        plugins: {
-          legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10.5 } } }
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(1).replace(".", ",")}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            y: {
+              min: 0,
+              max: 90,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, callback: v => `${v}%`, font: { size: 11 } }
+            }
+          }
         }
+      });
+    }
+
+    (function init() {
+      const saved = localStorage.getItem("simpa_theme") || localStorage.getItem("ufes_blue_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-    });
+
+      renderPropostasCards();
+      updatePolicySimulator();
+
+      document.getElementById("filterEixoProposta").addEventListener("change", renderPropostasCards);
+
+      ["slPolMot", "slPolFin", "slPolInt"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updatePolicySimulator);
+      });
+
+      document.getElementById("btnResetPol").addEventListener("click", () => {
+        document.getElementById("slPolMot").value = 0;
+        document.getElementById("slPolFin").value = 0;
+        document.getElementById("slPolInt").value = 0;
+        updatePolicySimulator();
+      });
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        localStorage.setItem("simpa_theme", next);
+        localStorage.setItem("ufes_blue_theme", next);
+        updatePolicySimulator();
+      });
+    })();
   </script>
 </body>
 </html>

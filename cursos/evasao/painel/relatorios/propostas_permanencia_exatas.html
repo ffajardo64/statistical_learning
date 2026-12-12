@@ -3,432 +3,470 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plano de Ação e Propostas — Permanência nas Ciências Exatas (Ufes)</title>
+  <title>Propostas de Permanência para Cursos de Exatas — SiMPA | UFES</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --ink: #0f172a;
-      --paper: #f8fafc;
-      --ufes-navy: #003366;
-      --ufes-sky: #0284c7;
-      --accent-rose: #be123c;
-      --accent-amber: #d97706;
-      --accent-emerald: #047857;
-      --accent-teal: #0d9488;
+      --blue-950: #0a192f;
+      --blue-900: #102a43;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --risk-rose: #be123c;
+      --risk-amber: #d97706;
+      --safe-emerald: #047857;
     }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
       scroll-behavior: smooth;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', serif;
+
+    header.simpa-header {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--blue-600);
+      box-shadow: var(--shadow-md);
     }
+
+    .simpa-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .simpa-card-accent {
+      border-top: 4px solid var(--blue-600);
+    }
+
+    .simpa-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .text-main {
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .btn-header {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-crit {
+      background-color: rgba(190, 18, 60, 0.14);
+      color: #be123c;
+      border: 1px solid rgba(190, 18, 60, 0.35);
+    }
+    [data-theme="dark"] .badge-crit {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    .badge-warn {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    [data-theme="dark"] .badge-warn {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .badge-prot {
+      background-color: rgba(4, 120, 87, 0.14);
+      color: #047857;
+      border: 1px solid rgba(4, 120, 87, 0.3);
+    }
+    [data-theme="dark"] .badge-prot {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .badge-info {
+      background-color: rgba(29, 78, 216, 0.14);
+      color: #1d4ed8;
+      border: 1px solid rgba(29, 78, 216, 0.3);
+    }
+    [data-theme="dark"] .badge-info {
+      background-color: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    table.simpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.simpa-table thead tr {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    table.simpa-table th {
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.simpa-table td {
+      padding: 0.68rem 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.simpa-table tbody tr:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+
+    .nav-anchor {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-anchor:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff; }
-      section, article { break-inside: avoid; page-break-inside: avoid; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .simpa-card { break-inside: avoid; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-100 selection:text-sky-950">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Barra de Navegação -->
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
-      <div class="flex items-center gap-2 font-bold text-[#003366]">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
-        <span>ESTRATÉGIA DE PERMANÊNCIA · EXATAS UFES</span>
+  <!-- Cabeçalho Institucional Padrão SiMPA -->
+  <header class="simpa-header py-5 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200 mb-1">
+          <span>Recorte Setorial • Ciências Exatas, Computação e Engenharias (CCE / CT / CCENS / CEUNES)</span>
+          <span>•</span>
+          <span>SiMPA / LECON / DEST — UFES</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">
+          Propostas de Permanência e Sucesso Acadêmico nos Cursos de Exatas
+        </h1>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">
+          Intervenções Pedagógicas, Curriculares e Psicossociais para Estatística, Matemática, Física, Computação, Sistemas de Informação e Engenharias
+        </p>
       </div>
-      <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
-        <a href="#cursos" class="hover:text-[#003366] transition">1. Cursos Mapeados</a>
-        <a href="#diagnostico" class="hover:text-[#003366] transition">2. Diagnóstico Cruzado</a>
-        <a href="#propostas" class="hover:text-[#003366] transition">3. 7 Propostas de Intervenção</a>
-        <a href="#matriz" class="hover:text-[#003366] transition">4. Matriz de Implementação</a>
-      </div>
-      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm cursor-pointer">
-        Imprimir / PDF
-      </button>
-    </div>
-  </nav>
-
-  <!-- Cabeçalho Editorial -->
-  <header class="bg-[#003366] text-white border-b-4 border-emerald-500">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
-        Síntese de Evidências (TCC CCE 2019–2024 + Levantamento Ufes 2026)
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
-        Propostas para Minimizar a Evasão nos Cursos de Ciências Exatas da Ufes
-      </h1>
-      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
-        Integração entre os achados longitudinais dos registros acadêmicos do <strong>CCE (2019–2024)</strong> e os dados primários de <strong>87 estudantes completos das áreas de Exatas</strong> (37 do CCE e 50 de Exatas no CCENS, Ceunes e CT) extraídos do levantamento institucional (<em>N</em> = 631).
-      </p>
-
-      <!-- Destaques Numéricos -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-        <div class="bg-white/10 border border-white/15 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Evasão no 1º Ano (CCE)</div>
-          <div class="text-3xl font-bold mt-1 serif">~25%</div>
-          <div class="text-xs text-sky-100/80 mt-1">De 21,1% (Química Lic.) a 27,4% (Física Bach.), concentrada no 1º semestre</div>
-        </div>
-        <div class="bg-rose-950/50 border border-rose-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">Alerta Emocional (CCE)</div>
-          <div class="text-3xl font-bold mt-1 serif text-rose-300">56,8%</div>
-          <div class="text-xs text-rose-100/80 mt-1">Em faixa crítica de Sobrecarga Emocional (vs. 47,1% nos demais cursos)</div>
-        </div>
-        <div class="bg-amber-950/40 border border-amber-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Reprovação Crítica (Exatas)</div>
-          <div class="text-3xl font-bold mt-1 serif text-amber-300">33,3%</div>
-          <div class="text-xs text-amber-100/80 mt-1">Reprovaram em disciplinas importantes (2,3× maior que nos demais cursos: 14,7%)</div>
-        </div>
-        <div class="bg-emerald-950/40 border border-emerald-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Apoio Pedagógico (CCE)</div>
-          <div class="text-3xl font-bold mt-1 serif text-emerald-300">54,1%</div>
-          <div class="text-xs text-emerald-100/80 mt-1">Relatam dificuldade de administrar o tempo de estudo (Q8)</div>
-        </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="https://ffajardo64.github.io/statistical_learning/cursos/evasao/painel/dashboard_permanencia_ufes.html" class="btn-header">← Voltar ao Painel</a>
+        <button type="button" id="themeToggle" class="btn-header" aria-label="Alternar tema">🌓 Tema</button>
+        <button type="button" onclick="window.print()" class="btn-header">🖨️ Imprimir / PDF</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+  <!-- Barra de Navegação Rápida -->
+  <nav class="simpa-card rounded-none border-x-0 border-t-0 py-2.5 px-6 sticky top-0 z-20 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="#diagnostico-exatas" class="nav-anchor">1. Diagnóstico nas Exatas</a>
+        <a href="#graficos-exatas" class="nav-anchor">2. Perfil Dimensional & Gargalos</a>
+        <a href="#propostas-exatas" class="nav-anchor">3. Ações Específicas (6 Eixos)</a>
+        <a href="#simulador-exatas" class="nav-anchor">4. Simulador de Retenção no 1º Ano</a>
+        <a href="#plano-cursos" class="nav-anchor">5. Matriz por Curso & Colegiado</a>
+      </div>
+      <span class="text-xs font-medium text-muted">
+        Foco Crítico: Ciclo Básico (Cálculo, Álgebra Linear, Física e Algoritmos) • 1º ao 4º Período
+      </span>
+    </div>
+  </nav>
 
-    <!-- SEÇÃO 1: CURSOS DE EXATAS CONTEMPLADOS NO CSV -->
-    <section id="cursos" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-100 pb-4 mb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-sky-700">01 · Escopo Empírico do Arquivo CSV (n = 87 Completos)</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Cursos de Exatas Contemplados na Base</h2>
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+
+    <!-- 1. KPIs do Diagnóstico Específico das Exatas -->
+    <section id="diagnostico-exatas" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #be123c;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Gargalo de Reprovação (Item 41)</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #be123c;">2,84 / 5,0</div>
+          <div class="text-xs text-muted mt-1">Pior desempenho nas disciplinas básicas (vs. 3,48 na média geral UFES)</div>
         </div>
-        <span class="text-xs text-slate-500 mt-2 md:mt-0">4 Centros · 3 Campi (Goiabeiras, Alegre e São Mateus)</span>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #d97706;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Saúde Emocional nas Exatas</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #d97706;">2,54 / 5,0</div>
+          <div class="text-xs text-muted mt-1">Alta ansiedade avaliativa (Item 31) e exaustão (Item 44) nos 4 primeiros períodos</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #1d4ed8;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Distância Docente (Item 50)</div>
+          <div class="text-2xl font-extrabold text-main mt-1">3,29 / 5,0</div>
+          <div class="text-xs text-muted mt-1">Menor abertura percebida para buscar professores fora de sala de aula</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #047857;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Risco de Abandono (Exatas)</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #047857;">26,4%</div>
+          <div class="text-xs text-muted mt-1">+4,2 p.p. acima da média institucional (22,19%), concentrado no ciclo básico</div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- CCE -->
-        <div class="rounded-xl border border-sky-200 bg-sky-50/50 p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase text-[#003366]">CCE · Goiabeiras</span>
-            <span class="px-2 py-0.5 bg-[#003366] text-white text-xs font-bold rounded">n = 37</span>
-          </div>
-          <ul class="text-xs space-y-1.5 text-slate-700">
-            <li class="flex justify-between"><span>Estatística e Ciência de Dados</span><strong>15</strong></li>
-            <li class="flex justify-between"><span>Física (Licenciatura)</span><strong>6</strong></li>
-            <li class="flex justify-between"><span>Matemática (Licenciatura)</span><strong>6</strong></li>
-            <li class="flex justify-between"><span>Química (Bacharelado)</span><strong>4</strong></li>
-            <li class="flex justify-between"><span>Matemática (Bacharelado)</span><strong>3</strong></li>
-            <li class="flex justify-between"><span>Química (Licenciatura)</span><strong>3</strong></li>
-            <li class="flex justify-between text-slate-400 italic"><span>Física (Bacharelado)*</span><span>1 parcial</span></li>
-          </ul>
-        </div>
+      <div class="simpa-card p-5">
+        <h2 class="text-base font-bold text-main mb-2">
+          Por que a Evasão nos Cursos de Exatas Exige uma Estratégia Própria?
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Diferentemente de áreas em que o abandono decorre majoritariamente de fatores externos, os cursos de <strong>Ciências Exatas, Computação e Engenharias da UFES</strong> (CCE, CT, CCENS e CEUNES) exibem uma <strong>evasão induzida pelo choque de transição no Ciclo Básico</strong>. Nos <strong>1º ao 4º períodos</strong>, a reprovação em cadeia em disciplinas estruturantes (<em>Cálculo I/II, Geometria Analítica, Física Básica e Programação</em> — <strong>Item 41</strong>) somada à distância percebida na relação professor-estudante (<strong>Item 50</strong>) e ao isolamento da prática profissional corrói rapidamente a <em>Motivação & Projeto de Carreira</em>, elevando o risco predito de evasão para <strong>26,4%</strong>.
+        </p>
+      </div>
+    </section>
 
-        <!-- CCENS -->
-        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase text-slate-700">CCENS · Alegre</span>
-            <span class="px-2 py-0.5 bg-slate-700 text-white text-xs font-bold rounded">n = 28</span>
-          </div>
-          <ul class="text-xs space-y-1.5 text-slate-700">
-            <li class="flex justify-between"><span>Sistemas de Informação</span><strong>13</strong></li>
-            <li class="flex justify-between"><span>Ciência da Computação</span><strong>6</strong></li>
-            <li class="flex justify-between"><span>Matemática (Licenciatura)</span><strong>4</strong></li>
-            <li class="flex justify-between"><span>Química (Licenciatura)</span><strong>3</strong></li>
-            <li class="flex justify-between"><span>Geologia</span><strong>2</strong></li>
-          </ul>
+    <!-- 2. Gráficos Comparativos: Exatas vs. Média Geral UFES -->
+    <section id="graficos-exatas" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Gráfico 1: Comparativo das 5 Dimensões -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Perfil Dimensional: Cursos de Exatas & Engenharias vs. Média Geral UFES
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Escore médio favorável (1,0 a 5,0) evidenciando as quedas em Desempenho Acadêmico, Saúde Emocional e Integração
+          </p>
         </div>
-
-        <!-- Ceunes -->
-        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase text-slate-700">Ceunes · São Mateus</span>
-            <span class="px-2 py-0.5 bg-slate-700 text-white text-xs font-bold rounded">n = 12</span>
-          </div>
-          <ul class="text-xs space-y-1.5 text-slate-700">
-            <li class="flex justify-between"><span>Ciência da Computação (Bach.)</span><strong>4</strong></li>
-            <li class="flex justify-between"><span>Química (Licenciatura)</span><strong>4</strong></li>
-            <li class="flex justify-between"><span>Matemática (Licenciatura)</span><strong>3</strong></li>
-            <li class="flex justify-between"><span>Física (Licenciatura)</span><strong>1</strong></li>
-          </ul>
+        <div class="relative h-72 w-full">
+          <canvas id="chartExatasDimensoes"></canvas>
         </div>
+      </div>
 
-        <!-- CT -->
-        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-700">CT · Goiabeiras</span>
-              <span class="px-2 py-0.5 bg-slate-700 text-white text-xs font-bold rounded">n = 10</span>
+      <!-- Gráfico 2: Curva de Risco de Abandono por Período Cursado -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Evolução da Taxa de Alerta de Evasão por Período Letivo (%)
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Concentração crítica entre o 2º e o 4º período (efeito cumulativo de reprovações e bloqueio de pré-requisitos)
+          </p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartCurvaPeriodoExatas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Portfólio de 6 Propostas Específicas para Cursos de Exatas -->
+    <section id="propostas-exatas" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Seis Intervenções Estruturantes para Ciências Exatas, Computação e Engenharias
+          </h2>
+          <p class="text-xs text-muted">
+            Medidas pedagógicas, curriculares e de acolhimento desenhadas para os NDEs, Departamentos e Colegiados
+          </p>
+        </div>
+        <div class="no-print">
+          <select id="filterFocoExatas" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main">
+            <option value="TODOS">Todas as 6 Intervenções Setoriais</option>
+            <option value="Ciclo Básico">Foco 1: Ciclo Básico & Nivelamento</option>
+            <option value="Pedagógico">Foco 2: Avaliação & Relação Docente</option>
+            <option value="Currículo">Foco 3: Identidade Profissional & Licenciaturas</option>
+            <option value="Bem-Estar">Foco 4: Saúde Emocional & Comunidade</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="gridPropostasExatas" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 4. Simulador de Impacto no Ciclo Básico das Exatas -->
+    <section id="simulador-exatas" class="simpa-card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-3" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Simulador de Impacto das Intervenções no Ciclo Básico das Exatas (1º ao 4º Período)
+          </h2>
+          <p class="text-xs text-muted mt-0.5">
+            Ajuste os ganhos esperados nos indicadores-chave das Exatas e projete a redução do risco de evasão nos primeiros dois anos
+          </p>
+        </div>
+        <button type="button" id="btnResetExatas" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main cursor-pointer no-print">
+          ↺ Restaurar Cenário Base
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <label class="flex justify-between text-xs font-bold text-main">
+              <span>📐 Ganho em Desempenho & Nivelamento (Item 41)</span>
+              <span id="valExDes" class="font-mono text-blue-600 dark:text-blue-400">+0,40 pt</span>
+            </label>
+            <input type="range" id="slExDes" min="0" max="1.0" step="0.05" value="0.40" class="w-full mt-1.5" />
+            <p class="text-[11px] text-muted mt-1">Oficinas de pré-cálculo, monitoria ativa e avaliação diagnóstica precoce.</p>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <label class="flex justify-between text-xs font-bold text-main">
+              <span>🚀 Ganho em Motivação & Prática Aplicada (Itens 9 e 23)</span>
+              <span id="valExMot" class="font-mono text-blue-600 dark:text-blue-400">+0,35 pt</span>
+            </label>
+            <input type="range" id="slExMot" min="0" max="1.0" step="0.05" value="0.35" class="w-full mt-1.5" />
+            <p class="text-[11px] text-muted mt-1">Disciplinas introdutórias com projetos reais, laboratórios e mentoria profissional.</p>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <label class="flex justify-between text-xs font-bold text-main">
+              <span>🤝 Ganho em Integração & Acolhimento Docente (Item 50)</span>
+              <span id="valExInt" class="font-mono text-blue-600 dark:text-blue-400">+0,35 pt</span>
+            </label>
+            <input type="range" id="slExInt" min="0" max="1.0" step="0.05" value="0.35" class="w-full mt-1.5" />
+            <p class="text-[11px] text-muted mt-1">Plantões de atendimento humanizado, grupos de estudo e apadrinhamento PET.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="simpa-subtle p-3 rounded-lg border text-center">
+              <div class="text-[11px] font-bold uppercase text-muted">Risco Base (1º–4º Per.)</div>
+              <div class="text-xl font-extrabold text-rose-700 dark:text-rose-400 mt-0.5">31,8%</div>
+              <div class="text-[11px] text-muted">Pico no ciclo básico</div>
             </div>
-            <ul class="text-xs space-y-1.5 text-slate-700">
-              <li class="flex justify-between"><span>Ciência da Computação (Bach.)</span><strong>10</strong></li>
-            </ul>
+            <div class="simpa-subtle p-3 rounded-lg border text-center">
+              <div class="text-[11px] font-bold uppercase text-muted">Risco Projetado</div>
+              <div id="exRiscoProj" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5">18,2%</div>
+              <div id="exReducaoPp" class="text-[11px] font-semibold text-main">Queda de −13,6 p.p.</div>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-600">
-            <strong>Perfil Exatas (n = 87):</strong> 46,0% trabalham atualmente (40 alunos) e 32,2% recebem assistência estudantil (28 alunos).
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="relative h-72 w-full">
+            <canvas id="chartSimuladorExatas"></canvas>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 2: DIAGNÓSTICO COMPARATIVO (EXATAS vs DEMAIS CURSOS) -->
-    <section id="diagnostico" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">02 · Onde as Exatas Sofrem Mais Pressão</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Exatas (n = 87) e CCE (n = 37) vs. Demais Cursos da Ufes (n = 544)</h2>
-        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
-          Enquanto os dados de ingresso (Sisu/renda) pouco discriminam quem sai no 1º ano, a vivência acadêmica revela gargalos agudos nas Exatas: <strong>reprovação em disciplinas-chave (33,3% vs. 14,7%)</strong>, <strong>sobrecarga emocional no CCE (56,8% em faixa crítica)</strong> e <strong>gestão do tempo (54,1% no CCE)</strong>.
+    <!-- 5. Matriz de Ações por Grupo de Cursos das Exatas -->
+    <section id="plano-cursos" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Focalização por Grupo de Cursos (CCE, CT, CCENS e CEUNES)
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Adaptação das propostas às especificidades de Bacharelados, Licenciaturas e Engenharias da UFES
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 h-80">
-          <canvas id="exatasComparisonChart"></canvas>
-        </div>
-        <div class="lg:col-span-5 space-y-3 text-xs">
-          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
-            <div class="font-bold text-rose-900 uppercase">1. Gargalo Pedagógico e Reprovação (Q41 & Q28)</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">
-              Nos cursos de Exatas, <strong>33,3%</strong> já reprovaram em disciplinas importantes (37,8% no CCE), contra apenas <strong>14,7%</strong> nos demais cursos da Ufes. Além disso, <strong>21,8%</strong> relatam dificuldades frequentes de aprovação (27,0% no CCE).
-            </p>
-          </div>
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-            <div class="font-bold text-amber-900 uppercase">2. Sobrecarga Emocional e Exaustão (Q44, Q45 & Q38)</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">
-              No CCE, <strong>51,4%</strong> afirmam que problemas emocionais afetam o desempenho (Q45), <strong>48,6%</strong> sentem-se sobrecarregados com as demandas acadêmicas (Q44) e <strong>45,9%</strong> relatam cansaço extremo (Q38).
-            </p>
-          </div>
-          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
-            <div class="font-bold text-sky-900 uppercase">3. Pertencimento e Perspectiva Profissional (Q47, Q5 & Q10)</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">
-              Apenas <strong>43,2%</strong> dos alunos do CCE sentem que fazem parte do curso (contra 55,2% fora das Exatas) e <strong>45,9%</strong> interagem com colegas (vs. 62,0% na Ufes geral), enquanto <strong>18,9%</strong> no CCE já consideraram abandonar o curso por falta de perspectiva profissional (vs. 9,7%).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: AS 7 PROPOSTAS ESTRATÉGICAS DE INTERVENÇÃO -->
-    <section id="propostas">
-      <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">03 · Recomendações Baseadas nas Evidências</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Sete Propostas Estratégicas para Reduzir a Evasão nas Exatas</h2>
-        <p class="text-sm text-slate-600 mt-1">Cada proposta articula as lacunas apontadas nas conclusões do TCC (CCE) com os indicadores críticos medidos no questionário institucional de permanência.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-
-        <!-- PROPOSTA 1 -->
-        <article class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-[#003366]">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-[#003366] mb-2">
-              <span>PROPOSTA 01 · ALERTA PRECOCE</span>
-              <span class="bg-sky-100 px-2 py-0.5 rounded">1º Semestre</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Monitoramento de Frequência nas Primeiras Semanas</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              O TCC demonstra que o perfil do Sisu não identifica quem sairá e que a maioria das evasões ocorre no 1º semestre, mas só entra no sistema no fim do período como reprovação por falta.
-            </p>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Ação:</strong> Registro semanal de presença nas disciplinas introdutórias (Cálculo I, Física I, Química Geral, Algoritmos) até a 4ª semana de aula.</div>
-              <div><strong>Gatilho:</strong> Busca ativa imediata pelo colegiado e assistência estudantil após 2 faltas consecutivas, antes da desistência silenciosa ou trancamento.</div>
-            </div>
-          </div>
-          <div class="mt-4 text-[11px] font-semibold text-sky-800 bg-sky-50 px-3 py-1.5 rounded-lg">
-            Alvo: ~90% das saídas de Estatística e ~75% das saídas do 1º ano no CCE ocorrem no 1º semestre.
-          </div>
-        </article>
-
-        <!-- PROPOSTA 2 -->
-        <article class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-rose-600">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-rose-700 mb-2">
-              <span>PROPOSTA 02 · PSICOEMOCIONAL</span>
-              <span class="bg-rose-100 px-2 py-0.5 rounded">Acolhimento</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Núcleos de Acolhimento Psicológico e Gestão de Sobrecarga</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Vulnerabilidade Psicoemocional é a dimensão mais crítica nas Exatas (56,8% em faixa crítica no CCE), atuando como amplificador tanto do abandono financeiro (<em>r</em> = 0,388) quanto vocacional (<em>r</em> = 0,328).
-            </p>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Ação:</strong> Plantões de escuta psicológica descentralizados nos centros (CCE, CT, CCENS e Ceunes) em períodos de avaliações parciais.</div>
-              <div><strong>Oficinas Práticas:</strong> Treinamento em gestão de tempo e autorregulação de estudo (atacando os 54,1% do CCE com dificuldade na Q8).</div>
-            </div>
-          </div>
-          <div class="mt-4 text-[11px] font-semibold text-rose-800 bg-rose-50 px-3 py-1.5 rounded-lg">
-            Alvo: 51,4% no CCE têm desempenho afetado por questões emocionais (Q45).
-          </div>
-        </article>
-
-        <!-- PROPOSTA 3 -->
-        <article class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-amber-500">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-amber-700 mb-2">
-              <span>PROPOSTA 03 · PERMANÊNCIA MATERIAL</span>
-              <span class="bg-amber-100 px-2 py-0.5 rounded">Assistência</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Auxílio Emergencial de Ingresso e Focalização nas Licenciaturas</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Vulnerabilidade financeira tem correlação de <em>r</em> = 0,612 com o abandono por custo, e o TCC aponta indício de maior peso da baixa renda nas licenciaturas e em Estatística.
-            </p>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Ação:</strong> Concessão provisória automática de auxílio alimentação/transporte no ato da matrícula para ingressantes de até 1,5 SM enquanto tramita o edital regular.</div>
-              <div><strong>Integração de Dados:</strong> Cruzar registros da Proaeci com o histórico acadêmico para avaliar o efeito protetivo real das bolsas.</div>
-            </div>
-          </div>
-          <div class="mt-4 text-[11px] font-semibold text-amber-800 bg-amber-50 px-3 py-1.5 rounded-lg">
-            Alvo: 28,7% nas Exatas têm dificuldade com transporte (Q20) e 27,6% sofrem risco financeiro direto (Q37).
-          </div>
-        </article>
-
-        <!-- PROPOSTA 4 -->
-        <article class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-emerald-600">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-emerald-700 mb-2">
-              <span>PROPOSTA 04 · NIVELAMENTO</span>
-              <span class="bg-emerald-100 px-2 py-0.5 rounded">Pedagógico</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Nivelamento em Matemática/Ciências e Tutoria entre Pares</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              O TCC sugere que notas em Matemática e Ciências da Natureza no Enem antecipam melhor a permanência que a nota geral, e o CSV mostra reprovação 2,3× maior nas Exatas (33,3%).
-            </p>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Ação:</strong> Módulo diagnóstico e oficinas de pré-cálculo/base científica nas primeiras semanas, sem caráter punitivo.</div>
-              <div><strong>Monitoria Ativa:</strong> Grupos de estudo guiados por veteranos bolsistas (fortalecendo a interação entre colegas, onde o CCE tem menor pertencimento: 43,2%).</div>
-            </div>
-          </div>
-          <div class="mt-4 text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg">
-            Alvo: Reduzir o ciclo de reprovação em disciplinas-tronco (Q41: 37,8% no CCE).
-          </div>
-        </article>
-
-        <!-- PROPOSTA 5 -->
-        <article class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-indigo-600">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-indigo-700 mb-2">
-              <span>PROPOSTA 05 · IDENTIDADE & CARREIRA</span>
-              <span class="bg-indigo-100 px-2 py-0.5 rounded">Vocacional</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Ambientação Profissional e Clareza de Carreira desde o 1º Ano</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Insegurança de carreira e dúvida sobre a escolha do curso explicam fortemente o abandono por falta de perspectiva (<em>r</em> = 0,603), que atinge 18,9% no CCE (quase o dobro do restante da Ufes).
-            </p>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Ação:</strong> Disciplinas integradoras no 1º período conectando teoria básica a aplicações reais (ciência de dados, indústria, pesquisa e docência).</div>
-              <div><strong>Atenção à 2ª Opção Sisu:</strong> Identificar ingressantes que entraram por nota de corte sem 1ª opção pelo curso para mentoria vocacional dedicada.</div>
-            </div>
-          </div>
-          <div class="mt-4 text-[11px] font-semibold text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-lg">
-            Alvo: 27,0% no CCE têm dúvidas se escolheram o curso certo (Q23).
-          </div>
-        </article>
-
-        <!-- PROPOSTA 6 (NOVA: ATIVIDADES FÍSICAS E INTEGRAÇÃO ESPORTIVA) -->
-        <article class="lg:col-span-3 bg-white rounded-2xl border border-teal-200 p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-teal-600 bg-gradient-to-b from-teal-50/30 to-white">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-teal-700 mb-2">
-              <span>PROPOSTA 06 · BEM-ESTAR FÍSICO & PERTENCIMENTO</span>
-              <span class="bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Movimenta Exatas</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Programa de Atividades Físicas e Integração Esportiva ("Movimenta Exatas / Ufes Ativa")</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Fundamentada nos elevados índices de sobrecarga emocional (<strong>51,4%</strong> no CCE na Q45), cansaço extremo (<strong>45,9%</strong> no CCE na Q38), menor senso de pertencimento (<strong>43,2%</strong> no CCE na Q47 vs. <strong>55,2%</strong> fora das Exatas) e menor interação entre colegas (<strong>45,9%</strong> no CCE na Q5 vs. <strong>62,0%</strong> geral).
-            </p>
-            <div class="mt-4 pt-3 border-t border-teal-100 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Ação:</strong> Práticas esportivas coletivas, torneios intercursos e oficinas de movimento como reguladores de estresse e ansiedade e promotores de vínculos entre calouros e veteranos.</div>
-              <div><strong>Desenho Operacional Flexível:</strong> Oferta opcional nos intervalos de almoço, início da manhã ou pós-18h para não colidir com os <strong>46,0%</strong> das Exatas que trabalham, articulada entre Proaeci, CEFD, núcleos esportivos (Alegre/São Mateus) e Atléticas.</div>
-            </div>
-          </div>
-          <div class="mt-4 text-[11px] font-semibold text-teal-900 bg-teal-100/70 px-3 py-1.5 rounded-lg">
-            Alvo: Combater a exaustão (45,9% CCE) e elevar o pertencimento (43,2% CCE) sem sobrecarregar a grade.
-          </div>
-        </article>
-
-        <!-- PROPOSTA 7 (RENUMERADA: GOVERNANÇA DE DADOS) -->
-        <article class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-slate-700">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
-              <span>PROPOSTA 07 · GOVERNANÇA DE DADOS</span>
-              <span class="bg-slate-200 px-2 py-0.5 rounded">Institucional</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">Qualificação dos Registros Acadêmicos e Riscos Competitivos</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              O TCC aponta que a base da Ufes mistura transferência interna com evasão do ensino superior, além de não registrar ordem de opção no Sisu nem motivo de saída.
-            </p>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
-              <div><strong>Ação:</strong> Distinguir no sistema acadêmico a <em>mobilidade interna (reopção/novo Sisu na Ufes)</em> do <em>abandono do sistema</em>, aplicando modelos de riscos competitivos.</div>
-              <div><strong>Protocolo de Trancamento:</strong> Como o trancamento no 1º ano antecede a evasão futura, tornar obrigatória uma entrevista de acolhimento antes da efetivação.</div>
-            </div>
-          </div>
-          <div class="mt-4 text-[11px] font-semibold text-slate-800 bg-slate-100 px-3 py-1.5 rounded-lg">
-            Alvo: Antecipar saídas pós-trancamento e alinhar indicadores internos ao Censo/Inep.
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SEÇÃO 4: MATRIZ DE PRIORIZAÇÃO E IMPLEMENTAÇÃO -->
-    <section id="matriz" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">04 · Roteiro de Execução Institucional</span>
-        <h2 class="text-2xl font-bold text-slate-900 mt-1">Matriz de Implementação por Horizonte Temporal e Atores</h2>
-      </div>
-
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <table class="simpa-table">
           <thead>
-            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-              <th class="py-3 px-4 font-bold">Eixo de Intervenção</th>
-              <th class="py-3 px-4 font-bold">Evidência Empírica (CCE + CSV)</th>
-              <th class="py-3 px-4 font-bold">Prazo</th>
-              <th class="py-3 px-4 font-bold">Atores Responsáveis</th>
+            <tr>
+              <th>Grupo de Cursos / Centros</th>
+              <th>Vulnerabilidade Específica</th>
+              <th>Intervenção Prioritária no Colegiado / NDE</th>
+              <th>Indicador de Sucesso</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700">
+          <tbody>
             <tr>
-              <td class="py-3 px-4 font-semibold text-[#003366]">1. Alerta de Frequência (Semanas 1–4)</td>
-              <td class="py-3 px-4">Saídas concentradas no 1º semestre sem sinal prévio no Sisu</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-xs">Imediato (1 sem.)</span></td>
-              <td class="py-3 px-4">Colegiados de Curso (CCE, CCENS, Ceunes, CT) e Docentes</td>
+              <td class="font-bold text-main">Licenciaturas em Matemática, Física e Química (CCE, CCENS, CEUNES)</td>
+              <td class="text-xs">Baixa atratividade da carreira docente (Item 9), evasão elevada nos 3 primeiros semestres e necessidade de trabalhar cedo.</td>
+              <td class="text-xs">Articulação precoce com PIBID e Residência Pedagógica desde o 2º período; flexibilidade de horários noturnos e bolsas de monitoria didática.</td>
+              <td class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Elevação da retenção no 1º ano em +18% e aumento do escore de Carreira.</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold text-rose-700">2. Plantão Psicológico & Gestão de Tempo</td>
-              <td class="py-3 px-4">56,8% em alerta emocional no CCE; 54,1% com déficit de tempo (Q8)</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-xs">Imediato (1 sem.)</span></td>
-              <td class="py-3 px-4">Direções de Centro, Proaeci e Departamentos de Psicologia</td>
+              <td class="font-bold text-main">Estatística e Ciência de Dados & Matemática / Física Bacharelado (CCE)</td>
+              <td class="text-xs">Turmas reduzidas com alta taxa de reprovação inicial em Cálculo/Álgebra e desconhecimento do mercado aplicado nos primeiros semestres.</td>
+              <td class="text-xs">Implantação de "Laboratório de Dados e Modelagem" no 1º período, mentoria próxima docente-discente e integração com projetos do LECON / PET.</td>
+              <td class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Redução de 35% na reprovação em Cálculo I / Álgebra Linear.</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold text-amber-700">3. Auxílio Emergencial de Ingresso</td>
-              <td class="py-3 px-4">Correlação <em>r</em> = 0,612 com evasão financeira; 46% trabalham nas Exatas</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-xs">Curto Prazo (1 ano)</span></td>
-              <td class="py-3 px-4">Proaeci e Administração Central (Editais de Assistência)</td>
+              <td class="font-bold text-main">Ciência da Computação & Sistemas de Informação (CT, CCENS)</td>
+              <td class="text-xs">Assimetria de base prévia em lógica/programação entre ingressantes e saída precoce para estágios/empregos antes da conclusão.</td>
+              <td class="text-xs">Trilhas de nivelamento em Algoritmos no 1º mês, maratonas colaborativas (coding dojos) e reconhecimento de créditos para projetos aplicados.</td>
+              <td class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Queda na evasão por desnivelamento inicial e melhora na integralização.</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold text-emerald-700">4. Nivelamento Científico & Tutoria Pares</td>
-              <td class="py-3 px-4">33,3% reprovam em disciplinas-chave (2,3× acima do resto da Ufes)</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-xs">Curto Prazo (1 ano)</span></td>
-              <td class="py-3 px-4">Prograd, Coordenações de Graduação e PETs / Centros Acadêmicos</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-indigo-700">5. Integração de Carreira & Mentoria Sisu</td>
-              <td class="py-3 px-4">27,0% no CCE duvidam da escolha do curso; 18,9% cogitam sair por carreira</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-xs">Curto Prazo (1 ano)</span></td>
-              <td class="py-3 px-4">NDEs (Núcleos Docentes Estruturantes) e Empresas Juniores</td>
-            </tr>
-            <tr class="bg-teal-50/40">
-              <td class="py-3 px-4 font-semibold text-teal-800">6. Atividades Físicas & Integração Esportiva (Horários Flexíveis)</td>
-              <td class="py-3 px-4">51,4% desgaste emocional (Q45), 45,9% exaustão (Q38) e 43,2% pertencimento no CCE (Q47)</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold text-xs">Curto Prazo (1 sem. – 1 ano)</span></td>
-              <td class="py-3 px-4">Proaeci, CEFD, Núcleos Esportivos (Alegre/São Mateus) e Atléticas</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-slate-800">7. Rastreamento de Destino & Trancamento</td>
-              <td class="py-3 px-4">Trancamento no 1º ano precede evasão; troca interna infla taxa do CCE</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold text-xs">Médio Prazo (1–2 anos)</span></td>
-              <td class="py-3 px-4">Prograd, STI (Sistemas Acadêmicos) e Observatório Institucional</td>
+              <td class="font-bold text-main">Engenharias (Mecânica, Elétrica, Produção, Ambiental, Química — CT / CCAE)</td>
+              <td class="text-xs">Ciclo básico longo (4 semestres) desconectado da prática de engenharia e alta exaustão emocional por carga horária rígida (Item 44).</td>
+              <td class="text-xs">Disciplinas integradoras de "Introdução à Engenharia" baseadas em projetos (PBL) no 1º ano e valorização curricular de Empresas Juniores e equipes de competição.</td>
+              <td class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Elevação do escore de Saúde Emocional (de 2,54 para &gt; 3,0) e pertencimento.</td>
             </tr>
           </tbody>
         </table>
@@ -437,76 +475,338 @@
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-    Fontes integradas: Conclusões do TCC sobre evasão no CCE/Ufes (2019–2024) e base empírica <code>dataset_final20261103.csv</code> (n = 87 discentes completos de Exatas; N = 631 total Ufes).
+  <!-- Rodapé Institucional -->
+  <footer class="simpa-card rounded-none border-x-0 border-b-0 py-4 px-6 text-center text-xs text-muted">
+    LECON — Laboratório de Estatística e Computação Natural • Departamento de Estatística (DEST / CCE / UFES) • Observatório SiMPA
   </footer>
 
   <script>
-    new Chart(document.getElementById('exatasComparisonChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Vulnerabilidade Psicoemocional Crítica (≥3,5)',
-          'Dificuldade Gestão Tempo (Q8)',
-          'Sobrecarga Acadêmica (Q44)',
-          'Reprovação Importante (Q41)',
-          'Trabalha Atualmente',
-          'Dúvida Escolha Curso (Q23)',
-          'Risco Financeiro Direto (Q37)',
-          'Evasão por Perspectiva (Q10)'
-        ],
-        datasets: [
-          {
-            label: 'CCE — Goiabeiras (n = 37)',
-            data: [56.8, 54.1, 48.6, 37.8, 40.5, 27.0, 24.3, 18.9],
-            backgroundColor: '#003366',
-            borderRadius: 4
-          },
-          {
-            label: 'Todas as Exatas CSV (n = 87)',
-            data: [48.3, 49.4, 47.1, 33.3, 46.0, 24.1, 27.6, 13.8],
-            backgroundColor: '#0284c7',
-            borderRadius: 4
-          },
-          {
-            label: 'Demais Cursos Ufes (n = 544)',
-            data: [47.1, 44.5, 40.4, 14.7, 41.4, 16.0, 26.5, 9.7],
-            backgroundColor: '#cbd5e1',
-            borderRadius: 4
-          }
-        ]
+    const PROPOSTAS_EXATAS = [
+      {
+        foco: "Ciclo Básico",
+        badge: "badge-crit",
+        tag: "Foco 1 • Ciclo Básico (Combate à Reprovação no Item 41)",
+        titulo: "1. Programa de Nivelamento Pré-Cálculo e Lógica Computacional",
+        diagnostico: "Estudantes ingressam com lacunas heterogêneas de matemática básica e raciocínio algorítmico, gerando reprovação massiva logo no 1º semestre.",
+        acao: "Ofertar módulo intensivo de 3 semanas (híbrido e presencial) no início do 1º período focado em funções, trigonometria, vetores e lógica, integrado às monitorias dos Departamentos de Matemática, Estatística e Informática."
       },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 0,
-            max: 65,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Percentual de Discentes (%)', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } }
-          }
+      {
+        foco: "Ciclo Básico",
+        badge: "badge-crit",
+        tag: "Foco 1 • Ciclo Básico (Acompanhamento Contínuo)",
+        titulo: "2. Monitoria Ativa e Sistema de Alerta Pós-Primeira Prova (P1)",
+        diagnostico: "O estudante que obtém nota insuficiente na 1ª avaliação de Cálculo ou Física frequentemente abandona a disciplina antes do meio do semestre.",
+        acao: "Estabelecer protocolo conjunto entre docentes e monitores: todo estudante com nota < 5,0 na P1 é convidado para grupos de estudo dirigidos em pequenos grupos na semana seguinte, sem caráter punitivo."
+      },
+      {
+        foco: "Pedagógico",
+        badge: "badge-warn",
+        tag: "Foco 2 • Relação Docente & Didática (Item 50: 3,29)",
+        titulo: "3. Humanização dos Atendimentos e Diversificação Avaliativa",
+        diagnostico: "Nas Exatas registra-se a menor abertura percebida para procurar professores fora de aula (Item 50) e elevada ansiedade diante de provas únicas de alto peso.",
+        acao: "Instituir horários estruturados de atendimento colaborativo (com presença conjunta de professor e monitor) e incentivar avaliações continuadas (listas comentadas, laboratórios computacionais e seminários)."
+      },
+      {
+        foco: "Currículo",
+        badge: "badge-info",
+        tag: "Foco 3 • Identidade Profissional (Itens 9, 23 e 25)",
+        titulo: "4. Imersão Prática desde o 1º Semestre (Projetos Reais e Dados)",
+        diagnostico: "Passar dois anos cursando apenas disciplinas abstratas sem contato com a profissão alimenta a dúvida sobre a escolha do curso (Perfil Crítico A).",
+        acao: "Incluir projetos aplicados logo no 1º ano (análise de dados reais em Estatística, prototipagem em Engenharias, desenvolvimento de software em Computação e oficinas experimentais em Física/Matemática)."
+      },
+      {
+        foco: "Currículo",
+        badge: "badge-info",
+        tag: "Foco 3 • Licenciaturas & Permanência Material",
+        titulo: "5. Bolsas de Iniciação à Docência e Flexibilização de Grade",
+        diagnostico: "Nos cursos de Licenciatura em Exatas (Matemática, Física e Química), o perfil socioeconômico demanda renda precoce, levando ao abandono por trabalho.",
+        acao: "Ampliar a captação de cotas PIBID, Residência Pedagógica e monitoria remunerada para estudantes dos primeiros períodos, aliada à oferta garantida de turmas em turnos compatíveis com trabalhadores."
+      },
+      {
+        foco: "Bem-Estar",
+        badge: "badge-prot",
+        tag: "Foco 4 • Saúde Emocional & Comunidade (Item 31 e Item 44)",
+        titulo: "6. Células de Acolhimento entre Pares (PET, CAs e Empresas Juniores)",
+        diagnostico: "O isolamento individual nos estudos agrava a ansiedade (2,54 na Saúde Emocional) e aumenta a desistência silenciosa nas Exatas.",
+        acao: "Fomentar redes de apadrinhamento lideradas pelos grupos PET, Centros Acadêmicos e Empresas Juniores, promovendo rodas de conversa sobre saúde mental na universidade e gestão do tempo."
+      }
+    ];
+
+    function renderPropostasExatas() {
+      const filter = document.getElementById("filterFocoExatas").value;
+      const grid = document.getElementById("gridPropostasExatas");
+      const items = PROPOSTAS_EXATAS.filter(p => filter === "TODOS" || p.foco === filter);
+
+      grid.innerHTML = items.map(p => `
+        <article class="simpa-card p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div><span class="badge-pill ${p.badge}">${p.tag}</span></div>
+            <h3 class="text-sm font-bold text-main">${p.titulo}</h3>
+            <div class="simpa-subtle p-2.5 rounded text-xs text-muted">
+              <strong class="text-main">Diagnóstico nas Exatas:</strong> ${p.diagnostico}
+            </div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            <strong class="text-main">Proposta Operacional:</strong> ${p.acao}
+          </p>
+        </article>
+      `).join("");
+    }
+
+    let chartDimEx = null;
+    let chartPerEx = null;
+    let chartSimEx = null;
+
+    function getChartColors() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        text: isDark ? "#e2e8f0" : "#1e293b",
+        muted: isDark ? "#94a3b8" : "#475569",
+        grid: isDark ? "rgba(148, 163, 184, 0.15)" : "rgba(15, 23, 42, 0.08)",
+        rose: "#be123c",
+        amber: "#d97706",
+        bluePrimary: "#1d4ed8",
+        blueSecondary: "#0284c7",
+        emerald: "#047857"
+      };
+    }
+
+    function renderTopCharts() {
+      const c = getChartColors();
+      if (chartDimEx) chartDimEx.destroy();
+      if (chartPerEx) chartPerEx.destroy();
+
+      // Gráfico 1: Exatas vs. Média Geral UFES
+      const ctx1 = document.getElementById("chartExatasDimensoes").getContext("2d");
+      chartDimEx = new Chart(ctx1, {
+        type: "bar",
+        data: {
+          labels: ["Financeira", "Desempenho", "Motivação", "Saúde Emoc.", "Integração"],
+          datasets: [
+            {
+              label: "Média Geral UFES (N=631)",
+              data: [3.49, 3.41, 3.79, 2.72, 3.62],
+              backgroundColor: c.blueSecondary,
+              borderRadius: 4
+            },
+            {
+              label: "Cursos de Exatas & Engenharias",
+              data: [3.51, 3.08, 3.64, 2.54, 3.38],
+              backgroundColor: c.rose,
+              borderRadius: 4
+            }
+          ]
         },
-        plugins: {
-          legend: {
-            position: 'top',
-            labels: { boxWidth: 12, font: { size: 11 } }
-          },
-          tooltip: {
-            callbacks: {
-              label: function(ctx) {
-                return ctx.dataset.label + ': ' + ctx.parsed.x + '%';
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(2).replace(".", ",")} / 5,00`
               }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            y: {
+              min: 2.0,
+              max: 4.2,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, font: { size: 11 } }
             }
           }
         }
+      });
+
+      // Gráfico 2: Taxa de Alerta por Período
+      const ctx2 = document.getElementById("chartCurvaPeriodoExatas").getContext("2d");
+      chartPerEx = new Chart(ctx2, {
+        type: "line",
+        data: {
+          labels: ["1º Per.", "2º Per.", "3º Per.", "4º Per.", "5º–6º Per.", "7º+ Per."],
+          datasets: [
+            {
+              label: "Cursos de Exatas & Engenharias (%)",
+              data: [27.5, 34.2, 33.8, 31.6, 21.4, 15.8],
+              borderColor: c.rose,
+              backgroundColor: "rgba(190, 18, 60, 0.14)",
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4,
+              borderWidth: 2.5
+            },
+            {
+              label: "Média Geral UFES (%)",
+              data: [23.8, 26.5, 25.9, 24.1, 19.6, 15.2],
+              borderColor: c.bluePrimary,
+              backgroundColor: "transparent",
+              borderDash: [5, 5],
+              tension: 0.35,
+              pointRadius: 3.5,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(1).replace(".", ",")}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            y: {
+              min: 10,
+              max: 40,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, callback: v => `${v}%`, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function updateSimuladorExatas() {
+      const dDes = parseFloat(document.getElementById("slExDes").value);
+      const dMot = parseFloat(document.getElementById("slExMot").value);
+      const dInt = parseFloat(document.getElementById("slExInt").value);
+
+      document.getElementById("valExDes").textContent = `+${dDes.toFixed(2).replace(".", ",")} pt`;
+      document.getElementById("valExMot").textContent = `+${dMot.toFixed(2).replace(".", ",")} pt`;
+      document.getElementById("valExInt").textContent = `+${dInt.toFixed(2).replace(".", ",")} pt`;
+
+      // Calibração do impacto no ciclo básico das Exatas
+      const deltaLogit = (-0.72 * dDes) + (-1.35 * dMot) + (-0.52 * dInt);
+
+      function project(p0) {
+        const l0 = Math.log(p0 / (1 - p0));
+        return (1 / (1 + Math.exp(-(l0 + deltaLogit)))) * 100;
       }
-    });
+
+      const p1 = project(0.275);
+      const p2 = project(0.342);
+      const p3 = project(0.338);
+      const p4 = project(0.316);
+      const pAvg = (p1 + p2 + p3 + p4) / 4;
+      const diff = 31.8 - pAvg;
+
+      document.getElementById("exRiscoProj").textContent = `${pAvg.toFixed(1).replace(".", ",")}%`;
+      document.getElementById("exReducaoPp").textContent = `Queda de −${diff.toFixed(1).replace(".", ",")} p.p.`;
+
+      const c = getChartColors();
+      const ctx = document.getElementById("chartSimuladorExatas").getContext("2d");
+      if (chartSimEx) chartSimEx.destroy();
+
+      chartSimEx = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["1º Período", "2º Período", "3º Período", "4º Período"],
+          datasets: [
+            {
+              label: "Taxa de Alerta Atual (%)",
+              data: [27.5, 34.2, 33.8, 31.6],
+              backgroundColor: c.rose,
+              borderRadius: 5
+            },
+            {
+              label: "Taxa Projetada com Intervenções (%)",
+              data: [
+                Number(p1.toFixed(1)),
+                Number(p2.toFixed(1)),
+                Number(p3.toFixed(1)),
+                Number(p4.toFixed(1))
+              ],
+              backgroundColor: c.emerald,
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(1).replace(".", ",")}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            y: {
+              min: 0,
+              max: 40,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, callback: v => `${v}%`, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    (function init() {
+      const saved = localStorage.getItem("simpa_theme") || localStorage.getItem("ufes_blue_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+
+      renderPropostasExatas();
+      renderTopCharts();
+      updateSimuladorExatas();
+
+      document.getElementById("filterFocoExatas").addEventListener("change", renderPropostasExatas);
+
+      ["slExDes", "slExMot", "slExInt"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateSimuladorExatas);
+      });
+
+      document.getElementById("btnResetExatas").addEventListener("click", () => {
+        document.getElementById("slExDes").value = 0;
+        document.getElementById("slExMot").value = 0;
+        document.getElementById("slExInt").value = 0;
+        updateSimuladorExatas();
+      });
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        localStorage.setItem("simpa_theme", next);
+        localStorage.setItem("ufes_blue_theme", next);
+        renderTopCharts();
+        updateSimuladorExatas();
+      });
+    })();
   </script>
 </body>
 </html>

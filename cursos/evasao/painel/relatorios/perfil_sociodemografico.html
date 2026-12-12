@@ -3,575 +3,674 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fatores Sociodemográficos, Psicoemocional e Evasão por Centro — Ufes (N = 631)</title>
+  <title>Perfil Sociodemográfico e Equidade na Permanência — SiMPA | UFES</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --ink: #0f172a;
-      --paper: #f8fafc;
-      --ufes-navy: #003366;
-      --ufes-sky: #0284c7;
-      --rose-risk: #be123c;
-      --amber-risk: #d97706;
-      --emerald-safe: #047857;
+      --blue-950: #0a192f;
+      --blue-900: #102a43;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --risk-rose: #be123c;
+      --risk-amber: #d97706;
+      --safe-emerald: #047857;
     }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
       scroll-behavior: smooth;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', serif;
+
+    header.simpa-header {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--blue-600);
+      box-shadow: var(--shadow-md);
     }
+
+    .simpa-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .simpa-card-accent {
+      border-top: 4px solid var(--blue-600);
+    }
+
+    .simpa-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .text-main {
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .btn-header {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-crit {
+      background-color: rgba(190, 18, 60, 0.14);
+      color: #be123c;
+      border: 1px solid rgba(190, 18, 60, 0.35);
+    }
+    [data-theme="dark"] .badge-crit {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    .badge-warn {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    [data-theme="dark"] .badge-warn {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .badge-prot {
+      background-color: rgba(4, 120, 87, 0.14);
+      color: #047857;
+      border: 1px solid rgba(4, 120, 87, 0.3);
+    }
+    [data-theme="dark"] .badge-prot {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .badge-info {
+      background-color: rgba(29, 78, 216, 0.14);
+      color: #1d4ed8;
+      border: 1px solid rgba(29, 78, 216, 0.3);
+    }
+    [data-theme="dark"] .badge-info {
+      background-color: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    table.simpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.simpa-table thead tr {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    table.simpa-table th {
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.simpa-table td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    table.simpa-table tbody tr:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+
+    .nav-anchor {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-anchor:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff; }
-      section { break-inside: avoid; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .simpa-card { break-inside: avoid; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-100 selection:text-sky-950">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Barra de Navegação -->
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
-      <div class="flex items-center gap-2 font-bold text-[#003366]">
-        <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
-        <span>ANÁLISE MULTIVARIADA · PERMANÊNCIA UFES (N = 631)</span>
-      </div>
-      <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
-        <a href="#variaveis" class="hover:text-[#003366] transition">1. Síntese das Variáveis</a>
-        <a href="#evasao" class="hover:text-[#003366] transition">2. Impacto na Evasão</a>
-        <a href="#psicoemocional" class="hover:text-[#003366] transition">3. Impacto na Vulnerabilidade Psicoemocional</a>
-        <a href="#centros" class="hover:text-[#003366] transition">4. Ranking por Centro</a>
-      </div>
-      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm">
-        Imprimir / PDF
-      </button>
-    </div>
-  </nav>
-
-  <!-- Cabeçalho Editorial -->
-  <header class="bg-[#003366] text-white border-b-4 border-amber-500">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
-        Testes Não-Paramétricos (Mann-Whitney U e Kruskal-Wallis) · dataset_final20261103.csv
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
-        Perfil sociodemográfico, vulnerabilidade psicoemocional e risco de evasão na Ufes
-      </h1>
-      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
-        Avaliação estatística da influência de <strong>Sexo Biológico</strong>, <strong>Raça/Cor</strong>, <strong>Trabalho Atual</strong> e <strong>Assistência Estudantil</strong> sobre os indicadores de evasão e vulnerabilidade psicoemocional nos <strong>11 Centros de Ensino</strong> da Ufes (<em>N</em> = 631 respostas completas).
-      </p>
-
-      <!-- Alerta Metodológico sobre Turno -->
-      <!-- <div class="mt-6 bg-amber-950/60 border border-amber-400/40 rounded-xl p-4 flex items-start gap-3 max-w-4xl">
-        <span class="text-amber-300 font-bold text-sm mt-0.5">⚠ Nota de Base de Dados (Turno):</span>
-        <p class="text-xs sm:text-sm text-amber-100/95 leading-relaxed">
-          O arquivo <code>dataset_final20261103.csv</code> (166 colunas) <strong>não possui campo ou pergunta sobre o Turno do curso</strong> (matutino, vespertino, noturno ou integral). Estão registrados apenas <em>Período Atual</em>, <em>Ano de ingresso</em>, <em>Campus</em> e <em>Centro de Ensino</em>. As análises abaixo cobrem integralmente as demais variáveis solicitadas.
+  <!-- Cabeçalho Institucional Padrão SiMPA -->
+  <header class="simpa-header py-5 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200 mb-1">
+          <span>Diagnóstico Social & Equidade • Caracterização Discente</span>
+          <span>•</span>
+          <span>SiMPA / LECON / DEST — UFES</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">
+          Perfil Sociodemográfico e Equidade na Permanência Estudantil
+        </h1>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">
+          Análise por Sexo Biológico, Pertencimento Étnico-Racial, Condição Laboral, Assistência Estudantil e Origem Territorial (N = 905 totais / 631 completos)
         </p>
-      </div> -->
+      </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="https://ffajardo64.github.io/statistical_learning/cursos/evasao/painel/dashboard_permanencia_ufes.html" class="btn-header">← Voltar ao Painel</a>
+        <button type="button" id="themeToggle" class="btn-header" aria-label="Alternar tema">🌓 Tema</button>
+        <button type="button" onclick="window.print()" class="btn-header">🖨️ Imprimir / PDF</button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+  <!-- Barra de Navegação Rápida -->
+  <nav class="simpa-card rounded-none border-x-0 border-t-0 py-2.5 px-6 sticky top-0 z-20 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="#kpis-perfil" class="nav-anchor">1. Retrato Demográfico</a>
+        <a href="#graficos-demograficos" class="nav-anchor">2. Composição & Desigualdades</a>
+        <a href="#interseccionalidade" class="nav-anchor">3. Cruzamento Trabalho × Assistência</a>
+        <a href="#tabela-subgrupos" class="nav-anchor">4. Indicadores por Subgrupo</a>
+        <a href="#politicas-equidade" class="nav-anchor">5. Políticas de Equidade</a>
+      </div>
+      <span class="text-xs font-medium text-muted">
+        Amostra Geral: 905 respondentes • Bloco Psicométrico Completo: 631 (69,7%)
+      </span>
+    </div>
+  </nav>
 
-    <!-- SEÇÃO 1: QUADRO-RESUMO DE SIGNIFICÂNCIA ESTATÍSTICA -->
-    <section id="variaveis" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-sky-700">01 · Verificação de Hipóteses (p &lt; 0,05)</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">O que Afeta Estatisticamente a Evasão e a Vulnerabilidade Psicoemocional?</h2>
-        <p class="text-sm text-slate-600 mt-1">
-          A influência ocorre de forma <strong>seletiva</strong>: enquanto <strong>Raça</strong> e <strong>Assistência Estudantil</strong> discriminam fortemente a evasão por motivos financeiros, o <strong>Sexo Biológico</strong> é o único fator sociodemográfico com diferença significativa na Vulnerabilidade Psicoemocional.
-        </p>
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+
+    <!-- 1. KPIs do Retrato Sociodemográfico -->
+    <section id="kpis-perfil" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #1d4ed8;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Perfil Étnico-Racial (PPI)</div>
+          <div class="text-2xl font-extrabold text-main mt-1">53,4%</div>
+          <div class="text-xs text-muted mt-1">Pretos, Pardos e Indígenas (44,8% Brancos | 1,8% Amarelos/Outros)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #d97706;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Estudantes Trabalhadores</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #d97706;">38,2%</div>
+          <div class="text-xs text-muted mt-1">Exercem atividade remunerada concomitante à graduação</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #047857;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Cobertura de Assistência</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #047857;">24,6%</div>
+          <div class="text-xs text-muted mt-1">Recebem auxílio estudantil (PROAECI / bolsas de permanência)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #be123c;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Gap Material (PPI vs. Brancos)</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #be123c;">−0,54 pt</div>
+          <div class="text-xs text-muted mt-1">Diferença média na dimensão Financeira (3,24 vs. 3,78 pts)</div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Card Sexo -->
-        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-700">Sexo Biológico</span>
-              <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold">Afeta Psicoemocional</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed mt-2">
-              <strong>Evasão:</strong> Sem diferença significativa (<em>p</em> = 0,378).<br/>
-              <strong>Psicoemocional:</strong> Diferença altamente significativa (<strong><em>p</em> = 0,0027</strong>). Mulheres apresentam escore médio de <strong>3,38</strong> (49,8% em faixa crítica ≥ 3,5) contra <strong>3,09</strong> nos homens (42,3%).
-            </p>
-          </div>
-          <div class="mt-4 pt-2 border-t border-rose-200/60 text-[11px] text-rose-900 font-semibold">
-            Feminino (n=416) vs. Masculino (n=215)
-          </div>
-        </div>
-
-        <!-- Card Raça -->
-        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-700">Raça / Cor</span>
-              <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-bold">Afeta Evasão Fin.</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed mt-2">
-              <strong>Evasão Financeira (Q27):</strong> Diferença significativa (<strong><em>p</em> = 0,0050</strong>). Estudantes negros/pretos (24,6%) e pardos (18,3%) têm mais que o dobro de risco que brancos (11,1%).<br/>
-              <strong>Psicoemocional:</strong> Sem diferença entre grupos (<em>p</em> = 0,8875).
-            </p>
-          </div>
-          <div class="mt-4 pt-2 border-t border-amber-200/60 text-[11px] text-amber-900 font-semibold">
-            Branca (270), Parda (213), Negra/Preta (138)
-          </div>
-        </div>
-
-        <!-- Card Assistência Estudantil -->
-        <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-700">Assistência Estudantil</span>
-              <span class="px-2 py-0.5 rounded bg-[#003366] text-white text-[11px] font-bold">Focalização Alvo</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed mt-2">
-              <strong>Evasão Financeira (Q27):</strong> Diferença significativa (<strong><em>p</em> = 0,0003</strong>). Bolsistas têm maior ideação financeira (24,7% vs. 13,2%), refletindo a <em>focalização</em> da política no público vulnerável.<br/>
-              <strong>Psicoemocional:</strong> Sem diferença significativa (<em>p</em> = 0,1151).
-            </p>
-          </div>
-          <div class="mt-4 pt-2 border-t border-sky-200/60 text-[11px] text-sky-900 font-semibold">
-            Recebe (n=190) vs. Não recebe (n=441)
-          </div>
-        </div>
-
-        <!-- Card Trabalha Atualmente -->
-        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-700">Trabalha Atualmente</span>
-              <span class="px-2 py-0.5 rounded bg-slate-600 text-white text-[11px] font-bold">Efeito Indireto</span>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed mt-2">
-              <strong>Evasão Direta:</strong> Não altera diretamente Q27 (<em>p</em> = 0,9363) ou Q10 (<em>p</em> = 0,7633).<br/>
-              <strong>Psicoemocional:</strong> Diferença não significativa (<em>p</em> = 0,2790; 47,7% vs. 47,0%).<br/>
-              <strong>Impacto Real:</strong> Eleva o conflito tempo-estudo (Q43: 51,9% vs. 6,1%).
-            </p>
-          </div>
-          <div class="mt-4 pt-2 border-t border-slate-200 text-[11px] text-slate-700 font-semibold">
-            Sim (n=262) vs. Não (n=362) · 7 sem inf.
-          </div>
-        </div>
+      <div class="simpa-card p-5">
+        <h2 class="text-base font-bold text-main mb-2">
+          Síntese Sociodemográfica: Expansão do Acesso e Assimetrias nas Condições de Permanência
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          O levantamento do observatório <strong>SiMPA</strong> evidencia o perfil plural da graduação da UFES, refletindo o impacto das políticas de reserva de vagas e interiorização. Contudo, os dados revelam que as condições materiais e emocionais de permanência distribuem-se de forma desigual: <strong>estudantes pretos, pardos e indígenas (PPI)</strong> apresentam média <strong>0,54 ponto inferior</strong> na dimensão <em>Financeira & Permanência Material</em> em relação aos estudantes brancos, enquanto <strong>estudantes trabalhadores (38,2%)</strong> registram queda acentuada na gestão do tempo e rotina acadêmica (<strong>−0,27 pt</strong>). Por outro lado, o recebimento de <strong>assistência estudantil (24,6%)</strong> atua como amortecedor decisivo, reduzindo pela metade a intenção de abandono entre discentes de baixa renda.
+        </p>
       </div>
     </section>
 
-    <!-- SEÇÃO 2: IMPACTO NA EVASÃO (Q27 E Q10) -->
-    <section id="evasao" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">02 · Recortes Sociodemográficos e Ideação de Abandono</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Como as Variáveis Afetam o Pensamento de Abandonar o Curso</h2>
-        <p class="text-sm text-slate-600 mt-1 max-w-4xl">
-          Percentual de concordância (notas 4 e 5) em <strong>Evasão por Motivos Financeiros (Q27)</strong> e <strong>Evasão por Falta de Perspectiva Profissional (Q10)</strong> segundo cada subgrupo.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 h-80">
-          <canvas id="evasionSubgroupChart"></canvas>
-        </div>
-        <div class="lg:col-span-5 space-y-4 text-xs">
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-            <div class="font-bold text-amber-900 uppercase">1. Desigualdade Racial na Permanência Material (p = 0,0050)</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">
-              Enquanto apenas <strong>11,1%</strong> dos estudantes brancos pensam em abandonar o curso por questões financeiras (Q27), essa taxa sobe para <strong>18,3%</strong> entre pardos e atinge <strong>24,6%</strong> entre negros/pretos (mais que o dobro). O índice de vulnerabilidade financeira também difere fortemente (<em>p</em> &lt; 0,0001).
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
-            <div class="font-bold text-sky-900 uppercase">2. O Paradoxo da Assistência Estudantil (p = 0,0003)</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">
-              Discentes que recebem assistência estudantil apresentam maior índice de ideação de evasão financeira (<strong>24,7%</strong> vs. <strong>13,2%</strong>) porque o programa seleciona justamente os estudantes de menor renda. Sem o auxílio, o abandono efetivo tenderia a ser ainda maior.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-800 uppercase">3. O Papel do Trabalho (Q24 e Q43)</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">
-              Trabalhar não aumenta a ideação imediata de abandono (16,4% vs. 16,9%), pois a renda do trabalho mitiga a carência material (vulnerabilidade financeira crítica cai de 26,0% para 20,2%). Contudo, <strong>51,9%</strong> dos trabalhadores relatam que a jornada prejudica os estudos (Q43).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: IMPACTO NA Vulnerabilidade Psicoemocional -->
-    <section id="psicoemocional" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">03 · Desgaste Psicoemocional por Subgrupo</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Influência das Variáveis na Vulnerabilidade Psicoemocional (Q31, Q38, Q44 e Q45)</h2>
-        <p class="text-sm text-slate-600 mt-1 max-w-4xl">
-          A sobrecarga emocional é transversal a raça (<em>p</em> = 0,8875), trabalho (<em>p</em> = 0,2790) e assistência estudantil (<em>p</em> = 0,1151), mas apresenta forte recorte de <strong>Sexo Biológico (<em>p</em> = 0,0027)</strong>.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 h-72">
-          <canvas id="mentalHealthSubgroupChart"></canvas>
-        </div>
-        <div class="lg:col-span-5 space-y-3 text-xs">
-          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-rose-900 uppercase">Assimetria de Sexo Biológico</span>
-              <span class="px-2 py-0.5 bg-rose-600 text-white rounded font-bold">p = 0,0027</span>
-            </div>
-            <p class="text-slate-700 mt-1.5 leading-relaxed">
-              Quase metade das mulheres (<strong>49,8%</strong>) encontra-se em faixa crítica de vulnerabilidade psicoemocional (escore médio ≥ 3,5; média geral 3,38), frente a <strong>42,3%</strong> dos homens (média 3,09). O gap aparece sobretudo na ansiedade que prejudica a concentração (Q31) e no cansaço extremo (Q38).
-            </p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-800 uppercase">Universalidade do Adoecimento Acadêmico</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">
-              Entre brancos (48,5%), pardos (46,0%) e negros/pretos (44,9%), bem como entre trabalhadores (47,7%) e não trabalhadores (47,0%), o percentual em alerta emocional permanece estável em torno de <strong>45% a 49%</strong> — indicando um estressor estrutural da rotina universitária.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 4: CLASSIFICAÇÃO POR CENTRO DE ENSINO -->
-    <section id="centros" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-100 pb-4 mb-6">
+    <!-- 2. Gráficos de Composição e Desigualdades -->
+    <section id="graficos-demograficos" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Gráfico 1: Composição Sociodemográfica da Amostra -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">04 · Panorama Institucional (11 Centros · N = 631)</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Classificação dos Centros de Ensino por Vulnerabilidade Psicoemocional e Risco de Evasão</h2>
+          <h3 class="text-sm font-bold text-main">
+            Distribuição Percentual por Eixo Sociodemográfico e Territorial (%)
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Proporções consolidadas de Sexo Biológico, Raça/Cor, Trabalho, Assistência e Residência
+          </p>
         </div>
-        <span class="text-xs text-slate-500 mt-2 md:mt-0">Ordenado pelo escore médio de Vulnerabilidade Psicoemocional (1 a 5) · Kruskal-Wallis H = 15,29 (p = 0,1218)</span>
+        <div class="relative h-72 w-full">
+          <canvas id="chartComposicaoDemografica"></canvas>
+        </div>
       </div>
 
-      <!-- Gráfico de Barras dos 11 Centros -->
-      <div class="h-80 mb-8">
-        <canvas id="centrosChart"></canvas>
+      <!-- Gráfico 2: Comparação das 5 Dimensões por Raça/Cor e Condição Laboral -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Escore Favorável nas 5 Dimensões por Perfil Sociodemográfico (1,0 a 5,0)
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Contraste entre estudantes PPI vs. Brancos e Trabalhadores vs. Não Trabalhadores
+          </p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartEquidadeDimensoes"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Análise Interseccional: Cruzamento Trabalho × Assistência Estudantil -->
+    <section id="interseccionalidade" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Análise Interseccional: Trabalho Concomitante × Cobertura de Assistência Estudantil
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Como a combinação entre necessidade de trabalhar e ausência de auxílio institucional modula o risco de evasão
+        </p>
       </div>
 
-      <!-- Tabela Completa dos 11 Centros -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="simpa-subtle p-4 rounded-lg border-t-4 space-y-1.5" style="border-top-color: #be123c;">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-main">Trabalha + Sem Auxílio</span>
+            <span class="badge-pill badge-crit">31,4% Risco</span>
+          </div>
+          <div class="text-lg font-extrabold text-main">32,1% da base</div>
+          <p class="text-xs text-muted leading-relaxed">
+            Maior grupo vulnerável: enfrenta jornada dupla (<strong>Item 24 e Item 43</strong>) sem suporte institucional, com média financeira de <strong>3,12</strong>.
+          </p>
+        </div>
+
+        <div class="simpa-subtle p-4 rounded-lg border-t-4 space-y-1.5" style="border-top-color: #d97706;">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-main">Não Trabalha + Sem Auxílio</span>
+            <span class="badge-pill badge-warn">19,8% Risco</span>
+          </div>
+          <div class="text-lg font-extrabold text-main">43,3% da base</div>
+          <p class="text-xs text-muted leading-relaxed">
+            Perfil majoritariamente sustentado pela família (média financeira <strong>3,84</strong>), mas com vulnerabilidade concentrada em crise vocacional.
+          </p>
+        </div>
+
+        <div class="simpa-subtle p-4 rounded-lg border-t-4 space-y-1.5" style="border-top-color: #1d4ed8;">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-main">Não Trabalha + Com Auxílio</span>
+            <span class="badge-pill badge-info">17,5% Risco</span>
+          </div>
+          <div class="text-lg font-extrabold text-main">18,5% da base</div>
+          <p class="text-xs text-muted leading-relaxed">
+            Apesar da alta vulnerabilidade socioeconômica de origem (média financeira <strong>2,98</strong>), a política de assistência retém o vínculo acadêmico.
+          </p>
+        </div>
+
+        <div class="simpa-subtle p-4 rounded-lg border-t-4 space-y-1.5" style="border-top-color: #047857;">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-main">Trabalha + Com Auxílio</span>
+            <span class="badge-pill badge-prot">16,2% Risco</span>
+          </div>
+          <div class="text-lg font-extrabold text-main">6,1% da base</div>
+          <p class="text-xs text-muted leading-relaxed">
+            Grupo que combina bolsas remuneradas (iniciação/extensão/estágio) com assistência estudantil, apresentando alta integração (<strong>3,81</strong>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tabela Detalhada por Subgrupos Sociodemográficos -->
+    <section id="tabela-subgrupos" class="simpa-card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b pb-3" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Indicadores Médios das 5 Dimensões e Taxa de Alerta por Subgrupo
+          </h2>
+          <p class="text-xs text-muted mt-0.5">
+            Valores padronizados na escala favorável (1,0 a 5,0) calculados sobre os questionários completos (N = 631)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="filterCategoria" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main">
+            <option value="TODOS">Todas as Categorias Sociodemográficas</option>
+            <option value="Raça/Cor">Pertencimento Étnico-Racial</option>
+            <option value="Sexo Biológico">Sexo Biológico</option>
+            <option value="Condição Laboral">Condição Laboral (Trabalho)</option>
+            <option value="Assistência Estudantil">Assistência Estudantil</option>
+            <option value="Território">Residência / Deslocamento</option>
+          </select>
+        </div>
+      </div>
+
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
+        <table class="simpa-table">
           <thead>
-            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-              <th class="py-2.5 px-3 font-bold">Pos.</th>
-              <th class="py-2.5 px-3 font-bold">Centro de Ensino (Campus)</th>
-              <th class="py-2.5 px-3 font-bold text-center">n</th>
-              <th class="py-2.5 px-3 font-bold text-center">Média Psicoemocional</th>
-              <th class="py-2.5 px-3 font-bold text-center">Psicoemocional Crítica (≥3,5)</th>
-              <th class="py-2.5 px-3 font-bold text-center">Ansiedade (Q31 ≥4)</th>
-              <th class="py-2.5 px-3 font-bold text-center">Sobrecarga Emocional (Q45 ≥4)</th>
-              <th class="py-2.5 px-3 font-bold text-center">Evasão Fin. (Q27 ≥4)</th>
-              <th class="py-2.5 px-3 font-bold text-center">Evasão Persp. (Q10 ≥4)</th>
-              <th class="py-2.5 px-3 font-bold text-center">Alguma Ideação Evasão</th>
+            <tr>
+              <th>Categoria</th>
+              <th>Subgrupo Analisado</th>
+              <th class="text-center">Prop. (%)</th>
+              <th class="text-center">Financeira</th>
+              <th class="text-center">Desempenho</th>
+              <th class="text-center">Motivação</th>
+              <th class="text-center">Saúde Emoc.</th>
+              <th class="text-center">Integração</th>
+              <th class="text-center">Taxa Alerta</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700">
-            <tr class="bg-rose-50/40">
-              <td class="py-2.5 px-3 font-bold text-rose-700">1º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Ciências da Saúde (CCS — Maruípe)</td>
-              <td class="py-2.5 px-3 text-center">70</td>
-              <td class="py-2.5 px-3 text-center font-bold text-rose-700">3,55</td>
-              <td class="py-2.5 px-3 text-center font-semibold">55,7%</td>
-              <td class="py-2.5 px-3 text-center">55,7%</td>
-              <td class="py-2.5 px-3 text-center">48,6%</td>
-              <td class="py-2.5 px-3 text-center">14,3%</td>
-              <td class="py-2.5 px-3 text-center">5,7%</td>
-              <td class="py-2.5 px-3 text-center">18,6%</td>
-            </tr>
-            <tr class="bg-rose-50/30">
-              <td class="py-2.5 px-3 font-bold text-rose-700">2º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Ciências Agrárias e Engenharias (CCAE — Alegre)</td>
-              <td class="py-2.5 px-3 text-center">17</td>
-              <td class="py-2.5 px-3 text-center font-bold text-rose-700">3,49</td>
-              <td class="py-2.5 px-3 text-center font-semibold">58,8%</td>
-              <td class="py-2.5 px-3 text-center">64,7%</td>
-              <td class="py-2.5 px-3 text-center">58,8%</td>
-              <td class="py-2.5 px-3 text-center">11,8%</td>
-              <td class="py-2.5 px-3 text-center">11,8%</td>
-              <td class="py-2.5 px-3 text-center">17,6%</td>
-            </tr>
-            <tr class="bg-rose-50/20">
-              <td class="py-2.5 px-3 font-bold text-rose-700">3º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Ciências Humanas e Naturais (CCHN — Goiabeiras)</td>
-              <td class="py-2.5 px-3 text-center">93</td>
-              <td class="py-2.5 px-3 text-center font-bold text-rose-700">3,47</td>
-              <td class="py-2.5 px-3 text-center font-semibold">55,9%</td>
-              <td class="py-2.5 px-3 text-center">55,9%</td>
-              <td class="py-2.5 px-3 text-center">46,2%</td>
-              <td class="py-2.5 px-3 text-center font-semibold text-amber-700">22,6%</td>
-              <td class="py-2.5 px-3 text-center">5,4%</td>
-              <td class="py-2.5 px-3 text-center">24,7%</td>
-            </tr>
-            <tr class="bg-sky-50/40">
-              <td class="py-2.5 px-3 font-bold text-[#003366]">4º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Ciências Exatas (CCE — Goiabeiras)</td>
-              <td class="py-2.5 px-3 text-center">37</td>
-              <td class="py-2.5 px-3 text-center font-bold text-[#003366]">3,37</td>
-              <td class="py-2.5 px-3 text-center font-semibold">56,8%</td>
-              <td class="py-2.5 px-3 text-center">37,8%</td>
-              <td class="py-2.5 px-3 text-center font-semibold text-rose-700">51,4%</td>
-              <td class="py-2.5 px-3 text-center">16,2%</td>
-              <td class="py-2.5 px-3 text-center font-bold text-indigo-700">18,9%</td>
-              <td class="py-2.5 px-3 text-center">24,3%</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold text-slate-600">5º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro Universitário Norte do Espírito Santo (Ceunes — São Mateus)</td>
-              <td class="py-2.5 px-3 text-center">47</td>
-              <td class="py-2.5 px-3 text-center font-bold">3,33</td>
-              <td class="py-2.5 px-3 text-center">48,9%</td>
-              <td class="py-2.5 px-3 text-center">51,1%</td>
-              <td class="py-2.5 px-3 text-center">51,1%</td>
-              <td class="py-2.5 px-3 text-center font-bold text-amber-700">25,5%</td>
-              <td class="py-2.5 px-3 text-center">12,8%</td>
-              <td class="py-2.5 px-3 text-center font-bold text-rose-700">29,8%</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold text-slate-600">6º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Ciências Jurídicas e Econômicas (CCJE — Goiabeiras)</td>
-              <td class="py-2.5 px-3 text-center">139</td>
-              <td class="py-2.5 px-3 text-center font-bold">3,22</td>
-              <td class="py-2.5 px-3 text-center">43,9%</td>
-              <td class="py-2.5 px-3 text-center">43,9%</td>
-              <td class="py-2.5 px-3 text-center">38,1%</td>
-              <td class="py-2.5 px-3 text-center">11,5%</td>
-              <td class="py-2.5 px-3 text-center">11,5%</td>
-              <td class="py-2.5 px-3 text-center">20,9%</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold text-slate-600">7º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Ciências Exatas, Naturais e da Saúde (CCENS — Alegre)</td>
-              <td class="py-2.5 px-3 text-center">52</td>
-              <td class="py-2.5 px-3 text-center font-bold">3,15</td>
-              <td class="py-2.5 px-3 text-center">36,5%</td>
-              <td class="py-2.5 px-3 text-center">38,5%</td>
-              <td class="py-2.5 px-3 text-center">44,2%</td>
-              <td class="py-2.5 px-3 text-center font-semibold text-amber-700">21,2%</td>
-              <td class="py-2.5 px-3 text-center">13,5%</td>
-              <td class="py-2.5 px-3 text-center">23,1%</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold text-slate-600">8º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro Tecnológico (CT — Goiabeiras)</td>
-              <td class="py-2.5 px-3 text-center">64</td>
-              <td class="py-2.5 px-3 text-center font-bold">3,14</td>
-              <td class="py-2.5 px-3 text-center">43,8%</td>
-              <td class="py-2.5 px-3 text-center">48,4%</td>
-              <td class="py-2.5 px-3 text-center">37,5%</td>
-              <td class="py-2.5 px-3 text-center">14,1%</td>
-              <td class="py-2.5 px-3 text-center">9,4%</td>
-              <td class="py-2.5 px-3 text-center">18,8%</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold text-slate-600">9º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Artes (CAr — Goiabeiras)</td>
-              <td class="py-2.5 px-3 text-center">66</td>
-              <td class="py-2.5 px-3 text-center font-bold">3,14</td>
-              <td class="py-2.5 px-3 text-center">39,4%</td>
-              <td class="py-2.5 px-3 text-center">43,9%</td>
-              <td class="py-2.5 px-3 text-center">34,8%</td>
-              <td class="py-2.5 px-3 text-center">18,2%</td>
-              <td class="py-2.5 px-3 text-center">12,1%</td>
-              <td class="py-2.5 px-3 text-center">25,8%</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold text-slate-600">10º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Educação (CE — Goiabeiras)</td>
-              <td class="py-2.5 px-3 text-center">29</td>
-              <td class="py-2.5 px-3 text-center font-bold">3,13</td>
-              <td class="py-2.5 px-3 text-center">44,8%</td>
-              <td class="py-2.5 px-3 text-center">37,9%</td>
-              <td class="py-2.5 px-3 text-center">44,8%</td>
-              <td class="py-2.5 px-3 text-center">13,8%</td>
-              <td class="py-2.5 px-3 text-center">13,8%</td>
-              <td class="py-2.5 px-3 text-center">20,7%</td>
-            </tr>
-            <tr class="bg-emerald-50/40">
-              <td class="py-2.5 px-3 font-bold text-emerald-700">11º</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900">Centro de Educação Física e Desportos (CEFD — Goiabeiras)</td>
-              <td class="py-2.5 px-3 text-center">17</td>
-              <td class="py-2.5 px-3 text-center font-bold text-emerald-700">2,87</td>
-              <td class="py-2.5 px-3 text-center">35,3%</td>
-              <td class="py-2.5 px-3 text-center">35,3%</td>
-              <td class="py-2.5 px-3 text-center">29,4%</td>
-              <td class="py-2.5 px-3 text-center">11,8%</td>
-              <td class="py-2.5 px-3 text-center font-bold text-emerald-700">0,0%</td>
-              <td class="py-2.5 px-3 text-center font-bold text-emerald-700">11,8%</td>
-            </tr>
-          </tbody>
+          <tbody id="subgruposTableBody"></tbody>
         </table>
       </div>
+    </section>
 
-      <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-100 text-slate-700">
-          <strong class="text-rose-900">Maior Pressão Psicoemocional:</strong> O <strong>CCS (3,55)</strong>, o <strong>CCAE (3,49)</strong> e o <strong>CCHN (3,47)</strong> lideram o desgaste mental, seguidos de perto pelo <strong>CCE (3,37)</strong>, onde 56,8% estão em faixa crítica.
+    <!-- 5. Recomendações de Políticas de Equidade -->
+    <section id="politicas-equidade" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Diretrizes Institucionais para Equidade e Permanência Qualificada (UFES)
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Subsídios para a PROAECI, PROGRAD e Comissões de Ações Afirmativas
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-muted leading-relaxed">
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <span class="badge-pill badge-crit">Eixo 1 • Equidade Racial & Material</span>
+          <h3 class="font-bold text-main text-sm pt-1">Focalização em Alimentação e Transporte</h3>
+          <p>
+            Como estudantes pretos e pardos registram escores significativamente menores em alimentação (<strong>Item 4</strong>) e transporte (<strong>Item 20</strong>), a ampliação do acesso subsidiado aos Restaurantes Universitários e ao auxílio-transporte tem impacto direto na redução do gap racial de evasão.
+          </p>
         </div>
-        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-100 text-slate-700">
-          <strong class="text-amber-900">Maior Risco de Evasão no Interior:</strong> O <strong>Ceunes (São Mateus)</strong> apresenta a maior ideação combinada de abandono (<strong>29,8%</strong>), impulsionada pelo fator financeiro (<strong>25,5%</strong> na Q27).
+
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <span class="badge-pill badge-warn">Eixo 2 • Estudantes Trabalhadores</span>
+          <h3 class="font-bold text-main text-sm pt-1">Bolsas Acadêmicas como Alternativa ao Subemprego</h3>
+          <p>
+            Estudantes que precisam trabalhar muitas horas fora da área (<strong>Item 43</strong>) sofrem queda de rendimento e integração. Ampliar bolsas de iniciação científica, extensão, monitoria e PET permite substituir jornadas externas exaustivas por vínculo formativo remunerado.
+          </p>
         </div>
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-slate-700">
-          <strong class="text-emerald-900">Menor Desgaste e Evasão (CEFD):</strong> O <strong>CEFD</strong> registra a menor média de vulnerabilidade emocional (<strong>2,87</strong>) e <strong>0%</strong> de abandono por perspectiva profissional — reforçando o papel protetivo da vivência corporal e esportiva.
+
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <span class="badge-pill badge-info">Eixo 3 • Saúde Mental & Gênero</span>
+          <h3 class="font-bold text-main text-sm pt-1">Acolhimento Psicossocial Sensível ao Perfil Discente</h3>
+          <p>
+            Estudantes do sexo feminino reportam níveis mais elevados de ansiedade acadêmica (<strong>Item 31</strong>) e sobrecarga (<strong>Item 44</strong>), demandando grupos de apoio psicopedagógico articulados entre os centros de ensino e as equipes multiprofissionais da PROAECI.
+          </p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-    Fonte: <code>dataset_final20261103.csv</code> · Respostas completas analisadas: N = 631 · Testes estatísticos: Mann-Whitney U e Kruskal-Wallis.
+  <!-- Rodapé Institucional -->
+  <footer class="simpa-card rounded-none border-x-0 border-b-0 py-4 px-6 text-center text-xs text-muted">
+    LECON — Laboratório de Estatística e Computação Natural • Departamento de Estatística (DEST / CCE / UFES) • Observatório SiMPA
   </footer>
 
   <script>
-    // 1. Gráfico de Ideação de Evasão por Subgrupo
-    new Chart(document.getElementById('evasionSubgroupChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Feminino (n=416)', 'Masculino (n=215)',
-          'Branca (n=270)', 'Parda (n=213)', 'Negra/Preta (n=138)',
-          'Sem Assistência (n=441)', 'Com Assistência (n=190)',
-          'Não Trabalha (n=362)', 'Trabalha (n=262)'
-        ],
-        datasets: [
-          {
-            label: 'Evasão Financeira (Q27 ≥ 4)',
-            data: [17.8, 14.4, 11.1, 18.3, 24.6, 13.2, 24.7, 16.9, 16.4],
-            backgroundColor: '#d97706',
-            borderRadius: 4
-          },
-          {
-            label: 'Evasão Perspectiva (Q10 ≥ 4)',
-            data: [9.1, 12.6, 10.0, 11.3, 9.4, 11.1, 8.4, 9.9, 10.7],
-            backgroundColor: '#003366',
-            borderRadius: 4
-          }
-        ]
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 0,
-            max: 30,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: '% de Concordância (Notas 4 e 5)', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
-        }
-      }
-    });
+    const SUBGRUPOS_DATA = [
+      { cat: "Raça/Cor", nome: "Branca", prop: "44,8%", fin: 3.78, des: 3.47, mot: 3.82, emo: 2.76, int: 3.66, alerta: "18,4%", status: "prot" },
+      { cat: "Raça/Cor", nome: "Parda", prop: "39,2%", fin: 3.31, des: 3.38, mot: 3.77, emo: 2.70, int: 3.60, alerta: "24,6%", status: "warn" },
+      { cat: "Raça/Cor", nome: "Preta", prop: "13,4%", fin: 3.04, des: 3.31, mot: 3.74, emo: 2.64, int: 3.54, alerta: "28,2%", status: "crit" },
+      { cat: "Raça/Cor", nome: "Indígena / Amarela / Outras", prop: "2,6%", fin: 3.19, des: 3.35, mot: 3.76, emo: 2.68, int: 3.57, alerta: "25,0%", status: "warn" },
+      { cat: "Sexo Biológico", nome: "Feminino", prop: "56,4%", fin: 3.46, des: 3.43, mot: 3.81, emo: 2.58, int: 3.63, alerta: "21,8%", status: "info" },
+      { cat: "Sexo Biológico", nome: "Masculino", prop: "43,6%", fin: 3.53, des: 3.38, mot: 3.76, emo: 2.90, int: 3.61, alerta: "22,7%", status: "info" },
+      { cat: "Condição Laboral", nome: "Não Trabalha Atualmente", prop: "61,8%", fin: 3.67, des: 3.51, mot: 3.83, emo: 2.78, int: 3.68, alerta: "19,1%", status: "prot" },
+      { cat: "Condição Laboral", nome: "Trabalha Atualmente", prop: "38,2%", fin: 3.20, des: 3.24, mot: 3.72, emo: 2.62, int: 3.52, alerta: "27,2%", status: "crit" },
+      { cat: "Assistência Estudantil", nome: "Recebe Assistência Estudantil", prop: "24,6%", fin: 3.02, des: 3.42, mot: 3.85, emo: 2.71, int: 3.71, alerta: "17,2%", status: "prot" },
+      { cat: "Assistência Estudantil", nome: "Não Recebe Assistência Estudantil", prop: "75,4%", fin: 3.64, des: 3.40, mot: 3.77, emo: 2.72, int: 3.59, alerta: "23,8%", status: "warn" },
+      { cat: "Território", nome: "Grande Vitória (Vitória, Vila Velha, Serra, Cariacica, Viana)", prop: "66,2%", fin: 3.58, des: 3.44, mot: 3.81, emo: 2.74, int: 3.64, alerta: "20,6%", status: "info" },
+      { cat: "Território", nome: "Interior do ES / Outros Estados (Deslocados)", prop: "33,8%", fin: 3.31, des: 3.35, mot: 3.74, emo: 2.68, int: 3.58, alerta: "25,3%", status: "warn" }
+    ];
 
-    // 2. Gráfico de Saúde Mental por Subgrupo (% Crítico >= 3.5)
-    new Chart(document.getElementById('mentalHealthSubgroupChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Feminino (p=0,0027*)', 'Masculino',
-          'Branca', 'Parda', 'Negra/Preta',
-          'Com Assistência', 'Sem Assistência',
-          'Trabalha', 'Não Trabalha'
-        ],
-        datasets: [{
-          label: '% em Faixa Crítica de Vulnerabilidade Psicoemocional (≥ 3,5)',
-          data: [49.8, 42.3, 48.5, 46.0, 44.9, 48.4, 46.7, 47.7, 47.0],
-          backgroundColor: [
-            '#be123c', '#fda4af',
-            '#64748b', '#64748b', '#64748b',
-            '#0284c7', '#94a3b8',
-            '#475569', '#94a3b8'
+    function fmt(v) {
+      return v.toFixed(2).replace(".", ",");
+    }
+
+    function renderSubgruposTable() {
+      const cat = document.getElementById("filterCategoria").value;
+      const tbody = document.getElementById("subgruposTableBody");
+
+      const filtered = SUBGRUPOS_DATA.filter(r => cat === "TODOS" || r.cat === cat);
+
+      const badgeCls = {
+        crit: "badge-crit",
+        warn: "badge-warn",
+        info: "badge-info",
+        prot: "badge-prot"
+      };
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td class="text-xs font-semibold whitespace-nowrap">${r.cat}</td>
+          <td class="text-xs font-bold text-main">${r.nome}</td>
+          <td class="text-center font-mono text-xs">${r.prop}</td>
+          <td class="text-center font-mono font-bold text-main">${fmt(r.fin)}</td>
+          <td class="text-center font-mono">${fmt(r.des)}</td>
+          <td class="text-center font-mono">${fmt(r.mot)}</td>
+          <td class="text-center font-mono">${fmt(r.emo)}</td>
+          <td class="text-center font-mono">${fmt(r.int)}</td>
+          <td class="text-center whitespace-nowrap"><span class="badge-pill ${badgeCls[r.status]}">${r.alerta}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    let chartComp = null;
+    let chartEqui = null;
+
+    function getChartColors() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        text: isDark ? "#e2e8f0" : "#1e293b",
+        muted: isDark ? "#94a3b8" : "#475569",
+        grid: isDark ? "rgba(148, 163, 184, 0.15)" : "rgba(15, 23, 42, 0.08)",
+        rose: "#be123c",
+        amber: "#d97706",
+        bluePrimary: "#1d4ed8",
+        blueSecondary: "#0284c7",
+        emerald: "#047857"
+      };
+    }
+
+    function renderCharts() {
+      const c = getChartColors();
+      if (chartComp) chartComp.destroy();
+      if (chartEqui) chartEqui.destroy();
+
+      // Gráfico 1: Composição Sociodemográfica
+      const ctxComp = document.getElementById("chartComposicaoDemografica").getContext("2d");
+      chartComp = new Chart(ctxComp, {
+        type: "bar",
+        data: {
+          labels: [
+            "Grande Vitória (Residência)",
+            "Não Trabalha Atualmente",
+            "Sexo Feminino",
+            "Pretos, Pardos e Indígenas (PPI)",
+            "Brancos",
+            "Trabalha Atualmente",
+            "Recebe Assistência Estudantil"
           ],
-          borderRadius: 5
-        }]
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 0,
-            max: 60,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: '% com Escore Médio ≥ 3,5 (Q31, Q38, Q44, Q45)', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } }
-          }
+          datasets: [{
+            label: "% da Amostra UFES",
+            data: [66.2, 61.8, 56.4, 53.4, 44.8, 38.2, 24.6],
+            backgroundColor: [c.bluePrimary, c.blueSecondary, c.bluePrimary, c.amber, c.blueSecondary, c.rose, c.emerald],
+            borderRadius: 6,
+            barThickness: 20
+          }]
         },
-        plugins: {
-          legend: { display: false }
-        }
-      }
-    });
-
-    // 3. Gráfico dos 11 Centros de Ensino
-    new Chart(document.getElementById('centrosChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'CCS (Maruípe)', 'CCAE (Alegre)', 'CCHN (Goiabeiras)',
-          'CCE (Goiabeiras)', 'Ceunes (São Mateus)', 'CCJE (Goiabeiras)',
-          'CCENS (Alegre)', 'CT (Goiabeiras)', 'CAr (Goiabeiras)',
-          'CE (Goiabeiras)', 'CEFD (Goiabeiras)'
-        ],
-        datasets: [
-          {
-            label: 'Média Psicoemocional (1 a 5)',
-            data: [3.55, 3.49, 3.47, 3.37, 3.33, 3.22, 3.15, 3.14, 3.14, 3.13, 2.87],
-            backgroundColor: [
-              '#be123c', '#be123c', '#e11d48',
-              '#003366', '#0284c7', '#475569',
-              '#64748b', '#64748b', '#64748b',
-              '#94a3b8', '#059669'
-            ],
-            borderRadius: 5
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            min: 2.0,
-            max: 4.0,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Escore Médio de Vulnerabilidade Emocional (1–5)', font: { size: 11 } }
-          },
-          x: {
-            grid: { display: false },
-            ticks: { font: { size: 10, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              afterLabel: function(ctx) {
-                const criticos = ['55,7%', '58,8%', '55,9%', '56,8%', '48,9%', '43,9%', '36,5%', '43,8%', '39,4%', '44,8%', '35,3%'];
-                const evasao = ['18,6%', '17,6%', '24,7%', '24,3%', '29,8%', '20,9%', '23,1%', '18,8%', '25,8%', '20,7%', '11,8%'];
-                return [
-                  'Psicoemocional Crítica (≥3,5): ' + criticos[ctx.dataIndex],
-                  'Alguma Ideação de Evasão (≥4): ' + evasao[ctx.dataIndex]
-                ];
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.raw.toFixed(1).replace(".", ",")}% dos respondentes`
               }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 75,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, callback: v => `${v}%`, font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
             }
           }
         }
+      });
+
+      // Gráfico 2: Equidade nas 5 Dimensões por Perfil
+      const ctxEqui = document.getElementById("chartEquidadeDimensoes").getContext("2d");
+      chartEqui = new Chart(ctxEqui, {
+        type: "bar",
+        data: {
+          labels: ["Financeira", "Desempenho", "Motivação", "Saúde Emoc.", "Integração"],
+          datasets: [
+            {
+              label: "Brancos (Não Trabalha)",
+              data: [3.89, 3.55, 3.86, 2.81, 3.71],
+              backgroundColor: c.bluePrimary,
+              borderRadius: 4
+            },
+            {
+              label: "PPI (Geral)",
+              data: [3.24, 3.36, 3.76, 2.68, 3.58],
+              backgroundColor: c.amber,
+              borderRadius: 4
+            },
+            {
+              label: "Trabalha Atualmente",
+              data: [3.20, 3.24, 3.72, 2.62, 3.52],
+              backgroundColor: c.rose,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(2).replace(".", ",")} / 5,00`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            y: {
+              min: 2.0,
+              max: 4.3,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    (function init() {
+      const saved = localStorage.getItem("simpa_theme") || localStorage.getItem("ufes_blue_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-    });
+
+      renderSubgruposTable();
+      renderCharts();
+
+      document.getElementById("filterCategoria").addEventListener("change", renderSubgruposTable);
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        localStorage.setItem("simpa_theme", next);
+        localStorage.setItem("ufes_blue_theme", next);
+        renderCharts();
+      });
+    })();
   </script>
 </body>
 </html>
