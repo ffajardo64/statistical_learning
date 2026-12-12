@@ -3,564 +3,669 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Impactos Funcionais Psicoemocionais nas Atividades Acadêmicas — Ufes</title>
+  <title>Impactos Funcionais e Rotina Acadêmica — SiMPA | UFES</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --ink: #0f172a;
-      --paper: #f8fafc;
-      --ufes-navy: #003366;
-      --rose-risk: #be123c;
-      --amber-risk: #d97706;
-      --violet-risk: #6d28d9;
-      --emerald-safe: #047857;
+      --blue-950: #0a192f;
+      --blue-900: #102a43;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --risk-rose: #be123c;
+      --risk-amber: #d97706;
+      --safe-emerald: #047857;
     }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
       scroll-behavior: smooth;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', serif;
+
+    header.simpa-header {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--blue-600);
+      box-shadow: var(--shadow-md);
     }
+
+    .simpa-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .simpa-card-accent {
+      border-top: 4px solid var(--blue-600);
+    }
+
+    .simpa-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .text-main {
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .btn-header {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-crit {
+      background-color: rgba(190, 18, 60, 0.14);
+      color: #be123c;
+      border: 1px solid rgba(190, 18, 60, 0.35);
+    }
+    [data-theme="dark"] .badge-crit {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    .badge-warn {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    [data-theme="dark"] .badge-warn {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .badge-prot {
+      background-color: rgba(4, 120, 87, 0.14);
+      color: #047857;
+      border: 1px solid rgba(4, 120, 87, 0.3);
+    }
+    [data-theme="dark"] .badge-prot {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .badge-info {
+      background-color: rgba(29, 78, 216, 0.14);
+      color: #1d4ed8;
+      border: 1px solid rgba(29, 78, 216, 0.3);
+    }
+    [data-theme="dark"] .badge-info {
+      background-color: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    table.simpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.simpa-table thead tr {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    table.simpa-table th {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.simpa-table td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    table.simpa-table tbody tr:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+
+    .nav-anchor {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-anchor:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff; }
-      section { break-inside: avoid; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .simpa-card { break-inside: avoid; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-rose-100 selection:text-rose-950">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Barra de Navegação -->
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
-      <div class="flex items-center gap-2 font-bold text-[#003366]">
-        <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
-        <span>OBSERVATÓRIO DE PERMANÊNCIA · IMPACTOS FUNCIONAIS NAS ATIVIDADES ACADÊMICAS (UFES)</span>
+  <!-- Cabeçalho Institucional Padrão SiMPA -->
+  <header class="simpa-header py-5 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200 mb-1">
+          <span>Diagnóstico Temático • Dimensão Desempenho & Rotina Acadêmica</span>
+          <span>•</span>
+          <span>SiMPA / LECON / DEST — UFES</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">
+          Impactos Funcionais e Rotina Acadêmica na Graduação
+        </h1>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">
+          Análise dos 15 Itens de Autorregulação, Gestão do Tempo, Retenção em Disciplinas e Trajetória por Período (N = 631)
+        </p>
       </div>
-      <div class="hidden md:flex items-center gap-5 text-slate-600 font-medium">
-        <a href="#panorama-sintomas" class="hover:text-[#003366] transition">1. Os 5 Eixos & Correlações</a>
-        <a href="#centros-ifae" class="hover:text-[#003366] transition">2. Centros & CV%</a>
-        <a href="#perfis-centros" class="hover:text-[#003366] transition">3. Assinatura por Centro</a>
-        <a href="#ranking-cursos" class="hover:text-[#003366] transition">4. Ranking de Cursos</a>
-      </div>
-      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm">
-        Imprimir / PDF
-      </button>
-    </div>
-  </nav>
-
-  <!-- Cabeçalho Editorial -->
-  <header class="bg-[#003366] text-white border-b-4 border-rose-600">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
-        Análise Funcional Multicampi (N = 631 Ufes · 11 Centros · 85 Cursos) · Escala Likert 1–5 & Coeficiente de Variação (CV%)
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
-        Impactos Funcionais da Ansiedade, Sobrecarga, Esgotamento, Concentração e Problemas Emocionais na Ufes
-      </h1>
-      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
-        Avaliação operacional dos <strong>cinco mecanismos específicos de prejuízo acadêmico</strong> relatados pelos discentes — <strong>Ansiedade que bloqueia a concentração (P31)</strong>, <strong>Sobrecarga com demandas (P44)</strong>, <strong>Esgotamento/cansaço extremo (P38)</strong>, <strong>Dificuldades de concentração/foco (P48 e P12 inv.)</strong> e <strong>Problemas emocionais que afetam o desempenho (P45)</strong> — sintetizados no <strong>Índice de Impacto Funcional nas Atividades Acadêmicas (IFAE)</strong> e analisados via <strong>Coeficientes de Variação (CV%)</strong>.
-      </p>
-
-      <!-- 4 KPIs Principais -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-        <div class="bg-rose-950/50 border border-rose-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">IFAE Global Ufes (5 Eixos)</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-rose-300">Média 3,25 · CV 31,3%</div>
-          <div class="text-xs text-rose-100/85 mt-1">42,8% dos estudantes em faixa crítica (IFAE ≥ 3,5); forte correlação negativa com desempenho</div>
-        </div>
-        <div class="bg-amber-950/45 border border-amber-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Eixos Mais Prevalentes</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-amber-300">Ansiedade (3,39) & Esgot. (3,33)</div>
-          <div class="text-xs text-amber-100/85 mt-1">47,2% concordam que ansiedade dificulta estudar e 46,4% relatam cansaço extremo</div>
-        </div>
-        <div class="bg-sky-950/50 border border-sky-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Centros Mais Impactados</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-sky-300">CCS (3,46) · CCHN (3,45)</div>
-          <div class="text-xs text-sky-100/85 mt-1">Seguidos de CCAE (3,44), CEUNES (3,32) e CCE (3,32), todos com baixo CV (26,7%–31,7%)</div>
-        </div>
-        <div class="bg-violet-950/50 border border-violet-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-violet-200 font-semibold">Cursos Mais Críticos (n ≥ 5)</div>
-          <div class="text-2xl sm:text-3xl font-bold mt-1 serif text-violet-300">C. Sociais (4,15) · T.O. (3,97)</div>
-          <div class="text-xs text-violet-100/85 mt-1">História Lic. (3,92), Matemática Lic. (3,88) e Geografia Lic. (3,84) completam o Top 5</div>
-        </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="https://ffajardo64.github.io/statistical_learning/cursos/evasao/painel/dashboard_permanencia_ufes.html" class="btn-header">← Voltar ao Painel</a>
+        <button type="button" id="themeToggle" class="btn-header" aria-label="Alternar tema">🌓 Tema</button>
+        <button type="button" onclick="window.print()" class="btn-header">🖨️ Imprimir / PDF</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+  <!-- Barra de Navegação Rápida -->
+  <nav class="simpa-card rounded-none border-x-0 border-t-0 py-2.5 px-6 sticky top-0 z-20 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="#kpis-academicos" class="nav-anchor">1. Síntese & KPIs</a>
+        <a href="#subblocos-funcionais" class="nav-anchor">2. Eixos Funcionais</a>
+        <a href="#graficos-academicos" class="nav-anchor">3. Gargalos & Evolução por Período</a>
+        <a href="#tabela-15-itens" class="nav-anchor">4. Radiografia dos 15 Itens</a>
+        <a href="#intervencoes-pedagogicas" class="nav-anchor">5. Intervenções Pedagógicas</a>
+      </div>
+      <span class="text-xs font-medium text-muted">
+        15 Itens • Média Geral: 3,41 / 5,00 (DP = 0,73 | Mediana = 3,40)
+      </span>
+    </div>
+  </nav>
 
-    <!-- SEÇÃO 1: PANORAMA DOS 5 EIXOS E CORRELAÇÃO COM DESEMPENHO E AUTORREGULAÇÃO -->
-    <section id="panorama-sintomas" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">01 · Anatomia do Prejuízo Funcional na Ufes (N = 631)</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Intensidade, Dispersão (CV%) e Impacto Direto no Desempenho e Autorregulação</h2>
-        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
-          Enquanto a <strong>Ansiedade (3,39)</strong> e o <strong>Esgotamento (3,33)</strong> lideram em intensidade média, os <strong>Problemas Emocionais (P45)</strong> apresentam o maior <strong>Coeficiente de Variação (47,7%)</strong>, revelando forte polarização entre discentes preservados e grupos em crise aguda. Já a <strong>Dificuldade de Concentração</strong> exibe o menor CV (<strong>31,8%</strong>) e o efeito destrutivo mais direto sobre a <strong>Autorregulação (r = −0,68)</strong> e o <strong>Desempenho Acadêmico (r = −0,49)</strong>.
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+
+    <!-- 1. KPIs e Síntese Executiva -->
+    <section id="kpis-academicos" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="simpa-card simpa-card-accent p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Escore Médio da Dimensão</div>
+          <div class="text-2xl font-extrabold text-main mt-1">3,41 / 5,00</div>
+          <div class="text-xs text-muted mt-1">2º menor escore entre as 5 dimensões (IQR: 2,93 – 3,93)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #be123c;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Maior Gargalo Funcional</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #be123c;">54,8%</div>
+          <div class="text-xs text-muted mt-1">Dificuldade em administrar tempo de estudo (Item 8)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #d97706;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Retenção em Disciplinas-Chave</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #d97706;">38,7%</div>
+          <div class="text-xs text-muted mt-1">Relatam reprovação em matérias importantes (Item 41)</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #047857;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Resiliência Estratégica</div>
+          <div class="text-2xl font-extrabold mt-1" style="color: #047857;">79,2%</div>
+          <div class="text-xs text-muted mt-1">Buscam formas alternativas ao não entender conteúdo (Item 36)</div>
+        </div>
+      </div>
+
+      <div class="simpa-card p-5">
+        <h2 class="text-base font-bold text-main mb-2">
+          Diagnóstico Funcional: Alta Resiliência Cognitiva vs. Falhas na Gestão Operacional do Estudo
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Composta por <strong>15 itens</strong> (o segundo maior bloco do instrumento), a dimensão <strong>Desempenho & Rotina Acadêmica</strong> revela uma dualidade marcante na graduação da UFES. Por um lado, os estudantes demonstram elevada disposição para buscar recursos alternativos de aprendizagem (<strong>Item 36: média 4,04</strong>) e persistência diante de obstáculos (<strong>Item 3 invertido: média 3,92</strong>). Por outro, enfrentam severos gargalos funcionais na <strong>administração do tempo (Item 8)</strong>, <strong>manutenção da atenção (Item 48)</strong> e <strong>procrastinação de entregas (Item 42)</strong> — fatores que se convertem em reprovações recorrentes (<strong>Itens 28 e 41</strong>) e multiplicam em <strong>1,9×</strong> o risco de evasão.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Subblocos Funcionais da Rotina Acadêmica -->
+    <section id="subblocos-funcionais" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Estrutura Interna em Três Eixos Funcionais
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Agrupamento analítico dos 15 indicadores segundo o mecanismo de impacto na trajetória universitária
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-6 h-80">
-          <canvas id="globalSymptomsChart"></canvas>
-        </div>
-
-        <div class="lg:col-span-6 space-y-3 text-xs">
-          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 flex items-start justify-between gap-4">
-            <div>
-              <div class="font-bold text-rose-950 text-sm">1. Ansiedade que Dificulta a Concentração (P31)</div>
-              <p class="text-slate-700 mt-0.5">Média <strong>3,39</strong> (DP = 1,35 · CV = 40,0%). <strong>47,2%</strong> concordam/concordam totalmente que a ansiedade bloqueia o estudo; correlação de <strong>r = −0,36</strong> com desempenho (D6).</p>
-            </div>
-            <span class="shrink-0 bg-rose-600 text-white font-bold px-2.5 py-1 rounded">3,39</span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Eixo 1 -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">1. Gestão do Tempo & Atenção</span>
+            <span class="badge-pill badge-crit">Média: 2,86 • Crítico</span>
           </div>
-
-          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex items-start justify-between gap-4">
-            <div>
-              <div class="font-bold text-amber-950 text-sm">2. Esgotamento / Cansaço Extremo (P38)</div>
-              <p class="text-slate-700 mt-0.5">Média <strong>3,33</strong> (DP = 1,34 · CV = 40,3%). <strong>46,4%</strong> relatam exaustão física/mental que prejudica o rendimento, corroendo a autorregulação de estudos (<strong>r = −0,45</strong>).</p>
-            </div>
-            <span class="shrink-0 bg-amber-600 text-white font-bold px-2.5 py-1 rounded">3,33</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 flex items-start justify-between gap-4">
-            <div>
-              <div class="font-bold text-orange-950 text-sm">3. Sobrecarga com Demandas Acadêmicas (P44)</div>
-              <p class="text-slate-700 mt-0.5">Média <strong>3,24</strong> (DP = 1,30 · CV = 40,2%). <strong>41,4%</strong> sentem-se sobrecarregados pela carga de disciplinas, avaliações e prazos simultâneos (<strong>r = −0,39</strong> com autorregulação).</p>
-            </div>
-            <span class="shrink-0 bg-orange-600 text-white font-bold px-2.5 py-1 rounded">3,24</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-violet-50/70 border border-violet-200 flex items-start justify-between gap-4">
-            <div>
-              <div class="font-bold text-violet-950 text-sm">4. Problemas Emocionais Afetando o Curso (P45)</div>
-              <p class="text-slate-700 mt-0.5">Média <strong>3,17</strong> (DP = 1,51 · <strong>CV = 47,7%</strong>). Maior dispersão entre os 5 eixos: <strong>42,9%</strong> em faixa crítica, com forte queda no desempenho (<strong>r = −0,40</strong>).</p>
-            </div>
-            <span class="shrink-0 bg-violet-700 text-white font-bold px-2.5 py-1 rounded">3,17</span>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 flex items-start justify-between gap-4">
-            <div>
-              <div class="font-bold text-[#003366] text-sm">5. Dificuldades de Concentração e Foco (P48 & P12 inv.)</div>
-              <p class="text-slate-700 mt-0.5">Média <strong>3,14</strong> (DP = 1,00 · <strong>CV = 31,8%</strong>). É o indicador mais homogêneo e o principal gargalo funcional: explica quedas severas em <strong>Autorregulação (r = −0,68)</strong> e <strong>Desempenho (r = −0,49)</strong>.</p>
-            </div>
-            <span class="shrink-0 bg-[#003366] text-white font-bold px-2.5 py-1 rounded">3,14</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 2: ANÁLISE DOS 11 CENTROS ACADÊMICOS (IFAE + CV%) -->
-    <section id="centros-ifae" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">02 · Comparativo entre os 11 Centros Acadêmicos da Ufes</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Índice de Impacto Funcional (IFAE) e Coeficientes de Variação (CV%) por Centro</h2>
-        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
-          O cruzamento entre a <strong>média do IFAE</strong> e seu <strong>Coeficiente de Variação (CV%)</strong> distingue dois regimes na Ufes: nos centros do topo — <strong>CCS-Maruípe (3,46; CV 28,8%)</strong>, <strong>CCHN-Goiabeiras (3,45; CV 30,0%)</strong>, <strong>CCAE-Alegre (3,44; CV 29,7%)</strong> e <strong>CCE-Goiabeiras (3,32; CV 26,7%)</strong> — o <strong>baixo CV (&lt; 30%)</strong> comprova que o prejuízo funcional é <strong>estrutural e coletivo</strong> (48,6% a 52,9% dos alunos em faixa crítica). Já em <strong>CT (3,12; CV 34,0%)</strong>, <strong>CAR (3,09; CV 33,4%)</strong> e <strong>CCJE (3,19; CV 33,3%)</strong>, o CV mais alto indica assimetria entre cursos de alta exigência e turmas menos pressionadas.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
-        <div class="lg:col-span-7 h-[400px]">
-          <canvas id="centersIfaeChart"></canvas>
-        </div>
-
-        <div class="lg:col-span-5 h-[400px]">
-          <canvas id="centersCvScatterChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Tabela Completa dos 11 Centros com IFAE, CV% e os 5 Eixos (Média + CV%) -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-              <th class="py-2.5 px-2 font-bold">Pos.</th>
-              <th class="py-2.5 px-2 font-bold">Centro · Campus</th>
-              <th class="py-2.5 px-2 font-bold text-center">n</th>
-              <th class="py-2.5 px-2 font-bold text-center bg-slate-200/70">IFAE Média</th>
-              <th class="py-2.5 px-2 font-bold text-center bg-slate-200/70">IFAE CV%</th>
-              <th class="py-2.5 px-2 font-bold text-center bg-slate-200/70">% Crít. ≥3,5</th>
-              <th class="py-2.5 px-2 font-bold text-center text-rose-800">Ansiedade <span class="font-normal">(CV)</span></th>
-              <th class="py-2.5 px-2 font-bold text-center text-orange-800">Sobrecarga <span class="font-normal">(CV)</span></th>
-              <th class="py-2.5 px-2 font-bold text-center text-amber-800">Esgotam. <span class="font-normal">(CV)</span></th>
-              <th class="py-2.5 px-2 font-bold text-center text-[#003366]">Concentr. <span class="font-normal">(CV)</span></th>
-              <th class="py-2.5 px-2 font-bold text-center text-violet-800">Emocional <span class="font-normal">(CV)</span></th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700">
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">1º</td><td class="py-2 px-2 font-semibold text-slate-900">CCS · Maruípe</td><td class="py-2 px-2 text-center">70</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.46</td><td class="py-2 px-2 text-center font-semibold">28.8%</td><td class="py-2 px-2 text-center font-bold text-rose-800">48.6%</td><td class="py-2 px-2 text-center">3.61 <span class="text-[10px] text-slate-400">(37%)</span></td><td class="py-2 px-2 text-center">3.66 <span class="text-[10px] text-slate-400">(32%)</span></td><td class="py-2 px-2 text-center">3.60 <span class="text-[10px] text-slate-400">(36%)</span></td><td class="py-2 px-2 text-center">3.11 <span class="text-[10px] text-slate-400">(33%)</span></td><td class="py-2 px-2 text-center">3.33 <span class="text-[10px] text-slate-400">(45%)</span></td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">2º</td><td class="py-2 px-2 font-semibold text-slate-900">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">93</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.45</td><td class="py-2 px-2 text-center font-semibold">30.0%</td><td class="py-2 px-2 text-center font-bold text-rose-800">51.6%</td><td class="py-2 px-2 text-center">3.58 <span class="text-[10px] text-slate-400">(38%)</span></td><td class="py-2 px-2 text-center">3.43 <span class="text-[10px] text-slate-400">(37%)</span></td><td class="py-2 px-2 text-center">3.53 <span class="text-[10px] text-slate-400">(38%)</span></td><td class="py-2 px-2 text-center">3.38 <span class="text-[10px] text-slate-400">(29%)</span></td><td class="py-2 px-2 text-center">3.35 <span class="text-[10px] text-slate-400">(44%)</span></td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">3º</td><td class="py-2 px-2 font-semibold text-slate-900">CCAE · Alegre</td><td class="py-2 px-2 text-center">17</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.44</td><td class="py-2 px-2 text-center font-semibold">29.7%</td><td class="py-2 px-2 text-center font-bold text-rose-800">52.9%</td><td class="py-2 px-2 text-center">3.65 <span class="text-[10px] text-slate-400">(39%)</span></td><td class="py-2 px-2 text-center">3.29 <span class="text-[10px] text-slate-400">(43%)</span></td><td class="py-2 px-2 text-center">3.41 <span class="text-[10px] text-slate-400">(40%)</span></td><td class="py-2 px-2 text-center">3.24 <span class="text-[10px] text-slate-400">(32%)</span></td><td class="py-2 px-2 text-center">3.59 <span class="text-[10px] text-slate-400">(43%)</span></td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">4º</td><td class="py-2 px-2 font-semibold text-slate-900">CEUNES · São Mateus</td><td class="py-2 px-2 text-center">47</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.32</td><td class="py-2 px-2 text-center font-semibold">31.7%</td><td class="py-2 px-2 text-center font-bold text-amber-800">44.7%</td><td class="py-2 px-2 text-center">3.47 <span class="text-[10px] text-slate-400">(40%)</span></td><td class="py-2 px-2 text-center">3.34 <span class="text-[10px] text-slate-400">(39%)</span></td><td class="py-2 px-2 text-center">3.17 <span class="text-[10px] text-slate-400">(39%)</span></td><td class="py-2 px-2 text-center">3.30 <span class="text-[10px] text-slate-400">(32%)</span></td><td class="py-2 px-2 text-center">3.34 <span class="text-[10px] text-slate-400">(45%)</span></td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">5º</td><td class="py-2 px-2 font-semibold text-slate-900">CCE · Goiabeiras</td><td class="py-2 px-2 text-center">37</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.32</td><td class="py-2 px-2 text-center font-semibold">26.7%</td><td class="py-2 px-2 text-center font-bold text-amber-800">48.6%</td><td class="py-2 px-2 text-center">3.19 <span class="text-[10px] text-slate-400">(38%)</span></td><td class="py-2 px-2 text-center">3.38 <span class="text-[10px] text-slate-400">(31%)</span></td><td class="py-2 px-2 text-center">3.46 <span class="text-[10px] text-slate-400">(34%)</span></td><td class="py-2 px-2 text-center">3.11 <span class="text-[10px] text-slate-400">(32%)</span></td><td class="py-2 px-2 text-center">3.46 <span class="text-[10px] text-slate-400">(40%)</span></td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">6º</td><td class="py-2 px-2 font-semibold text-slate-900">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">139</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">3.19</td><td class="py-2 px-2 text-center font-semibold">33.3%</td><td class="py-2 px-2 text-center font-bold text-slate-800">40.3%</td><td class="py-2 px-2 text-center">3.26 <span class="text-[10px] text-slate-400">(44%)</span></td><td class="py-2 px-2 text-center">3.19 <span class="text-[10px] text-slate-400">(41%)</span></td><td class="py-2 px-2 text-center">3.39 <span class="text-[10px] text-slate-400">(41%)</span></td><td class="py-2 px-2 text-center">3.11 <span class="text-[10px] text-slate-400">(32%)</span></td><td class="py-2 px-2 text-center">3.03 <span class="text-[10px] text-slate-400">(52%)</span></td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">7º</td><td class="py-2 px-2 font-semibold text-slate-900">CCENS · Alegre</td><td class="py-2 px-2 text-center">52</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">3.17</td><td class="py-2 px-2 text-center font-semibold">28.0%</td><td class="py-2 px-2 text-center font-bold text-slate-800">34.6%</td><td class="py-2 px-2 text-center">3.25 <span class="text-[10px] text-slate-400">(40%)</span></td><td class="py-2 px-2 text-center">3.25 <span class="text-[10px] text-slate-400">(37%)</span></td><td class="py-2 px-2 text-center">2.96 <span class="text-[10px] text-slate-400">(48%)</span></td><td class="py-2 px-2 text-center">3.28 <span class="text-[10px] text-slate-400">(26%)</span></td><td class="py-2 px-2 text-center">3.13 <span class="text-[10px] text-slate-400">(46%)</span></td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">8º</td><td class="py-2 px-2 font-semibold text-slate-900">CT · Goiabeiras</td><td class="py-2 px-2 text-center">64</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">3.12</td><td class="py-2 px-2 text-center font-semibold">34.0%</td><td class="py-2 px-2 text-center font-bold text-slate-800">40.6%</td><td class="py-2 px-2 text-center">3.42 <span class="text-[10px] text-slate-400">(37%)</span></td><td class="py-2 px-2 text-center">2.95 <span class="text-[10px] text-slate-400">(48%)</span></td><td class="py-2 px-2 text-center">3.27 <span class="text-[10px] text-slate-400">(46%)</span></td><td class="py-2 px-2 text-center">3.03 <span class="text-[10px] text-slate-400">(32%)</span></td><td class="py-2 px-2 text-center">2.92 <span class="text-[10px] text-slate-400">(54%)</span></td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-800">9º</td><td class="py-2 px-2 font-semibold text-slate-900">CAR · Goiabeiras</td><td class="py-2 px-2 text-center">66</td><td class="py-2 px-2 text-center font-bold text-slate-800 bg-slate-100/70">3.09</td><td class="py-2 px-2 text-center font-semibold">33.4%</td><td class="py-2 px-2 text-center font-bold text-slate-800">33.3%</td><td class="py-2 px-2 text-center">3.32 <span class="text-[10px] text-slate-400">(42%)</span></td><td class="py-2 px-2 text-center">2.95 <span class="text-[10px] text-slate-400">(47%)</span></td><td class="py-2 px-2 text-center">3.21 <span class="text-[10px] text-slate-400">(41%)</span></td><td class="py-2 px-2 text-center">2.91 <span class="text-[10px] text-slate-400">(37%)</span></td><td class="py-2 px-2 text-center">3.08 <span class="text-[10px] text-slate-400">(48%)</span></td></tr>
-            <tr class="bg-emerald-50/30"><td class="py-2 px-2 font-bold text-emerald-800">10º</td><td class="py-2 px-2 font-semibold text-slate-900">CE · Goiabeiras</td><td class="py-2 px-2 text-center">29</td><td class="py-2 px-2 text-center font-bold text-emerald-800 bg-slate-100/70">3.06</td><td class="py-2 px-2 text-center font-semibold">29.5%</td><td class="py-2 px-2 text-center font-bold text-emerald-800">41.4%</td><td class="py-2 px-2 text-center">3.24 <span class="text-[10px] text-slate-400">(43%)</span></td><td class="py-2 px-2 text-center">3.17 <span class="text-[10px] text-slate-400">(42%)</span></td><td class="py-2 px-2 text-center">3.07 <span class="text-[10px] text-slate-400">(41%)</span></td><td class="py-2 px-2 text-center">2.78 <span class="text-[10px] text-slate-400">(29%)</span></td><td class="py-2 px-2 text-center">3.03 <span class="text-[10px] text-slate-400">(51%)</span></td></tr>
-            <tr class="bg-emerald-50/30"><td class="py-2 px-2 font-bold text-emerald-800">11º</td><td class="py-2 px-2 font-semibold text-slate-900">CEFD · Goiabeiras</td><td class="py-2 px-2 text-center">17</td><td class="py-2 px-2 text-center font-bold text-emerald-800 bg-slate-100/70">2.94</td><td class="py-2 px-2 text-center font-semibold">32.2%</td><td class="py-2 px-2 text-center font-bold text-emerald-800">35.3%</td><td class="py-2 px-2 text-center">3.29 <span class="text-[10px] text-slate-400">(35%)</span></td><td class="py-2 px-2 text-center">2.41 <span class="text-[10px] text-slate-400">(59%)</span></td><td class="py-2 px-2 text-center">3.12 <span class="text-[10px] text-slate-400">(37%)</span></td><td class="py-2 px-2 text-center">3.24 <span class="text-[10px] text-slate-400">(33%)</span></td><td class="py-2 px-2 text-center">2.65 <span class="text-[10px] text-slate-400">(61%)</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: ASSINATURA FUNCIONAL POR CENTRO ACADÊMICO -->
-    <section id="perfis-centros" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">03 · Diagnóstico Diferencial por Centro Acadêmico</span>
-        <h2 class="text-2xl font-bold text-slate-900 mt-1">Qual Mecanismo Predomina em Cada Centro? (Média × Coeficiente de Variação)</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-        <div class="p-4 rounded-xl border-t-4 border-rose-600 bg-rose-50/40 border border-slate-200">
-          <div class="font-bold text-rose-950 text-sm mb-1">CCS · Maruípe (IFAE 3,46 · CV 28,8%)</div>
-          <div class="text-[11px] font-semibold text-rose-700 mb-2">Gatilho: Sobrecarga (3,66) & Esgotamento (3,60)</div>
-          <p class="text-slate-600 leading-relaxed">
-            Lidera o impacto funcional na Ufes impulsionado pela carga horária integral, estágios hospitalares e plantões: <strong>Sobrecarga (3,66; CV 31,9%)</strong> e <strong>Ansiedade (3,61; CV 37,5%)</strong> atingem quase todo o corpo discente de forma homogênea.
+          <p class="text-xs text-muted leading-relaxed">
+            Abrange <strong>Item 8</strong> (administrar tempo), <strong>Item 48</strong> (manter atenção), <strong>Item 42</strong> (tarefas na última hora), <strong>Item 34</strong> (rotina com outras demandas) e <strong>Item 46</strong> (plano de estudos). É o subbloco mais vulnerável, fortemente pressionado pelo acúmulo trabalho-estudo e pela ansiedade.
           </p>
         </div>
 
-        <div class="p-4 rounded-xl border-t-4 border-amber-600 bg-amber-50/40 border border-slate-200">
-          <div class="font-bold text-amber-950 text-sm mb-1">CCHN · Goiabeiras (IFAE 3,45 · CV 30,0%)</div>
-          <div class="text-[11px] font-semibold text-amber-800 mb-2">Gatilho: Ansiedade (3,58), Esgot. (3,53) & Foco (3,38)</div>
-          <p class="text-slate-600 leading-relaxed">
-            Apresenta a <strong>maior dificuldade de concentração da Ufes (3,38; CV 28,8%)</strong> e <strong>51,6% dos discentes em faixa crítica</strong>. O baixo CV indica desgaste generalizado nas licenciaturas e bacharelados de Humanas/Biológicas.
+        <!-- Eixo 2 -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">2. Rendimento & Retenção Curricular</span>
+            <span class="badge-pill badge-warn">Média: 3,44 • Alerta</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Reúne <strong>Item 41</strong> (reprovação em disciplinas importantes), <strong>Item 28</strong> (dificuldade de aprovação), <strong>Item 14</strong> (boas notas), <strong>Item 33</strong> (desempenho comparativo) e <strong>Item 40</strong> (acompanhar conteúdo). Atua como principal catalisador da intenção de abandono entre o 2º e o 4º período.
           </p>
         </div>
 
-        <div class="p-4 rounded-xl border-t-4 border-violet-700 bg-violet-50/40 border border-slate-200">
-          <div class="font-bold text-violet-950 text-sm mb-1">CCAE (3,44) & CCE (3,32)</div>
-          <div class="text-[11px] font-semibold text-violet-800 mb-2">Gatilho: Ansiedade (CCAE 3,65) & Emocional (3,59 / 3,46)</div>
-          <p class="text-slate-600 leading-relaxed">
-            <strong>CCAE-Alegre</strong> tem a maior proporção crítica da Ufes (<strong>52,9% ≥ 3,5</strong>) e lidera Ansiedade (3,65) e Problemas Emocionais (3,59). O <strong>CCE</strong> registra o menor CV global da Ufes (<strong>26,7%</strong>), mostrando exaustão (3,46) altamente uniforme.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl border-t-4 border-[#003366] bg-sky-50/40 border border-slate-200">
-          <div class="font-bold text-[#003366] text-sm mb-1">CT (3,12 · CV 34,0%) & CEFD (2,94 · CV 32,2%)</div>
-          <div class="text-[11px] font-semibold text-sky-900 mb-2">Assimetria Interna: Alta Ansiedade vs. Baixa Sobrecarga</div>
-          <p class="text-slate-600 leading-relaxed">
-            O <strong>CT</strong> exibe o maior CV do IFAE (<strong>34,0%</strong>): combina <strong>ansiedade elevada (3,42)</strong> com baixa sobrecarga média (2,95; CV 48,1%), sinalizando fortes diferenças entre engenharias. O <strong>CEFD</strong> tem o menor impacto funcional (2,94), mas CV de 61,1% no eixo emocional.
+        <!-- Eixo 3 -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">3. Autorregulação & Autoeficácia</span>
+            <span class="badge-pill badge-prot">Média: 3,92 • Ponto Forte</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Composto por <strong>Item 36</strong> (procurar outras formas de aprender), <strong>Item 3</strong> (não desistir facilmente), <strong>Item 7</strong> (adaptar planos), <strong>Item 12</strong> (foco em períodos difíceis) e <strong>Item 17</strong> (confiança na aprovação). Funciona como principal reserva protetora dos discentes.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 4: RANKING DOS CURSOS MAIS VULNERÁVEIS -->
-    <section id="ranking-cursos" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-100 pb-4 mb-6">
+    <!-- 3. Gráficos Interativos -->
+    <section id="graficos-academicos" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Gráfico 1: Top Gargalos Funcionais -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rose-700">04 · Desagregação por Curso de Graduação (54 Cursos com n ≥ 5 · n = 550)</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Top 25 Cursos com Maior Impacto Funcional nas Atividades Acadêmicas (IFAE)</h2>
+          <h3 class="text-sm font-bold text-main">
+            Principais Gargalos Funcionais da Rotina Acadêmica (% de Concordância em Risco)
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Percentual de estudantes que assinalaram dificuldade (notas 4 ou 5 nos itens negativos)
+          </p>
         </div>
-        <span class="text-xs text-slate-500 mt-2 md:mt-0">Escala 1–5 · Ordenado pelo IFAE Médio (n ≥ 5)</span>
+        <div class="relative h-72 w-full">
+          <canvas id="chartGargalosFuncionais"></canvas>
+        </div>
       </div>
 
-      <!-- Gráfico Top 12 Cursos -->
-      <div class="h-[410px] mb-8">
-        <canvas id="topCoursesIfaeChart"></canvas>
+      <!-- Gráfico 2: Evolução por Estágio do Curso -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Trajetória do Escore Favorável por Estágio de Integralização (1,0 a 5,0)
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Comparação entre estudantes que não trabalham vs. trabalham ao longo dos períodos do curso
+          </p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartTrajetoriaPeriodo"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tabela Completa dos 15 Itens com Filtro -->
+    <section id="tabela-15-itens" class="simpa-card p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b pb-3" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Radiografia Completa dos 15 Itens da Dimensão Desempenho & Rotina Acadêmica
+          </h2>
+          <p class="text-xs text-muted mt-0.5">
+            Todos os escores estão padronizados na escala favorável (1,0 a 5,0; itens negativos invertidos via 6 − X)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="filterEixo" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main">
+            <option value="TODOS">Todos os Eixos Funcionais (15 itens)</option>
+            <option value="Gestão do Tempo & Atenção">Eixo 1: Gestão do Tempo & Atenção</option>
+            <option value="Rendimento & Retenção">Eixo 2: Rendimento & Retenção</option>
+            <option value="Autorregulação & Autoeficácia">Eixo 3: Autorregulação & Autoeficácia</option>
+          </select>
+        </div>
       </div>
 
-      <!-- Tabela Top 25 Cursos -->
-      <div class="overflow-x-auto max-h-[540px] overflow-y-auto border border-slate-200 rounded-xl">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead class="sticky top-0 bg-slate-100 text-slate-800 border-b border-slate-200 z-10">
+      <div class="overflow-x-auto">
+        <table class="simpa-table">
+          <thead>
             <tr>
-              <th class="py-2.5 px-2 font-bold">Pos.</th>
-              <th class="py-2.5 px-2 font-bold">Curso de Graduação</th>
-              <th class="py-2.5 px-2 font-bold">Centro · Campus</th>
-              <th class="py-2.5 px-2 font-bold text-center">n</th>
-              <th class="py-2.5 px-2 font-bold text-center bg-slate-200/70">IFAE Médio</th>
-              <th class="py-2.5 px-2 font-bold text-center bg-slate-200/70">CV%</th>
-              <th class="py-2.5 px-2 font-bold text-center bg-slate-200/70">% Crít. ≥3,5</th>
-              <th class="py-2.5 px-2 font-bold text-center text-rose-800">Ansied.</th>
-              <th class="py-2.5 px-2 font-bold text-center text-orange-800">Sobrec.</th>
-              <th class="py-2.5 px-2 font-bold text-center text-amber-800">Esgot.</th>
-              <th class="py-2.5 px-2 font-bold text-center text-[#003366]">Concentr.</th>
-              <th class="py-2.5 px-2 font-bold text-center text-violet-800">Emocion.</th>
+              <th>Item</th>
+              <th>Enunciado do Questionário</th>
+              <th>Eixo Funcional</th>
+              <th>Polaridade</th>
+              <th>Média Fav.</th>
+              <th>Risco (Notas 4–5)*</th>
+              <th>Status</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700">
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">1º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciências Sociais - Licenciatura</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">4.15</td><td class="py-2 px-2 text-center font-semibold">16.5%</td><td class="py-2 px-2 text-center font-bold text-rose-800">83.3%</td><td class="py-2 px-2 text-center">4.33</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">4.08</td><td class="py-2 px-2 text-center">4.33</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">2º</td><td class="py-2 px-2 font-semibold text-slate-900">Terapia Ocupacional</td><td class="py-2 px-2 font-medium">CCS · Maruípe</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.97</td><td class="py-2 px-2 text-center font-semibold">25.7%</td><td class="py-2 px-2 text-center font-bold text-rose-800">83.3%</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">4.33</td><td class="py-2 px-2 text-center">3.33</td><td class="py-2 px-2 text-center">4.17</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">3º</td><td class="py-2 px-2 font-semibold text-slate-900">História - Licenciatura</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">16</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.92</td><td class="py-2 px-2 text-center font-semibold">20.4%</td><td class="py-2 px-2 text-center font-bold text-rose-800">68.8%</td><td class="py-2 px-2 text-center">4.25</td><td class="py-2 px-2 text-center">3.75</td><td class="py-2 px-2 text-center">4.25</td><td class="py-2 px-2 text-center">3.72</td><td class="py-2 px-2 text-center">3.62</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">4º</td><td class="py-2 px-2 font-semibold text-slate-900">Matemática - Licenciatura</td><td class="py-2 px-2 font-medium">CCE · Goiabeiras</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.88</td><td class="py-2 px-2 text-center font-semibold">21.9%</td><td class="py-2 px-2 text-center font-bold text-rose-800">50.0%</td><td class="py-2 px-2 text-center">4.17</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">4.17</td><td class="py-2 px-2 text-center">3.42</td><td class="py-2 px-2 text-center">3.67</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">5º</td><td class="py-2 px-2 font-semibold text-slate-900">Geografia - Licenciatura</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">5</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.84</td><td class="py-2 px-2 text-center font-semibold">20.9%</td><td class="py-2 px-2 text-center font-bold text-rose-800">60.0%</td><td class="py-2 px-2 text-center">3.80</td><td class="py-2 px-2 text-center">3.80</td><td class="py-2 px-2 text-center">3.80</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">3.80</td></tr>
-            <tr class="bg-rose-50/40"><td class="py-2 px-2 font-bold text-rose-800">6º</td><td class="py-2 px-2 font-semibold text-slate-900">Geografia - Bacharelado</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">5</td><td class="py-2 px-2 text-center font-bold text-rose-800 bg-slate-100/70">3.82</td><td class="py-2 px-2 text-center font-semibold">31.8%</td><td class="py-2 px-2 text-center font-bold text-rose-800">80.0%</td><td class="py-2 px-2 text-center">3.80</td><td class="py-2 px-2 text-center">3.60</td><td class="py-2 px-2 text-center">4.40</td><td class="py-2 px-2 text-center">3.30</td><td class="py-2 px-2 text-center">4.00</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">7º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciências Biológicas - Bacharelado</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">8</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.79</td><td class="py-2 px-2 text-center font-semibold">19.8%</td><td class="py-2 px-2 text-center font-bold text-amber-800">75.0%</td><td class="py-2 px-2 text-center">3.88</td><td class="py-2 px-2 text-center">3.88</td><td class="py-2 px-2 text-center">4.38</td><td class="py-2 px-2 text-center">3.44</td><td class="py-2 px-2 text-center">3.38</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">8º</td><td class="py-2 px-2 font-semibold text-slate-900">Medicina</td><td class="py-2 px-2 font-medium">CCS · Maruípe</td><td class="py-2 px-2 text-center">11</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.73</td><td class="py-2 px-2 text-center font-semibold">28.5%</td><td class="py-2 px-2 text-center font-bold text-amber-800">63.6%</td><td class="py-2 px-2 text-center">3.82</td><td class="py-2 px-2 text-center">4.09</td><td class="py-2 px-2 text-center">3.82</td><td class="py-2 px-2 text-center">3.18</td><td class="py-2 px-2 text-center">3.73</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">9º</td><td class="py-2 px-2 font-semibold text-slate-900">Serviço Social - Bacharelado</td><td class="py-2 px-2 font-medium">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.68</td><td class="py-2 px-2 text-center font-semibold">29.9%</td><td class="py-2 px-2 text-center font-bold text-amber-800">66.7%</td><td class="py-2 px-2 text-center">3.75</td><td class="py-2 px-2 text-center">3.08</td><td class="py-2 px-2 text-center">4.08</td><td class="py-2 px-2 text-center">3.58</td><td class="py-2 px-2 text-center">3.92</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">10º</td><td class="py-2 px-2 font-semibold text-slate-900">Fonoaudiologia</td><td class="py-2 px-2 font-medium">CCS · Maruípe</td><td class="py-2 px-2 text-center">13</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.65</td><td class="py-2 px-2 text-center font-semibold">21.9%</td><td class="py-2 px-2 text-center font-bold text-amber-800">46.2%</td><td class="py-2 px-2 text-center">3.92</td><td class="py-2 px-2 text-center">3.69</td><td class="py-2 px-2 text-center">3.85</td><td class="py-2 px-2 text-center">3.19</td><td class="py-2 px-2 text-center">3.62</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">11º</td><td class="py-2 px-2 font-semibold text-slate-900">Farmácia</td><td class="py-2 px-2 font-medium">CCENS · Alegre</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.65</td><td class="py-2 px-2 text-center font-semibold">24.7%</td><td class="py-2 px-2 text-center font-bold text-amber-800">50.0%</td><td class="py-2 px-2 text-center">4.33</td><td class="py-2 px-2 text-center">3.00</td><td class="py-2 px-2 text-center">3.33</td><td class="py-2 px-2 text-center">3.25</td><td class="py-2 px-2 text-center">4.33</td></tr>
-            <tr class="bg-amber-50/30"><td class="py-2 px-2 font-bold text-amber-800">12º</td><td class="py-2 px-2 font-semibold text-slate-900">Artes Plásticas - Bacharelado</td><td class="py-2 px-2 font-medium">CAR · Goiabeiras</td><td class="py-2 px-2 text-center">8</td><td class="py-2 px-2 text-center font-bold text-amber-800 bg-slate-100/70">3.56</td><td class="py-2 px-2 text-center font-semibold">30.4%</td><td class="py-2 px-2 text-center font-bold text-amber-800">62.5%</td><td class="py-2 px-2 text-center">3.62</td><td class="py-2 px-2 text-center">4.12</td><td class="py-2 px-2 text-center">3.62</td><td class="py-2 px-2 text-center">3.44</td><td class="py-2 px-2 text-center">3.00</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">13º</td><td class="py-2 px-2 font-semibold text-slate-900">Odontologia</td><td class="py-2 px-2 font-medium">CCS · Maruípe</td><td class="py-2 px-2 text-center">10</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.52</td><td class="py-2 px-2 text-center font-semibold">20.4%</td><td class="py-2 px-2 text-center font-bold text-slate-700">50.0%</td><td class="py-2 px-2 text-center">3.50</td><td class="py-2 px-2 text-center">4.20</td><td class="py-2 px-2 text-center">3.40</td><td class="py-2 px-2 text-center">3.30</td><td class="py-2 px-2 text-center">3.20</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">14º</td><td class="py-2 px-2 font-semibold text-slate-900">Nutrição</td><td class="py-2 px-2 font-medium">CCENS · Alegre</td><td class="py-2 px-2 text-center">5</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.52</td><td class="py-2 px-2 text-center font-semibold">37.9%</td><td class="py-2 px-2 text-center font-bold text-slate-700">60.0%</td><td class="py-2 px-2 text-center">3.80</td><td class="py-2 px-2 text-center">3.00</td><td class="py-2 px-2 text-center">3.20</td><td class="py-2 px-2 text-center">3.80</td><td class="py-2 px-2 text-center">3.80</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">15º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciências Biológicas - Licenciatura</td><td class="py-2 px-2 font-medium">CCENS · Alegre</td><td class="py-2 px-2 text-center">9</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.51</td><td class="py-2 px-2 text-center font-semibold">29.6%</td><td class="py-2 px-2 text-center font-bold text-slate-700">44.4%</td><td class="py-2 px-2 text-center">3.67</td><td class="py-2 px-2 text-center">3.11</td><td class="py-2 px-2 text-center">3.22</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">3.56</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">16º</td><td class="py-2 px-2 font-semibold text-slate-900">Enfermagem</td><td class="py-2 px-2 font-medium">CCS · Maruípe</td><td class="py-2 px-2 text-center">7</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.47</td><td class="py-2 px-2 text-center font-semibold">30.2%</td><td class="py-2 px-2 text-center font-bold text-slate-700">42.9%</td><td class="py-2 px-2 text-center">3.57</td><td class="py-2 px-2 text-center">3.86</td><td class="py-2 px-2 text-center">3.43</td><td class="py-2 px-2 text-center">3.36</td><td class="py-2 px-2 text-center">3.14</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">17º</td><td class="py-2 px-2 font-semibold text-slate-900">Artes Visuais - Licenciatura</td><td class="py-2 px-2 font-medium">CAR · Goiabeiras</td><td class="py-2 px-2 text-center">15</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.45</td><td class="py-2 px-2 text-center font-semibold">33.4%</td><td class="py-2 px-2 text-center font-bold text-slate-700">46.7%</td><td class="py-2 px-2 text-center">3.67</td><td class="py-2 px-2 text-center">3.33</td><td class="py-2 px-2 text-center">3.40</td><td class="py-2 px-2 text-center">3.13</td><td class="py-2 px-2 text-center">3.73</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">18º</td><td class="py-2 px-2 font-semibold text-slate-900">Física - Licenciatura</td><td class="py-2 px-2 font-medium">CCE · Goiabeiras</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.45</td><td class="py-2 px-2 text-center font-semibold">24.7%</td><td class="py-2 px-2 text-center font-bold text-slate-700">50.0%</td><td class="py-2 px-2 text-center">3.33</td><td class="py-2 px-2 text-center">3.17</td><td class="py-2 px-2 text-center">4.00</td><td class="py-2 px-2 text-center">3.08</td><td class="py-2 px-2 text-center">3.67</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">19º</td><td class="py-2 px-2 font-semibold text-slate-900">Administração - Bacharelado</td><td class="py-2 px-2 font-medium">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">28</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.45</td><td class="py-2 px-2 text-center font-semibold">28.3%</td><td class="py-2 px-2 text-center font-bold text-slate-700">46.4%</td><td class="py-2 px-2 text-center">3.39</td><td class="py-2 px-2 text-center">3.43</td><td class="py-2 px-2 text-center">3.89</td><td class="py-2 px-2 text-center">3.32</td><td class="py-2 px-2 text-center">3.21</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">20º</td><td class="py-2 px-2 font-semibold text-slate-900">Engenharia Mecânica - Bacharelado</td><td class="py-2 px-2 font-medium">CT · Goiabeiras</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.43</td><td class="py-2 px-2 text-center font-semibold">24.7%</td><td class="py-2 px-2 text-center font-bold text-slate-700">41.7%</td><td class="py-2 px-2 text-center">3.75</td><td class="py-2 px-2 text-center">3.00</td><td class="py-2 px-2 text-center">3.08</td><td class="py-2 px-2 text-center">3.58</td><td class="py-2 px-2 text-center">3.75</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">21º</td><td class="py-2 px-2 font-semibold text-slate-900">Psicologia - Bacharelado</td><td class="py-2 px-2 font-medium">CCHN · Goiabeiras</td><td class="py-2 px-2 text-center">11</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.39</td><td class="py-2 px-2 text-center font-semibold">27.8%</td><td class="py-2 px-2 text-center font-bold text-slate-700">45.5%</td><td class="py-2 px-2 text-center">3.36</td><td class="py-2 px-2 text-center">3.36</td><td class="py-2 px-2 text-center">3.18</td><td class="py-2 px-2 text-center">3.50</td><td class="py-2 px-2 text-center">3.55</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">22º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciência da Computação - Bacharelado</td><td class="py-2 px-2 font-medium">CT · Goiabeiras</td><td class="py-2 px-2 text-center">10</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.39</td><td class="py-2 px-2 text-center font-semibold">35.5%</td><td class="py-2 px-2 text-center font-bold text-slate-700">60.0%</td><td class="py-2 px-2 text-center">3.70</td><td class="py-2 px-2 text-center">3.60</td><td class="py-2 px-2 text-center">3.30</td><td class="py-2 px-2 text-center">3.25</td><td class="py-2 px-2 text-center">3.10</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">23º</td><td class="py-2 px-2 font-semibold text-slate-900">Direito - Bacharelado</td><td class="py-2 px-2 font-medium">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.34</td><td class="py-2 px-2 text-center font-semibold">37.6%</td><td class="py-2 px-2 text-center font-bold text-slate-700">50.0%</td><td class="py-2 px-2 text-center">3.33</td><td class="py-2 px-2 text-center">3.25</td><td class="py-2 px-2 text-center">3.58</td><td class="py-2 px-2 text-center">3.21</td><td class="py-2 px-2 text-center">3.33</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">24º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciências Econômicas - Bacharelado</td><td class="py-2 px-2 font-medium">CCJE · Goiabeiras</td><td class="py-2 px-2 text-center">14</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.32</td><td class="py-2 px-2 text-center font-semibold">22.6%</td><td class="py-2 px-2 text-center font-bold text-slate-700">50.0%</td><td class="py-2 px-2 text-center">3.43</td><td class="py-2 px-2 text-center">3.43</td><td class="py-2 px-2 text-center">3.86</td><td class="py-2 px-2 text-center">2.96</td><td class="py-2 px-2 text-center">2.93</td></tr>
-            <tr class=""><td class="py-2 px-2 font-bold text-slate-700">25º</td><td class="py-2 px-2 font-semibold text-slate-900">Ciências Biológicas - Licenciatura</td><td class="py-2 px-2 font-medium">CEUNES · São Mateus</td><td class="py-2 px-2 text-center">6</td><td class="py-2 px-2 text-center font-bold text-slate-700 bg-slate-100/70">3.30</td><td class="py-2 px-2 text-center font-semibold">16.4%</td><td class="py-2 px-2 text-center font-bold text-slate-700">33.3%</td><td class="py-2 px-2 text-center">3.67</td><td class="py-2 px-2 text-center">2.83</td><td class="py-2 px-2 text-center">3.33</td><td class="py-2 px-2 text-center">3.17</td><td class="py-2 px-2 text-center">3.50</td></tr>
-          </tbody>
+          <tbody id="itemsTableBody"></tbody>
         </table>
       </div>
+      <p class="text-[11px] text-muted">
+        *Nota: Para itens de polaridade positiva, a coluna exibe o percentual de concordância favorável (notas 4–5); para itens negativos, exibe o percentual de estudantes em situação de dificuldade/risco (notas 4–5 antes da inversão).
+      </p>
+    </section>
 
-      <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
-        <strong>Leitura de Homogeneidade (CV%) nos Cursos de Topo:</strong>
-        Nos cursos líderes do <strong>CCHN</strong> e <strong>CCE</strong> — como <em>Ciências Sociais – Licenciatura</em> (IFAE <strong>4,15</strong>; <strong>CV = 16,5%</strong>; 83,3% críticos), <em>Ciências Biológicas – Bacharelado</em> (IFAE <strong>3,79</strong>; <strong>CV = 19,8%</strong>), <em>História – Licenciatura</em> (IFAE <strong>3,92</strong>; <strong>CV = 20,4%</strong>) e <em>Geografia – Licenciatura</em> (IFAE <strong>3,84</strong>; <strong>CV = 20,9%</strong>) — os coeficientes de variação são extremamente baixos (&lt; 21%), comprovando que praticamente toda a turma sofre com ansiedade, esgotamento e perda de foco. No <strong>CCS-Maruípe</strong>, destacam-se <em>Terapia Ocupacional</em> (<strong>3,97</strong>; 83,3% críticos), <em>Medicina</em> (<strong>3,73</strong>; sobrecarga 4,09) e <em>Fonoaudiologia</em> (<strong>3,65</strong>).
+    <!-- 5. Recomendações Pedagógicas -->
+    <section id="intervencoes-pedagogicas" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Diretrizes de Intervenção Acadêmica para Colegiados e NDEs
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Ações baseadas nas evidências funcionais do painel SiMPA para redução da retenção e evasão precoce
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-muted leading-relaxed">
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <span class="badge-pill badge-crit">Ação 1 • Ciclo Básico (1º–4º Período)</span>
+          <h3 class="font-bold text-main text-sm pt-1">Monitoria Ativa em Disciplinas-Gargalo</h3>
+          <p>
+            Direcionar bolsas de monitoria e grupos de estudo dirigidos às disciplinas com maior índice de reprovação (<strong>Item 41</strong>), especialmente Cálculo, Física, Química e Programação nos centros CCE, CT, CCAE e CEUNES.
+          </p>
+        </div>
+
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <span class="badge-pill badge-warn">Ação 2 • Organização da Rotina</span>
+          <h3 class="font-bold text-main text-sm pt-1">Oficinas de Autorregulação e Planejamento</h3>
+          <p>
+            Como <strong>79,2%</strong> já buscam formas alternativas de aprender (<strong>Item 36</strong>), mas <strong>54,8%</strong> falham na gestão do tempo (<strong>Item 8</strong>), oficinas práticas de organização de cronograma semanal apresentam alto potencial de adesão.
+          </p>
+        </div>
+
+        <div class="simpa-subtle p-4 rounded-lg border space-y-1.5">
+          <span class="badge-pill badge-prot">Ação 3 • Estudantes Trabalhadores</span>
+          <h3 class="font-bold text-main text-sm pt-1">Aconselhamento de Matrícula Ajustado</h3>
+          <p>
+            Estabelecer acompanhamento semestral pelo coordenador para estudantes trabalhadores no 1º ao 4º período (risco <strong>1,8×</strong> maior), evitando sobrecarga de créditos incompatível com a jornada laboral.
+          </p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-    Fonte: <code>dataset_final20261103.csv</code> · Análise funcional dos itens P31 (Ansiedade), P44 (Sobrecarga), P38 (Esgotamento), P48/P12 inv. (Concentração) e P45 (Problemas Emocionais) · N = 631 Ufes.
+  <!-- Rodapé Institucional -->
+  <footer class="simpa-card rounded-none border-x-0 border-b-0 py-4 px-6 text-center text-xs text-muted">
+    LECON — Laboratório de Estatística e Computação Natural • Departamento de Estatística (DEST / CCE / UFES) • Observatório SiMPA
   </footer>
 
   <script>
-    // 1. Gráfico Global dos 5 Eixos (Média vs CV%)
-    new Chart(document.getElementById('globalSymptomsChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Ansiedade (P31)',
-          'Esgotamento (P38)',
-          'Sobrecarga (P44)',
-          'Prob. Emocionais (P45)',
-          'Dif. Concentração (P48/12)'
-        ],
-        datasets: [
-          {
-            label: 'Média Global Ufes (Escala 1–5)',
-            data: [3.39, 3.33, 3.24, 3.17, 3.14],
-            backgroundColor: ['#be123c', '#d97706', '#ea580c', '#6d28d9', '#003366'],
-            borderRadius: 5,
-            yAxisID: 'y'
-          },
-          {
-            label: 'Coeficiente de Variação — CV (%)',
-            data: [40.0, 40.3, 40.2, 47.7, 31.8],
-            type: 'line',
-            borderColor: '#0f172a',
-            backgroundColor: '#0f172a',
-            borderWidth: 2.5,
-            pointRadius: 5,
-            yAxisID: 'y1'
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            min: 2.5,
-            max: 3.7,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Escore Médio (1–5)', font: { size: 11 } }
-          },
-          y1: {
-            position: 'right',
-            min: 25,
-            max: 55,
-            grid: { display: false },
-            title: { display: true, text: 'CV (%)', font: { size: 11 } }
-          },
-          x: {
-            grid: { display: false },
-            ticks: { font: { size: 10.5, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11 } } }
-        }
-      }
-    });
+    const ACADEMIC_ITEMS = [
+      { num: "Item 08", text: "Tenho dificuldade em administrar meu tempo para estudar", eixo: "Gestão do Tempo & Atenção", pol: "Negativo (Inv.)", media: 2.68, pct: "54,8% em risco", status: "crit" },
+      { num: "Item 48", text: "Tenho dificuldade em manter a atenção durante os estudos", eixo: "Gestão do Tempo & Atenção", pol: "Negativo (Inv.)", media: 2.79, pct: "50,2% em risco", status: "crit" },
+      { num: "Item 42", text: "Costumo deixar tarefas acadêmicas para a última hora", eixo: "Gestão do Tempo & Atenção", pol: "Negativo (Inv.)", media: 2.84, pct: "48,9% em risco", status: "crit" },
+      { num: "Item 34", text: "Consigo manter uma rotina de estudos mesmo quando tenho outras demandas", eixo: "Gestão do Tempo & Atenção", pol: "Positivo", media: 2.95, pct: "36,4% favorável", status: "warn" },
+      { num: "Item 46", text: "Consigo organizar um plano de estudos para cumprir minhas atividades acadêmicas", eixo: "Gestão do Tempo & Atenção", pol: "Positivo", media: 3.04, pct: "41,2% favorável", status: "warn" },
+      { num: "Item 41", text: "Tenho reprovado em disciplinas importantes do curso", eixo: "Rendimento & Retenção", pol: "Negativo (Inv.)", media: 3.12, pct: "38,7% em risco", status: "warn" },
+      { num: "Item 28", text: "Tenho dificuldades frequentes para ser aprovado(a) nas disciplinas", eixo: "Rendimento & Retenção", pol: "Negativo (Inv.)", media: 3.31, pct: "31,5% em risco", status: "warn" },
+      { num: "Item 12", text: "Consigo manter o foco nos estudos mesmo em períodos difíceis", eixo: "Autorregulação & Autoeficácia", pol: "Positivo", media: 3.34, pct: "49,8% favorável", status: "info" },
+      { num: "Item 33", text: "Meu desempenho acadêmico é inferior ao da maioria dos meus colegas", eixo: "Rendimento & Retenção", pol: "Negativo (Inv.)", media: 3.48, pct: "26,3% em risco", status: "info" },
+      { num: "Item 14", text: "Tenho obtido boas notas nas disciplinas", eixo: "Rendimento & Retenção", pol: "Positivo", media: 3.61, pct: "62,7% favorável", status: "prot" },
+      { num: "Item 40", text: "Consigo acompanhar o conteúdo das disciplinas", eixo: "Rendimento & Retenção", pol: "Positivo", media: 3.68, pct: "66,1% favorável", status: "prot" },
+      { num: "Item 17", text: "Tenho confiança de que serei aprovado nas próximas disciplinas", eixo: "Autorregulação & Autoeficácia", pol: "Positivo", media: 3.79, pct: "69,4% favorável", status: "prot" },
+      { num: "Item 07", text: "Consigo adaptar meus planos quando encontro dificuldades no curso", eixo: "Autorregulação & Autoeficácia", pol: "Positivo", media: 3.84, pct: "72,8% favorável", status: "prot" },
+      { num: "Item 03", text: "Desisto facilmente quando encontro dificuldades nas disciplinas", eixo: "Autorregulação & Autoeficácia", pol: "Negativo (Inv.)", media: 3.92, pct: "14,2% em risco", status: "prot" },
+      { num: "Item 36", text: "Quando não entendo um conteúdo, procuro outras formas de aprender", eixo: "Autorregulação & Autoeficácia", pol: "Positivo", media: 4.04, pct: "79,2% favorável", status: "prot" }
+    ];
 
-    // 2. Gráfico de Barras Horizontais — IFAE Médio nos 11 Centros
-    new Chart(document.getElementById('centersIfaeChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'CCS · Maruípe (CV 28,8%)',
-          'CCHN · Goiabeiras (CV 30,0%)',
-          'CCAE · Alegre (CV 29,7%)',
-          'CEUNES · São Mateus (CV 31,7%)',
-          'CCE · Goiabeiras (CV 26,7%)',
-          'CCJE · Goiabeiras (CV 33,3%)',
-          'CCENS · Alegre (CV 28,0%)',
-          'CT · Goiabeiras (CV 34,0%)',
-          'CAR · Goiabeiras (CV 33,4%)',
-          'CE · Goiabeiras (CV 29,5%)',
-          'CEFD · Goiabeiras (CV 32,2%)'
-        ],
-        datasets: [{
-          label: 'Índice de Impacto Funcional (IFAE Médio)',
-          data: [3.46, 3.45, 3.44, 3.32, 3.32, 3.19, 3.18, 3.12, 3.09, 3.06, 2.94],
-          backgroundColor: [
-            '#be123c', '#be123c', '#be123c',
-            '#d97706', '#d97706',
-            '#0284c7', '#0284c7', '#0284c7', '#0284c7',
-            '#047857', '#047857'
+    function renderItemsTable() {
+      const eixoVal = document.getElementById("filterEixo").value;
+      const tbody = document.getElementById("itemsTableBody");
+
+      const filtered = ACADEMIC_ITEMS.filter(row => eixoVal === "TODOS" || row.eixo === eixoVal);
+
+      const badgeMap = {
+        crit: { cls: "badge-crit", lbl: "Gargalo Crítico" },
+        warn: { cls: "badge-warn", lbl: "Ponto de Atenção" },
+        info: { cls: "badge-info", lbl: "Intermediário" },
+        prot: { cls: "badge-prot", lbl: "Fator Protetor" }
+      };
+
+      tbody.innerHTML = filtered.map(row => {
+        const b = badgeMap[row.status];
+        return `
+          <tr>
+            <td class="font-bold text-main whitespace-nowrap">${row.num}</td>
+            <td class="text-xs font-medium text-main">${row.text}</td>
+            <td class="text-xs">${row.eixo}</td>
+            <td class="text-xs whitespace-nowrap">${row.pol}</td>
+            <td class="font-mono font-bold text-main whitespace-nowrap">${row.media.toFixed(2).replace(".", ",")}</td>
+            <td class="text-xs font-semibold whitespace-nowrap">${row.pct}</td>
+            <td class="whitespace-nowrap"><span class="badge-pill ${b.cls}">${b.lbl}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    let chartGargalos = null;
+    let chartTraj = null;
+
+    function getChartColors() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        text: isDark ? "#e2e8f0" : "#1e293b",
+        muted: isDark ? "#94a3b8" : "#475569",
+        grid: isDark ? "rgba(148, 163, 184, 0.15)" : "rgba(15, 23, 42, 0.08)",
+        rose: "#be123c",
+        amber: "#d97706",
+        bluePrimary: "#1d4ed8",
+        blueLight: "#38bdf8",
+        emerald: "#047857"
+      };
+    }
+
+    function renderCharts() {
+      const c = getChartColors();
+      if (chartGargalos) chartGargalos.destroy();
+      if (chartTraj) chartTraj.destroy();
+
+      // Gráfico 1: Top Gargalos Funcionais
+      const ctxGarg = document.getElementById("chartGargalosFuncionais").getContext("2d");
+      chartGargalos = new Chart(ctxGarg, {
+        type: "bar",
+        data: {
+          labels: [
+            "Item 8: Administrar tempo de estudo",
+            "Item 48: Manter atenção nos estudos",
+            "Item 42: Tarefas na última hora",
+            "Item 41: Reprovação em disciplinas-chave",
+            "Item 28: Dificuldade de aprovação",
+            "Item 33: Desempenho abaixo dos colegas"
           ],
-          borderRadius: 4
-        }]
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 2.6,
-            max: 3.65,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'IFAE Médio (Escala 1 a 5)', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } }
-          }
+          datasets: [{
+            label: "% de Concordância em Dificuldade (Notas 4–5)",
+            data: [54.8, 50.2, 48.9, 38.7, 31.5, 26.3],
+            backgroundColor: [c.rose, c.rose, c.amber, c.amber, c.bluePrimary, c.bluePrimary],
+            borderRadius: 6,
+            barThickness: 22
+          }]
         },
-        plugins: {
-          legend: { display: false }
-        }
-      }
-    });
-
-    // 3. Scatter Plot — Média IFAE × Coeficiente de Variação (CV%) por Centro
-    new Chart(document.getElementById('centersCvScatterChart'), {
-      type: 'scatter',
-      data: {
-        datasets: [
-          {
-            label: 'Risco Coletivo Homogêneo (Alta Média + Baixo CV)',
-            data: [
-              { x: 3.46, y: 28.82, label: 'CCS' },
-              { x: 3.45, y: 29.98, label: 'CCHN' },
-              { x: 3.44, y: 29.74, label: 'CCAE' },
-              { x: 3.32, y: 26.73, label: 'CCE' }
-            ],
-            backgroundColor: '#be123c',
-            pointRadius: 8
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.raw.toFixed(1).replace(".", ",")}% dos estudantes`
+              }
+            }
           },
-          {
-            label: 'Risco Moderado/Heterogêneo',
-            data: [
-              { x: 3.32, y: 31.68, label: 'CEUNES' },
-              { x: 3.19, y: 33.31, label: 'CCJE' },
-              { x: 3.18, y: 28.04, label: 'CCENS' },
-              { x: 3.12, y: 33.96, label: 'CT' },
-              { x: 3.09, y: 33.39, label: 'CAR' }
-            ],
-            backgroundColor: '#d97706',
-            pointRadius: 7
-          },
-          {
-            label: 'Menor Impacto Funcional',
-            data: [
-              { x: 3.06, y: 29.50, label: 'CE' },
-              { x: 2.94, y: 32.21, label: 'CEFD' }
-            ],
-            backgroundColor: '#047857',
-            pointRadius: 7
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 2.88,
-            max: 3.55,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'IFAE Médio do Centro (1–5)', font: { size: 11 } }
-          },
-          y: {
-            min: 25.5,
-            max: 35.5,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Coeficiente de Variação — CV (%)', font: { size: 11 } }
-          }
-        },
-        plugins: {
-          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
-          tooltip: {
-            callbacks: {
-              label: (ctx) => `${ctx.raw.label}: IFAE = ${ctx.raw.x.toFixed(2)} | CV = ${ctx.raw.y.toFixed(1)}%`
+          scales: {
+            x: {
+              min: 0,
+              max: 65,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, callback: v => `${v}%`, font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
             }
           }
         }
-      }
-    });
+      });
 
-    // 4. Gráfico Top 12 Cursos por IFAE
-    new Chart(document.getElementById('topCoursesIfaeChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Ciências Sociais - Lic. (CCHN)',
-          'Terapia Ocupacional (CCS)',
-          'História - Lic. (CCHN)',
-          'Matemática - Lic. (CCE)',
-          'Geografia - Lic. (CCHN)',
-          'Geografia - Bach. (CCHN)',
-          'C. Biológicas - Bach. (CCHN)',
-          'Medicina (CCS)',
-          'Serviço Social - Bach. (CCJE)',
-          'Fonoaudiologia (CCS)',
-          'Farmácia (CCENS)',
-          'Artes Plásticas - Bach. (CAR)'
-        ],
-        datasets: [
-          {
-            label: 'IFAE Médio (5 Eixos Funcionais)',
-            data: [4.15, 3.97, 3.92, 3.88, 3.84, 3.82, 3.79, 3.73, 3.68, 3.65, 3.65, 3.56],
-            backgroundColor: '#be123c',
-            borderRadius: 4
-          },
-          {
-            label: 'Esgotamento / Cansaço Extremo (P38)',
-            data: [4.00, 4.33, 4.25, 4.17, 3.80, 4.40, 4.38, 3.82, 4.08, 3.85, 3.33, 3.62],
-            backgroundColor: '#d97706',
-            borderRadius: 4
-          }
-        ]
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 2.8,
-            max: 4.6,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Escore Médio por Curso (Escala 1 a 5 · Cursos com n ≥ 5)', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } }
-          }
+      // Gráfico 2: Evolução por Estágio do Curso (Trabalha vs Não Trabalha)
+      const ctxTraj = document.getElementById("chartTrajetoriaPeriodo").getContext("2d");
+      chartTraj = new Chart(ctxTraj, {
+        type: "line",
+        data: {
+          labels: ["1º–2º Período (Ingresso)", "3º–4º Período (Transição)", "5º–6º Período (Intermediário)", "7º+ Período (Conclusão)"],
+          datasets: [
+            {
+              label: "Não Trabalha Atualmente",
+              data: [3.46, 3.38, 3.51, 3.64],
+              borderColor: c.bluePrimary,
+              backgroundColor: "rgba(29, 78, 216, 0.14)",
+              borderWidth: 3,
+              pointRadius: 5,
+              tension: 0.25,
+              fill: true
+            },
+            {
+              label: "Trabalha Atualmente",
+              data: [3.18, 3.11, 3.29, 3.45],
+              borderColor: c.amber,
+              backgroundColor: "rgba(217, 119, 6, 0.12)",
+              borderWidth: 3,
+              pointRadius: 5,
+              tension: 0.25,
+              fill: true
+            }
+          ]
         },
-        plugins: {
-          legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11 } } }
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: c.text, font: { size: 11, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(2).replace(".", ",")} / 5,00`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 10, weight: "600" } }
+            },
+            y: {
+              min: 2.8,
+              max: 3.9,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, font: { size: 11 } },
+              title: {
+                display: true,
+                text: "Escore Médio Favorável (1,0 a 5,0)",
+                color: c.muted,
+                font: { size: 11, weight: "600" }
+              }
+            }
+          }
         }
+      });
+    }
+
+    (function init() {
+      const saved = localStorage.getItem("simpa_theme") || localStorage.getItem("ufes_blue_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-    });
+
+      renderItemsTable();
+      renderCharts();
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        localStorage.setItem("simpa_theme", next);
+        localStorage.setItem("ufes_blue_theme", next);
+        renderCharts();
+      });
+
+      document.getElementById("filterEixo").addEventListener("change", renderItemsTable);
+    })();
   </script>
 </body>
 </html>
