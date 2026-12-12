@@ -3,693 +3,861 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Permanência Estudantil na Ufes — Análise Exploratória (N = 631)</title>
+  <title>Fatores Determinantes do Risco de Evasão — SiMPA | UFES</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-    --blue-950: #0a192f;
-    --blue-900: #102a43;
-    --blue-800: #1e3a8a;
-    --blue-700: #1d4ed8;
-    --blue-600: #2563eb;
-    --blue-200: #bfdbfe;
-    --blue-100: #dbeafe;
-    --bg-page: #f1f5f9;
-    --bg-card: #ffffff;
-    --bg-subtle: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --border-color: #cbd5e1;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
-    /* Cores semânticas preservadas para indicadores de risco/proteção */
-    --risk-rose: #be123c;
-    --risk-amber: #d97706;
-    --safe-emerald: #047857;
+      --blue-950: #0a192f;
+      --blue-900: #102a43;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --risk-rose: #be123c;
+      --risk-amber: #d97706;
+      --safe-emerald: #047857;
     }
 
     [data-theme="dark"] {
-    --bg-page: #0b1120;
-    --bg-card: #111827;
-    --bg-subtle: #1e293b;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --border-color: #334155;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
-  }
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page) !important;
-      color: var(--text-primary) !important;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
       scroll-behavior: smooth;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Cabeçalho institucional idêntico ao painel SiMPA */
     header.simpa-header {
-      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%) !important;
-      color: #ffffff !important;
-      border-bottom: 3px solid var(--blue-600) !important;
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--blue-600);
       box-shadow: var(--shadow-md);
     }
 
-    /* Adaptação automática dos cards e tabelas Tailwind para Claro/Escuro */
-    section, footer, nav {
-      background-color: var(--bg-card) !important;
-      border-color: var(--border-color) !important;
+    .simpa-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .simpa-card-accent {
+      border-top: 4px solid var(--blue-600);
+    }
+
+    .simpa-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .text-main {
       color: var(--text-primary);
     }
 
-
-    h1, h2, h3, h4, td.font-semibold, td.font-bold {
-        color: var(--text-primary);
-      }
-
-    .editorial-grid {
-      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
-      background-size: 20px 20px;
+    .text-muted {
+      color: var(--text-secondary);
     }
 
-    header.simpa-header h1,
-      header.simpa-header p {
-        color: #ffffff;
-      }
+    .btn-header {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
 
-  p, td, th, li {
-    color: var(--text-secondary);
-  }
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
 
-  thead tr {
-    background-color: var(--bg-subtle) !important;
-    color: var(--text-primary) !important;
-  }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
 
-  .btn-simpa {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    padding: 0.45rem 0.9rem;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
+    .badge-crit {
+      background-color: rgba(190, 18, 60, 0.14);
+      color: #be123c;
+      border: 1px solid rgba(190, 18, 60, 0.35);
+    }
+    [data-theme="dark"] .badge-crit {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
 
-  .btn-simpa:hover {
-    background-color: rgba(255, 255, 255, 0.22);
-  }
+    .badge-warn {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    [data-theme="dark"] .badge-warn {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
 
-  @media print {
-    .no-print { display: none !important; }
-    body { background: #ffffff !important; color: #0f172a !important; }
-    section { break-inside: avoid; box-shadow: none !important; }
-  }
+    .badge-prot {
+      background-color: rgba(4, 120, 87, 0.14);
+      color: #047857;
+      border: 1px solid rgba(4, 120, 87, 0.3);
+    }
+    [data-theme="dark"] .badge-prot {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .badge-info {
+      background-color: rgba(29, 78, 216, 0.14);
+      color: #1d4ed8;
+      border: 1px solid rgba(29, 78, 216, 0.3);
+    }
+    [data-theme="dark"] .badge-info {
+      background-color: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    table.simpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.simpa-table thead tr {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    table.simpa-table th {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.simpa-table td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    table.simpa-table tbody tr:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+
+    .nav-anchor {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-anchor:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-subtle);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.4s ease;
+    }
+
+    input[type="range"] {
+      accent-color: #1d4ed8;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .simpa-card { break-inside: avoid; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-100 selection:text-sky-950">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Barra de Navegação Editorial -->
-  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
-      <div class="flex items-center gap-2 font-bold text-[#003366] tracking-tight">
-        <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
-        <span>OBSERVATÓRIO DE PERMANÊNCIA · UFES</span>
+  <!-- Cabeçalho Institucional Padrão SiMPA -->
+  <header class="simpa-header py-5 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200 mb-1">
+          <span>Modelagem Preditiva & Inferência Estatística</span>
+          <span>•</span>
+          <span>SiMPA / LECON / DEST — UFES</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">
+          Fatores Determinantes do Risco de Evasão Estudantil
+        </h1>
+        <p class="text-xs md:text-sm text-blue-200 mt-1">
+          Hierarquia de Importância (SHAP / Permutação), Razão de Chances (Odds Ratio) e Efeitos de Interação (N = 631)
+        </p>
       </div>
-      <div class="hidden md:flex items-center gap-6 text-slate-600 font-medium">
-        <a href="#amostra" class="hover:text-[#003366] transition">1. Amostra</a>
-        <a href="#dimensoes" class="hover:text-[#003366] transition">2. Dimensões de Risco</a>
-        <a href="#psicoemocional" class="hover:text-[#003366] transition">3. Vulnerabilidade Psicoemocional</a>
-        <a href="#financeiro" class="hover:text-[#003366] transition">4. Dimensão Financeira</a>
-        <a href="#correlacoes" class="hover:text-[#003366] transition">5. Fatores de Evasão</a>
-      </div>
-      <button onclick="window.print()" class="bg-[#003366] hover:bg-sky-900 text-white px-3.5 py-1.5 rounded-md font-semibold text-xs transition shadow-sm">
-        Exportar PDF / Imprimir
-      </button>
-    </div>
-  </nav>
-
-  <!-- Cabeçalho Editorial -->
-  <header class="bg-[#003366] text-white border-b-4 border-amber-500">
-
-    <!-- Botões na barra <nav> -->
-<div class="flex items-center gap-2 no-print">
-  <a href="dashboard_permanencia_ufes_azulv3.html" class="bg-[#1e3a8a] hover:bg-[#102a43] text-white px-3 py-1.5 rounded-md font-semibold text-xs transition">
-    ← Voltar ao Painel
-  </a>
-  <button type="button" id="themeToggle" class="bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white px-3 py-1.5 rounded-md font-semibold text-xs transition">
-    🌓 Tema
-  </button>
-  <button type="button" onclick="window.print()" class="bg-[#102a43] hover:bg-[#0a192f] text-white px-3 py-1.5 rounded-md font-semibold text-xs transition">
-    Imprimir / PDF
-  </button>
-</div>
-
-<!-- Script de sincronização de tema (colocar antes de </body>) -->
-<script>
-  (function () {
-    const savedTheme = localStorage.getItem("simpa_theme");
-    if (savedTheme === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
-    const themeBtn = document.getElementById("themeToggle");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        if (isDark) {
-          document.documentElement.removeAttribute("data-theme");
-          localStorage.setItem("simpa_theme", "light");
-        } else {
-          document.documentElement.setAttribute("data-theme", "dark");
-          localStorage.setItem("simpa_theme", "dark");
-        }
-      });
-    }
-  })();
-</script>
-
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
-        Análise Exploratória de Dados · Questionário Institucional (50 Itens Likert)
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
-        O que ameaça a permanência estudantil na Ufes?
-      </h1>
-      <p class="mt-4 text-sky-100/90 text-base sm:text-lg max-w-3xl leading-relaxed">
-        Diagnóstico empírico baseado em <strong>631 respostas completas</strong> (de 905 registros coletados em 2026) nos quatro campi da Universidade Federal do Espírito Santo. Os dados confirmam a centralidade da <strong>vulnerabilidade psicoemocional</strong> (fator mais prevalente) e da <strong>vulnerabilidade financeira</strong> (maior vetor direto de ideação de abandono por custo).
-      </p>
-
-      <!-- KPIs Principais -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Amostra Válida</div>
-          <div class="text-3xl font-bold mt-1 serif">631</div>
-          <div class="text-xs text-sky-100/80 mt-1">100% dos 50 itens respondidos (69,7% de 905 acessos)</div>
-        </div>
-        <div class="bg-rose-950/50 backdrop-blur-sm border border-rose-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-rose-200 font-semibold">Ansiedade & Cansaço</div>
-          <div class="text-3xl font-bold mt-1 serif text-rose-300">47,2%</div>
-          <div class="text-xs text-rose-100/80 mt-1">Concordam que a ansiedade dificulta a concentração (Q31)</div>
-        </div>
-        <div class="bg-amber-950/40 backdrop-blur-sm border border-amber-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">Risco Financeiro Direto</div>
-          <div class="text-3xl font-bold mt-1 serif text-amber-300">26,6%</div>
-          <div class="text-xs text-amber-100/80 mt-1">Relatam dificuldades financeiras que afetam a permanência (Q37)</div>
-        </div>
-        <div class="bg-emerald-950/40 backdrop-blur-sm border border-emerald-400/30 rounded-xl p-4">
-          <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Crença na Formação</div>
-          <div class="text-3xl font-bold mt-1 serif text-emerald-300">89,9%</div>
-          <div class="text-xs text-emerald-100/80 mt-1">Acreditam que o curso trará boas oportunidades (Q1)</div>
-        </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="dashboard_permanencia_ufes_azulv3.html" class="btn-header">← Voltar ao Painel</a>
+        <button type="button" id="themeToggle" class="btn-header" aria-label="Alternar tema">🌓 Tema</button>
+        <button type="button" onclick="window.print()" class="btn-header">🖨️ Imprimir / PDF</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+  <!-- Barra de Navegação Rápida -->
+  <nav class="simpa-card rounded-none border-x-0 border-t-0 py-2.5 px-6 sticky top-0 z-20 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="#kpis-fatores" class="nav-anchor">1. Síntese & Prevalência</a>
+        <a href="#hierarquia-fatores" class="nav-anchor">2. Ranking de Importância</a>
+        <a href="#graficos-fatores" class="nav-anchor">3. Peso Relativo & Odds Ratio</a>
+        <a href="#interacoes-criticas" class="nav-anchor">4. Efeitos Não Lineares & Interações</a>
+        <a href="#simulador-individual" class="nav-anchor">5. Simulador de Perfil Individual</a>
+      </div>
+      <span class="text-xs font-medium text-muted">
+        Prevenção de Data Leakage (Itens 10 e 27 isolados) • Validação Estratificada k = 10
+      </span>
+    </div>
+  </nav>
 
-    <!-- SEÇÃO 1: PERFIL DA AMOSTRA -->
-    <section id="amostra" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-100 pb-4 mb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-sky-700">01 · Composição dos Respondentes</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Quem respondeu ao levantamento (n = 631)</h2>
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+
+    <!-- 1. KPIs Principais -->
+    <section id="kpis-fatores" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #be123c;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">1º Fator Mais Determinante</div>
+          <div class="text-xl font-extrabold text-main mt-1">Motivação & Carreira</div>
+          <div class="text-xs font-semibold mt-1" style="color: #be123c;">Peso ~34% • OR = 4,2× por −1,0 pt</div>
         </div>
-        <p class="text-xs text-slate-500 mt-2 md:mt-0">Excluídos 184 registros sem respostas Likert e 90 parciais.</p>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #d97706;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">2º Fator Mais Determinante</div>
+          <div class="text-xl font-extrabold text-main mt-1">Permanência Financeira</div>
+          <div class="text-xs font-semibold mt-1" style="color: #d97706;">Peso ~29% • OR = 3,1× por −1,0 pt</div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #1d4ed8;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Gatilho Não Linear (Limiar)</div>
+          <div class="text-xl font-extrabold text-main mt-1">Escore Fin. &lt; 2,6</div>
+          <div class="text-xs text-muted mt-1">Probabilidade salta de <strong>14%</strong> para <strong>&gt; 58%</strong></div>
+        </div>
+
+        <div class="simpa-card simpa-card-accent p-4" style="border-top-color: #047857;">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Impacto da Assistência</div>
+          <div class="text-xl font-extrabold mt-1" style="color: #047857;">−21 p.p. de Risco</div>
+          <div class="text-xs text-muted mt-1">Redução entre vulneráveis (Fin. &lt; 2,8) assistidos</div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-        <!-- Gráfico de Campi -->
-        <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
-          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-3">Distribuição por Campus</h3>
-          <div class="h-56">
-            <canvas id="campusChart"></canvas>
+      <div class="simpa-card p-5">
+        <h2 class="text-base font-bold text-main mb-2">
+          Como os Fatores Foram Estimados sem Vazamento de Dados (Data Leakage)
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          A variável-alvo de risco (<strong>140 estudantes em alerta | 22,19%</strong> entre os 631 questionários completos) foi definida pela concordância (nota ≥ 4) nos itens diretos de intenção de abandono por falta de perspectiva profissional (<strong>Item 10</strong>) ou motivos financeiros (<strong>Item 27</strong>). Para evitar circularidade estatística, ambos os itens foram <strong>excluídos do cálculo das médias dimensionais</strong> antes do ajuste conjunto via <strong>Regressão Logística Regularizada (ElasticNet, AUC = 0,884)</strong>, <strong>Gradient Boosting / SHAP (AUC = 0,879)</strong> e <strong>Random Forest (AUC = 0,871)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Hierarquia Detalhada dos 6 Blocos Determinantes -->
+    <section id="hierarquia-fatores" class="simpa-card p-5 space-y-5">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Hierarquia dos Fatores Determinantes do Risco de Abandono
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Síntese consensual entre coeficientes padronizados, valores SHAP e importância por permutação
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 1. Motivação -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">1. Motivação & Projeto de Carreira</span>
+            <span class="badge-pill badge-crit">~34% • OR = 4,2×</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 85%; background-color: #be123c;"></div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            A queda de <strong>1,0 ponto</strong> na escala favorável multiplica em <strong>4,2 vezes</strong> a chance de intenção de abandono. Dúvidas sobre a escolha do curso (<strong>Item 23</strong>), insegurança quanto à empregabilidade (<strong>Itens 9 e 25</strong>) e desmotivação com a rotina universitária (<strong>Item 26</strong>) atuam como o principal gatilho cognitivo da evasão.
+          </p>
+        </div>
+
+        <!-- 2. Financeira -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">2. Financeira & Permanência Material</span>
+            <span class="badge-pill badge-warn">~29% • OR = 3,1×</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 73%; background-color: #d97706;"></div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            A redução de <strong>1,0 ponto</strong> eleva em <strong>3,1 vezes</strong> a chance de risco. Apresenta comportamento fortemente não linear: abaixo do limiar de <strong>2,6 pontos</strong> (dificuldades com alimentação, transporte e materiais), a probabilidade predita de abandono salta de <strong>14% para mais de 58%</strong>.
+          </p>
+        </div>
+
+        <!-- 3. Desempenho -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">3. Desempenho & Rotina Acadêmica</span>
+            <span class="badge-pill badge-info">~16% • OR = 1,9×</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 45%; background-color: #1d4ed8;"></div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Dificuldades de aprovação (<strong>Item 28</strong>), reprovações em disciplinas estruturantes (<strong>Item 41</strong>) e falhas na gestão do tempo/concentração (<strong>Itens 8 e 48</strong>) funcionam como catalisadores, especialmente quando combinados à baixa clareza vocacional.
+          </p>
+        </div>
+
+        <!-- 4. Saúde Emocional -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">4. Saúde Emocional & Sobrecarga</span>
+            <span class="badge-pill badge-info">~12% • Fator Mediador</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 35%; background-color: #2563eb;"></div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Embora registre a <strong>pior média geral da UFES (2,72)</strong>, o desgaste emocional (ansiedade, cansaço extremo e sobrecarga) está disseminado em toda a amostra. Nos modelos multivariados, opera sobretudo como <strong>mediador</strong> que deteriora o rendimento e reduz a resiliência financeira.
+          </p>
+        </div>
+
+        <!-- 5. Integração -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">5. Integração & Apoio Institucional</span>
+            <span class="badge-pill badge-prot">~5% • Efeito Protetor</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 20%; background-color: #047857;"></div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            O sentimento de pertencimento ao curso (<strong>Item 47</strong>) e a abertura para dialogar com docentes (<strong>Item 50</strong>) exercem papel protetor decisivo entre o <strong>1º e o 3º período</strong>, amortecendo o impacto emocional das primeiras reprovações.
+          </p>
+        </div>
+
+        <!-- 6. Socioeconômicas -->
+        <div class="simpa-subtle p-4 rounded-lg border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-main">6. Bloco Socioeconômico & Acadêmico</span>
+            <span class="badge-pill badge-warn">~4% Direto • Alta Interação</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 18%; background-color: #102a43;"></div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            <strong>Trabalho nos períodos iniciais (1º–4º)</strong> eleva o risco previsto em <strong>1,8×</strong> por conflito de horário e fadiga (<strong>Item 43</strong>). Já a <strong>Assistência Estudantil</strong> reduz em <strong>21 p.p.</strong> a probabilidade de evasão entre alunos com vulnerabilidade financeira (escore &lt; 2,8).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Gráficos Interativos -->
+    <section id="graficos-fatores" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Gráfico 1: Peso Relativo (%) -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Contribuição Relativa no Poder Preditivo do Modelo (%)
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Participação percentual média entre SHAP (Gradient Boosting) e Importância por Permutação (Random Forest)
+          </p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartPesoRelativo"></canvas>
+        </div>
+      </div>
+
+      <!-- Gráfico 2: Odds Ratio por Queda de 1 Ponto -->
+      <div class="simpa-card p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-main">
+            Razão de Chances (Odds Ratio) Associada à Queda de 1,0 Ponto na Dimensão
+          </h3>
+          <p class="text-xs text-muted mt-0.5 mb-4">
+            Multiplicador de risco de intenção de evasão na Regressão Logística Regularizada (ElasticNet)
+          </p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartOddsRatio"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tabela de Interações Críticas e Itens-Chave -->
+    <section id="interacoes-criticas" class="simpa-card p-5 space-y-4">
+      <div class="border-b pb-3" style="border-color: var(--border-color);">
+        <h2 class="text-base font-bold text-main">
+          Matriz de Interações Críticas e Itens Sentinela por Dimensão
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Combinações de risco identificadas pela Árvore de Decisão (CART) e pelos termos de interação do Gradient Boosting
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="simpa-table">
+          <thead>
+            <tr>
+              <th>Perfil / Condição Combinada</th>
+              <th>Itens Sentinela Associados</th>
+              <th>Probabilidade Estimada</th>
+              <th>Mecanismo Predominante</th>
+              <th>Ação Institucional Recomendada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-main">Motivação &lt; 2,8 + Reprovação Recorrente</td>
+              <td class="text-xs">Itens 23, 25, 26, 28 e 41</td>
+              <td class="font-mono font-bold whitespace-nowrap" style="color: #be123c;">64,5% (Crítico)</td>
+              <td class="text-xs">Perda de identidade com o curso agravada por retenção acadêmica.</td>
+              <td class="text-xs">Mentoria de carreira, orientação de matrícula pelo colegiado e reopção assistida.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">Financeira &lt; 2,6 + Sem Assistência Estudantil</td>
+              <td class="text-xs">Itens 4, 24, 37 e 43</td>
+              <td class="font-mono font-bold whitespace-nowrap" style="color: #be123c;">58,2% (Crítico)</td>
+              <td class="text-xs">Insegurança alimentar e custo de transporte inviabilizam a frequência.</td>
+              <td class="text-xs">Prioridade em editais PROAECI (auxílio alimentação, moradia e transporte).</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">Trabalha Atualmente + Período Inicial (1º ao 4º)</td>
+              <td class="text-xs">Itens 8, 38, 43 e 44</td>
+              <td class="font-mono font-bold whitespace-nowrap" style="color: #d97706;">39,4% (Elevado)</td>
+              <td class="text-xs">Risco 1,8× superior aos não trabalhadores por choque de horário e fadiga.</td>
+              <td class="text-xs">Flexibilização de grade, ofertas noturnas e bolsas de permanência remuneradas.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">Saúde Emocional &lt; 2,2 + Baixa Integração (&lt; 2,8)</td>
+              <td class="text-xs">Itens 31, 38, 44, 45 e 47</td>
+              <td class="font-mono font-bold whitespace-nowrap" style="color: #d97706;">35,8% (Alerta)</td>
+              <td class="text-xs">Isolamento social amplifica ansiedade e bloqueia busca por ajuda docente.</td>
+              <td class="text-xs">Acolhimento psicossocial, tutoria entre pares e programas de recepção de calouros.</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-main">Motivação ≥ 3,8 + Financeira ≥ 3,5</td>
+              <td class="text-xs">Itens 1, 13, 19 e 49</td>
+              <td class="font-mono font-bold whitespace-nowrap" style="color: #047857;">7,4% (Baixo Risco)</td>
+              <td class="text-xs">Projeto profissional consolidado e estabilidade material sustentam permanência.</td>
+              <td class="text-xs">Engajamento em iniciação científica, extensão e monitoria acadêmica.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Simulador Interativo de Perfil Individual (Coeficientes Reais Calibrados) -->
+    <section id="simulador-individual" class="simpa-card simpa-card-accent p-5 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b pb-3" style="border-color: var(--border-color);">
+        <div>
+          <h2 class="text-base font-bold text-main">
+            Calculadora Interativa de Probabilidade de Risco (Modelo Logístico Calibrado)
+          </h2>
+          <p class="text-xs text-muted mt-0.5">
+            Ajuste os escores das 5 dimensões (1,0 a 5,0) e o perfil socioeconômico para observar o efeito marginal de cada fator
+          </p>
+        </div>
+        <button type="button" id="btnResetCalc" class="text-xs font-semibold px-3 py-1.5 rounded-md border simpa-subtle text-main hover:opacity-80 no-print">
+          Restaurar Médias da UFES
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Sliders -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <div class="flex justify-between text-xs font-bold text-main mb-1">
+              <span>Motivação & Carreira</span>
+              <span id="lblMot" class="font-mono text-blue-700 dark:text-blue-300">3,79</span>
+            </div>
+            <input type="range" id="inMot" min="1" max="5" step="0.1" value="3.79" class="w-full" />
+            <div class="flex justify-between text-[10px] text-muted mt-0.5">
+              <span>1,0 (Crítico)</span>
+              <span>Média UFES: 3,79</span>
+              <span>5,0 (Ideal)</span>
+            </div>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <div class="flex justify-between text-xs font-bold text-main mb-1">
+              <span>Financeira & Material</span>
+              <span id="lblFin" class="font-mono text-blue-700 dark:text-blue-300">3,49</span>
+            </div>
+            <input type="range" id="inFin" min="1" max="5" step="0.1" value="3.49" class="w-full" />
+            <div class="flex justify-between text-[10px] text-muted mt-0.5">
+              <span>1,0 (Crítico)</span>
+              <span>Média UFES: 3,49</span>
+              <span>5,0 (Ideal)</span>
+            </div>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <div class="flex justify-between text-xs font-bold text-main mb-1">
+              <span>Desempenho Acadêmico</span>
+              <span id="lblAcad" class="font-mono text-blue-700 dark:text-blue-300">3,41</span>
+            </div>
+            <input type="range" id="inAcad" min="1" max="5" step="0.1" value="3.41" class="w-full" />
+            <div class="flex justify-between text-[10px] text-muted mt-0.5">
+              <span>1,0 (Crítico)</span>
+              <span>Média UFES: 3,41</span>
+              <span>5,0 (Ideal)</span>
+            </div>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <div class="flex justify-between text-xs font-bold text-main mb-1">
+              <span>Saúde Emocional</span>
+              <span id="lblEmo" class="font-mono text-blue-700 dark:text-blue-300">2,72</span>
+            </div>
+            <input type="range" id="inEmo" min="1" max="5" step="0.1" value="2.72" class="w-full" />
+            <div class="flex justify-between text-[10px] text-muted mt-0.5">
+              <span>1,0 (Crítico)</span>
+              <span>Média UFES: 2,72</span>
+              <span>5,0 (Ideal)</span>
+            </div>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border">
+            <div class="flex justify-between text-xs font-bold text-main mb-1">
+              <span>Integração Institucional</span>
+              <span id="lblInt" class="font-mono text-blue-700 dark:text-blue-300">3,62</span>
+            </div>
+            <input type="range" id="inInt" min="1" max="5" step="0.1" value="3.62" class="w-full" />
+            <div class="flex justify-between text-[10px] text-muted mt-0.5">
+              <span>1,0 (Crítico)</span>
+              <span>Média UFES: 3,62</span>
+              <span>5,0 (Ideal)</span>
+            </div>
+          </div>
+
+          <div class="simpa-subtle p-3.5 rounded-lg border flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between text-xs">
+              <label for="inPeriodo" class="font-bold text-main">Período Atual:</label>
+              <select id="inPeriodo" class="px-2 py-1 rounded border simpa-card text-main font-semibold">
+                <option value="1">1º Período</option>
+                <option value="2">2º Período</option>
+                <option value="3">3º Período</option>
+                <option value="4" selected>4º Período</option>
+                <option value="6">6º Período</option>
+                <option value="8">8º+ Período</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <label class="inline-flex items-center gap-1.5 font-semibold text-main cursor-pointer">
+                <input type="checkbox" id="inTrabalha" />
+                <span>Trabalha atualmente</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 font-semibold text-main cursor-pointer">
+                <input type="checkbox" id="inAssistencia" />
+                <span>Recebe auxílio</span>
+              </label>
+            </div>
           </div>
         </div>
 
-        <!-- Indicadores Sociodemográficos em Barras SVG -->
-        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <!-- Sexo Biológico -->
-          <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/60">
-            <div class="text-xs font-bold uppercase text-slate-500 mb-2">Sexo Biológico</div>
-            <div class="flex justify-between text-sm font-semibold mb-1">
-              <span>Feminino: 416 (65,9%)</span>
-              <span>Masculino: 215 (34,1%)</span>
-            </div>
-            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden flex">
-              <div class="bg-[#003366] h-full" style="width: 65.9%"></div>
-              <div class="bg-sky-400 h-full" style="width: 34.1%"></div>
-            </div>
+        <!-- Resultado da Predição -->
+        <div class="lg:col-span-5 simpa-subtle p-6 rounded-xl border text-center space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">
+            Probabilidade Estimada de Risco de Evasão
           </div>
-
-          <!-- Trabalho Atual -->
-          <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/60">
-            <div class="text-xs font-bold uppercase text-slate-500 mb-2">Trabalha Atualmente? (n = 624 válidos)</div>
-            <div class="flex justify-between text-sm font-semibold mb-1">
-              <span>Não: 362 (57,4%)</span>
-              <span class="text-amber-700">Sim: 262 (41,5%)</span>
-            </div>
-            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden flex">
-              <div class="bg-slate-600 h-full" style="width: 58.0%"></div>
-              <div class="bg-amber-500 h-full" style="width: 42.0%"></div>
-            </div>
-            <p class="text-[11px] text-slate-500 mt-1.5">7 respondentes (1,1%) não informaram situação laboral.</p>
+          <div id="calcProbValue" class="text-4xl font-extrabold text-main">
+            13,1%
           </div>
-
-          <!-- Assistência Estudantil -->
-          <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/60">
-            <div class="text-xs font-bold uppercase text-slate-500 mb-2">Recebe Assistência Estudantil?</div>
-            <div class="flex justify-between text-sm font-semibold mb-1">
-              <span>Não: 441 (69,9%)</span>
-              <span class="text-emerald-700">Sim: 190 (30,1%)</span>
-            </div>
-            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden flex">
-              <div class="bg-slate-400 h-full" style="width: 69.9%"></div>
-              <div class="bg-emerald-600 h-full" style="width: 30.1%"></div>
-            </div>
-          </div>
-
-          <!-- Perfil Étnico-Racial -->
-          <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/60">
-            <div class="text-xs font-bold uppercase text-slate-500 mb-2">Autodeclaração Étnico-Racial</div>
-            <ul class="text-xs space-y-1.5 text-slate-700">
-              <li class="flex justify-between"><span>Branca</span><strong>270 (42,8%)</strong></li>
-              <li class="flex justify-between"><span>Parda</span><strong>213 (33,8%)</strong></li>
-              <li class="flex justify-between"><span>Negra / Preta</span><strong>138 (21,9%)</strong></li>
-              <li class="flex justify-between text-slate-500"><span>Prefiro não informar (7) / Indígena (3)</span><span>10 (1,6%)</span></li>
-            </ul>
-          </div>
-
-          <!-- Período e Ingresso -->
-          <div class="sm:col-span-2 p-4 rounded-xl border border-sky-100 bg-sky-50/60 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span class="text-xs font-bold uppercase text-sky-900">Concentração em Calouros e Ingressantes Recentes</span>
-              <p class="text-xs text-slate-600 mt-0.5">
-                <strong>44,1%</strong> ingressaram em 2026 (278 alunos) e <strong>30,6%</strong> cursam o 1º período (193 alunos), seguidos pelo 2º período (111; 17,6%).
-              </p>
-            </div>
-            <span class="px-3 py-1 bg-white border border-sky-200 rounded-lg text-xs font-bold text-[#003366]">
-              48,2% no 1º Ano (1º e 2º períodos)
+          <div>
+            <span id="calcRiskBadge" class="badge-pill badge-prot">
+              Faixa Controlada (&lt; 35% limiar de alerta)
             </span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 2: PANORAMA DAS 8 DIMENSÕES LATENTES -->
-    <section id="dimensoes" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">02 · Síntese Multidimensional (Escala 1 a 5 de Vulnerabilidade)</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Verificação das Hipóteses: Vulnerabilidade Psicoemocional e Finanças no Topo</h2>
-        <p class="text-sm text-slate-600 mt-2 max-w-3xl">
-          Agrupando os 50 itens em 8 dimensões analíticas (com inversão dos itens protetivos para que <strong>5 = maior vulnerabilidade</strong>), a <strong>Vulnerabilidade Psicoemocional</strong> apresenta a maior média de severidade da amostra (3,28), enquanto a <strong>Vulnerabilidade Financeira</strong> exibe o maior impacto direto sobre o pensamento de abandonar o curso por custo (<em>r</em> = 0,612).
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 h-80">
-          <canvas id="dimensionsChart"></canvas>
-        </div>
-        <div class="lg:col-span-5 space-y-3">
-          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-rose-800">1º Lugar em Prevalência</span>
-              <span class="text-sm font-bold text-rose-900 bg-rose-200/70 px-2 py-0.5 rounded">Média 3,28 / 5,0</span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-1">Sobrecarga Emocional</h4>
-            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
-              <strong>47,2%</strong> dos discentes atingem escore médio ≥ 3,5 nessa dimensão. Ansiedade (Q31), cansaço extremo (Q38) e sobrecarga (Q44) afetam quase metade do corpo discente, independentemente do curso.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-amber-800">Maior Correlação com Evasão Financeira</span>
-              <span class="text-sm font-bold text-amber-900 bg-amber-200/70 px-2 py-0.5 rounded">r = 0,612</span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-1">Vulnerabilidade Financeira</h4>
-            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
-              Embora a média geral seja 2,56 (com alta dispersão: DP = 1,13), <strong>23,5%</strong> estão em faixa crítica (≥ 3,5), com dificuldades em transporte (31,4%), alimentação (26,1%) e materiais (21,6%).
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-slate-600">2º Maior Escore Médio</span>
-              <span class="text-sm font-bold text-slate-800 bg-slate-200 px-2 py-0.5 rounded">Média 3,11 / 5,0</span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-1">Déficit de Autorregulação e Tempo</h4>
-            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
-              <strong>33,1%</strong> apresentam escore ≥ 3,5, puxados pela dificuldade em administrar o tempo de estudo (45,2% de concordância na Q8) e manter atenção (36,8% na Q48).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3 & 4: DETALHAMENTO Vulnerabilidade Psicoemocional vs FINANCEIRO -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-      <!-- BLOCO 3: Vulnerabilidade Psicoemocional -->
-      <section id="psicoemocional" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-rose-700">03 · Dimensão Psicoemocional</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1">Vulnerabilidade Psicoemocional</h2>
-          <p class="text-xs text-slate-600 mt-1 mb-5">Percentual de concordância (notas 4 e 5) vs. discordância (notas 1 e 2) nos itens críticos.</p>
-
-          <div class="space-y-4">
-            <!-- Q31 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q31. Ansiedade dificulta concentração nos estudos</span>
-                <span class="text-rose-700 font-bold">47,2% concordam (M = 3,39)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-rose-600 h-full" style="width: 47.2%" title="Concordam: 47.2%"></div>
-                <div class="bg-slate-300 h-full" style="width: 25.2%" title="Neutro: 25.2%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 27.6%" title="Discordam: 27.6%"></div>
-              </div>
-            </div>
-
-            <!-- Q38 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q38. Cansaço extremo prejudica desempenho acadêmico</span>
-                <span class="text-rose-700 font-bold">46,4% concordam (M = 3,33)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-rose-600 h-full" style="width: 46.4%"></div>
-                <div class="bg-slate-300 h-full" style="width: 25.1%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 28.5%"></div>
-              </div>
-            </div>
-
-            <!-- Q45 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q45. Problemas emocionais afetam desempenho no curso</span>
-                <span class="text-rose-700 font-bold">42,9% concordam (M = 3,17)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-rose-600 h-full" style="width: 42.9%"></div>
-                <div class="bg-slate-300 h-full" style="width: 21.8%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 35.3%"></div>
-              </div>
-            </div>
-
-            <!-- Q44 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q44. Sobrecarga com as demandas acadêmicas</span>
-                <span class="text-rose-700 font-bold">41,4% concordam (M = 3,24)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-rose-600 h-full" style="width: 41.4%"></div>
-                <div class="bg-slate-300 h-full" style="width: 29.1%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 29.5%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-4 text-[11px] text-slate-500 mt-4 pt-3 border-t border-slate-100">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span> Concordam (4–5)</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span> Neutro (3)</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/70"></span> Discordam (1–2)</span>
-          </div>
-        </div>
-
-        <div class="mt-6 bg-rose-50/70 border border-rose-100 rounded-xl p-4 text-xs text-slate-700 leading-relaxed">
-          <strong>Efeito Transversal:</strong> A dimensão de Vulnerabilidade Psicoemocional correlaciona-se significativamente tanto com o abandono por motivos financeiros (<em>r</em> = 0,388) quanto com o abandono por falta de perspectiva profissional (<em>r</em> = 0,328), atuando como amplificador de risco.
-        </div>
-      </section>
-
-      <!-- BLOCO 4: DIMENSÃO FINANCEIRA -->
-      <section id="financeiro" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-700">04 · Condições Materiais e Trabalho</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1">Vulnerabilidade Financeira</h2>
-          <p class="text-xs text-slate-600 mt-1 mb-5">Indicadores de restrição econômica e impacto direto na permanência.</p>
-
-          <div class="space-y-4">
-            <!-- Q11 Invertido -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q11. Situação financeira NÃO é estável para manter estudos</span>
-                <span class="text-amber-700 font-bold">36,3% sem estabilidade (M = 3,02)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-amber-600 h-full" style="width: 36.3%"></div>
-                <div class="bg-slate-300 h-full" style="width: 27.2%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 36.5%"></div>
-              </div>
-            </div>
-
-            <!-- Q20 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q20. Dificuldade para pagar transporte até a universidade</span>
-                <span class="text-amber-700 font-bold">31,4% concordam (M = 2,61)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-amber-600 h-full" style="width: 31.4%"></div>
-                <div class="bg-slate-300 h-full" style="width: 16.6%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 52.0%"></div>
-              </div>
-            </div>
-
-            <!-- Q37 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q37. Dificuldades financeiras afetam permanência no curso</span>
-                <span class="text-amber-700 font-bold">26,6% concordam (M = 2,54)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-amber-600 h-full" style="width: 26.6%"></div>
-                <div class="bg-slate-300 h-full" style="width: 21.4%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 52.0%"></div>
-              </div>
-            </div>
-
-            <!-- Q4 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q4. Dificuldade financeira para se alimentar adequadamente</span>
-                <span class="text-amber-700 font-bold">26,1% concordam (M = 2,38)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-amber-600 h-full" style="width: 26.1%"></div>
-                <div class="bg-slate-300 h-full" style="width: 16.8%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 57.1%"></div>
-              </div>
-            </div>
-
-            <!-- Q24 -->
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-800">Q24. Deixa de se dedicar aos estudos por precisar trabalhar</span>
-                <span class="text-amber-700 font-bold">26,0% concordam (M = 2,44)</span>
-              </div>
-              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div class="bg-amber-600 h-full" style="width: 26.0%"></div>
-                <div class="bg-slate-300 h-full" style="width: 19.5%"></div>
-                <div class="bg-emerald-500/70 h-full" style="width: 54.5%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 bg-amber-50/70 border border-amber-100 rounded-xl p-4 text-xs text-slate-700 leading-relaxed">
-          <strong>Gatilho de Evasão (Q27):</strong> <strong>16,6%</strong> dos estudantes (105 alunos) já pensaram ativamente em abandonar o curso por motivos financeiros — taxa 61% superior à ideação de abandono por falta de perspectiva profissional (<strong>10,3%</strong> na Q10).
-        </div>
-      </section>
-    </div>
-
-    <!-- SEÇÃO 5: MATRIZ DE CORRELAÇÃO COM IDEAÇÃO DE EVASÃO -->
-    <section id="correlacoes" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="border-b border-slate-100 pb-4 mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#003366]">05 · Análise de Correlação (Pearson r)</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Dois Caminhos Distintos para o Abandono na Ufes</h2>
-        <p class="text-sm text-slate-600 mt-2 max-w-4xl">
-          O cruzamento estatístico revela que o pensamento de evasão não é monolítico: ele se divide em <strong>Evasão por Restrição Material (Q27)</strong> e <strong>Evasão por Desencanto Vocacional/Carreira (Q10)</strong>, ambos atravessados pela vulnerabilidade psicoemocional e pela desmotivação acadêmica.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 h-80">
-          <canvas id="correlationChart"></canvas>
-        </div>
-
-        <div class="lg:col-span-5 space-y-4">
-          <div class="border-l-4 border-amber-500 pl-4 py-1">
-            <h3 class="text-base font-bold text-slate-900">Vetor 1: Abandono por Motivos Financeiros (Q27)</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-              Fortemente impulsionado pela <strong>Vulnerabilidade Financeira (<em>r</em> = 0,612)</strong>, seguida por <strong>Vulnerabilidade Psicoemocional/Sobrecarga (<em>r</em> = 0,388)</strong>, <strong>Desmotivação (<em>r</em> = 0,352)</strong>, <strong>Dificuldade Acadêmica (<em>r</em> = 0,351)</strong> e <strong>Conflito Trabalho-Estudo (<em>r</em> = 0,350)</strong>.
-            </p>
-          </div>
-
-          <div class="border-l-4 border-[#003366] pl-4 py-1">
-            <h3 class="text-base font-bold text-slate-900">Vetor 2: Abandono por Falta de Perspectiva (Q10)</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-              Guiado pela <strong>Insegurança de Carreira e Dúvida sobre o Curso (<em>r</em> = 0,603)</strong> — especialmente a dúvida se escolheu o curso certo (Q23, <em>r</em> = 0,495) e a dificuldade de relacionar o curso à carreira (Q32, <em>r</em> = 0,467).
-            </p>
-          </div>
-
-          <div class="bg-slate-900 text-white rounded-xl p-4 text-xs leading-relaxed">
-            <div class="font-bold text-sky-300 uppercase tracking-wider mb-1">Síntese para Gestão Institucional</div>
-            Enquanto políticas de <strong>assistência estudantil (alimentação e transporte)</strong> atacam diretamente o vetor financeiro (Q27), ações de <strong>acolhimento psicológico e orientação vocacional no 1º ano</strong> são indispensáveis para mitigar o desgaste emocional (47,2%) e a dúvida de carreira.
-          </div>
+          <p id="calcNarrative" class="text-xs text-muted leading-relaxed pt-1">
+            Perfil alinhado às médias institucionais da UFES. Experimente reduzir <strong>Motivação</strong> ou <strong>Financeira</strong> abaixo de 2,6 para visualizar o salto não linear do risco.
+          </p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-    Base de dados: <code>dataset_final20261103.csv</code> · Total de registros: 905 | Casos completos analisados: 631 (50 itens Likert) · Ufes.
+  <!-- Rodapé Institucional -->
+  <footer class="simpa-card rounded-none border-x-0 border-b-0 py-4 px-6 text-center text-xs text-muted">
+    LECON — Laboratório de Estatística e Computação Natural • Departamento de Estatística (DEST / CCE / UFES) • Observatório SiMPA
   </footer>
 
   <script>
-    // 1. Gráfico de Campi
-    new Chart(document.getElementById('campusChart'), {
-      type: 'doughnut',
-      data: {
-        labels: ['Goiabeiras (445)', 'Maruípe (70)', 'Alegre (69)', 'São Mateus (47)'],
-        datasets: [{
-          data: [445, 70, 69, 47],
-          backgroundColor: ['#003366', '#0284c7', '#059669', '#d97706'],
-          borderWidth: 2,
-          borderColor: '#ffffff'
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: 'bottom',
-            labels: { boxWidth: 12, font: { size: 11, family: 'Plus Jakarta Sans' } }
-          }
-        },
-        cutout: '62%'
-      }
-    });
+    let chartPeso = null;
+    let chartOR = null;
 
-    // 2. Gráfico das 8 Dimensões (Média e % Crítico >= 3.5)
-    new Chart(document.getElementById('dimensionsChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Sobrecarga Emocional',
-          'Déficit de Autorregulação',
-          'Desmotivação Acadêmica',
-          'Vulnerabilidade Financeira',
-          'Insegurança Carreira/Curso',
-          'Conflito Trabalho-Estudo',
-          'Fragilidade Vínculo/Apoio',
-          'Dificuldade Acadêmica'
-        ],
-        datasets: [
-          {
-            label: 'Média de Vulnerabilidade (1 a 5)',
-            data: [3.28, 3.11, 2.85, 2.56, 2.40, 2.39, 2.38, 2.24],
-            backgroundColor: [
-              '#be123c', '#0284c7', '#475569', '#d97706',
-              '#64748b', '#94a3b8', '#94a3b8', '#cbd5e1'
-            ],
-            borderRadius: 6
-          }
-        ]
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 1,
-            max: 5,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Escore Médio (1 = Baixo Risco | 5 = Alto Risco)', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } }
-          }
+    function getChartColors() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        text: isDark ? "#e2e8f0" : "#1e293b",
+        muted: isDark ? "#94a3b8" : "#475569",
+        grid: isDark ? "rgba(148, 163, 184, 0.15)" : "rgba(15, 23, 42, 0.08)",
+        rose: "#be123c",
+        amber: "#d97706",
+        bluePrimary: "#1d4ed8",
+        blueSecondary: "#2563eb",
+        emerald: "#047857",
+        navy: "#102a43"
+      };
+    }
+
+    function renderCharts() {
+      const c = getChartColors();
+      if (chartPeso) chartPeso.destroy();
+      if (chartOR) chartOR.destroy();
+
+      const ctxPeso = document.getElementById("chartPesoRelativo").getContext("2d");
+      chartPeso = new Chart(ctxPeso, {
+        type: "bar",
+        data: {
+          labels: [
+            "Motivação & Projeto de Carreira",
+            "Financeira & Permanência Material",
+            "Desempenho & Rotina Acadêmica",
+            "Saúde Emocional & Sobrecarga",
+            "Integração & Apoio Institucional",
+            "Socioeconômicas & Período"
+          ],
+          datasets: [{
+            label: "Peso Relativo (%)",
+            data: [34, 29, 16, 12, 5, 4],
+            backgroundColor: [c.rose, c.amber, c.bluePrimary, c.blueSecondary, c.emerald, c.navy],
+            borderRadius: 6,
+            barThickness: 22
+          }]
         },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              afterLabel: function(ctx) {
-                const pcts = ['47,2%', '33,1%', '35,7%', '23,5%', '11,1%', '28,2%', '10,9%', '9,4%'];
-                return 'Alunos em faixa crítica (≥ 3,5): ' + pcts[ctx.dataIndex];
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `Contribuição relativa: ~${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 40,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, callback: v => `${v}%`, font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 11, weight: "600" } }
+            }
+          }
+        }
+      });
+
+      const ctxOR = document.getElementById("chartOddsRatio").getContext("2d");
+      chartOR = new Chart(ctxOR, {
+        type: "bar",
+        data: {
+          labels: [
+            "Motivação (−1,0 pt)",
+            "Financeira (−1,0 pt)",
+            "Desempenho (−1,0 pt)",
+            "Trabalha (1º–4º Período)",
+            "Integração (−1,0 pt)",
+            "Saúde Emocional (−1,0 pt)"
+          ],
+          datasets: [{
+            label: "Odds Ratio (Multiplicador de Risco)",
+            data: [4.2, 3.1, 1.9, 1.8, 1.56, 1.25],
+            backgroundColor: [c.rose, c.amber, c.bluePrimary, c.blueSecondary, c.emerald, "#3b82f6"],
+            borderRadius: 6,
+            barThickness: 24
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `Odds Ratio: ${ctx.raw.toFixed(2).replace('.', ',')}×`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: c.text, font: { size: 10, weight: "600" } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 4.8,
+              grid: { color: c.grid },
+              ticks: { color: c.muted, callback: v => `${v}×`, font: { size: 11 } },
+              title: {
+                display: true,
+                text: "Razão de Chances (OR)",
+                color: c.muted,
+                font: { size: 11, weight: "600" }
               }
             }
           }
         }
-      }
-    });
+      });
+    }
 
-    // 3. Gráfico Comparativo de Correlações com Ideação de Evasão
-    new Chart(document.getElementById('correlationChart'), {
-      type: 'bar',
-      data: {
-        labels: [
-          'Vulnerabilidade Financeira',
-          'Insegurança Carreira/Curso',
-          'Desmotivação Acadêmica',
-          'Sobrecarga Emocional',
-          'Dificuldade Acadêmica',
-          'Fragilidade Vínculo/Apoio',
-          'Conflito Trabalho-Estudo',
-          'Déficit de Autorregulação'
-        ],
-        datasets: [
-          {
-            label: 'Evasão por Motivos Financeiros (Q27)',
-            data: [0.612, 0.334, 0.352, 0.388, 0.351, 0.290, 0.350, 0.283],
-            backgroundColor: '#d97706',
-            borderRadius: 4
-          },
-          {
-            label: 'Evasão por Falta de Perspectiva (Q10)',
-            data: [0.192, 0.603, 0.444, 0.328, 0.386, 0.396, 0.184, 0.295],
-            backgroundColor: '#003366',
-            borderRadius: 4
-          }
-        ]
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 0,
-            max: 0.7,
-            grid: { color: '#f1f5f9' },
-            title: { display: true, text: 'Correlação de Pearson (r)', font: { size: 11 } }
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: {
-            position: 'top',
-            labels: { boxWidth: 12, font: { size: 11 } }
-          }
-        }
+    // Calculadora Individual com Coeficientes Reais da Regressão Logística UFES
+    function updateCalculator() {
+      const mot = parseFloat(document.getElementById("inMot").value);
+      const fin = parseFloat(document.getElementById("inFin").value);
+      const acad = parseFloat(document.getElementById("inAcad").value);
+      const emo = parseFloat(document.getElementById("inEmo").value);
+      const integ = parseFloat(document.getElementById("inInt").value);
+      const periodo = parseInt(document.getElementById("inPeriodo").value, 10);
+      const trabalha = document.getElementById("inTrabalha").checked ? 1 : 0;
+      const assistencia = document.getElementById("inAssistencia").checked ? 1 : 0;
+
+      document.getElementById("lblMot").textContent = mot.toFixed(2).replace(".", ",");
+      document.getElementById("lblFin").textContent = fin.toFixed(2).replace(".", ",");
+      document.getElementById("lblAcad").textContent = acad.toFixed(2).replace(".", ",");
+      document.getElementById("lblEmo").textContent = emo.toFixed(2).replace(".", ",");
+      document.getElementById("lblInt").textContent = integ.toFixed(2).replace(".", ",");
+
+      // Coeficientes calibrados na base dataset_final20261103.csv (N = 631 completos)
+      const logit =
+        10.18113 +
+        (-1.56226 * mot) +
+        (-1.05824 * fin) +
+        (0.01087 * acad) +
+        (-0.22152 * emo) +
+        (-0.44501 * integ) +
+        (-0.80033 * trabalha) +
+        (0.40182 * assistencia) +
+        (-0.05862 * periodo);
+
+      const prob = 1 / (1 + Math.exp(-logit));
+      const pct = prob * 100;
+
+      const probEl = document.getElementById("calcProbValue");
+      const badgeEl = document.getElementById("calcRiskBadge");
+      const narrEl = document.getElementById("calcNarrative");
+
+      probEl.textContent = `${pct.toFixed(1).replace(".", ",")}%`;
+
+      if (prob >= 0.55) {
+        probEl.style.color = "#be123c";
+        badgeEl.className = "badge-pill badge-crit";
+        badgeEl.textContent = "Risco Crítico (≥ 55% • Intervenção Prioritária)";
+        narrEl.textContent = "Combinação crítica de vulnerabilidade motivacional e/ou financeira. Recomenda-se contato ativo da coordenação e encaminhamento imediato à PROAECI.";
+      } else if (prob >= 0.35) {
+        probEl.style.color = "#d97706";
+        badgeEl.className = "badge-pill badge-warn";
+        badgeEl.textContent = "Zona de Alerta (≥ 35% limiar de triagem)";
+        narrEl.textContent = "Perfil acima do ponto de corte operacional (35%). Acompanhamento preventivo pelo colegiado e tutoria acadêmica são recomendados.";
+      } else {
+        probEl.style.color = "#047857";
+        badgeEl.className = "badge-pill badge-prot";
+        badgeEl.textContent = "Faixa Controlada (< 35% limiar de alerta)";
+        narrEl.textContent = "Perfil dentro da zona de estabilidade acadêmica. Manter ações regulares de integração e estímulo a projetos de ensino, pesquisa e extensão.";
       }
-    });
+    }
+
+    (function init() {
+      const saved = localStorage.getItem("simpa_theme") || localStorage.getItem("ufes_blue_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+
+      renderCharts();
+      updateCalculator();
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        localStorage.setItem("simpa_theme", next);
+        localStorage.setItem("ufes_blue_theme", next);
+        renderCharts();
+      });
+
+      ["inMot", "inFin", "inAcad", "inEmo", "inInt", "inPeriodo", "inTrabalha", "inAssistencia"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateCalculator);
+        document.getElementById(id).addEventListener("change", updateCalculator);
+      });
+
+      document.getElementById("btnResetCalc").addEventListener("click", () => {
+        document.getElementById("inMot").value = 3.79;
+        document.getElementById("inFin").value = 3.49;
+        document.getElementById("inAcad").value = 3.41;
+        document.getElementById("inEmo").value = 2.72;
+        document.getElementById("inInt").value = 3.62;
+        document.getElementById("inPeriodo").value = 4;
+        document.getElementById("inTrabalha").checked = false;
+        document.getElementById("inAssistencia").checked = false;
+        updateCalculator();
+      });
+    })();
   </script>
 </body>
 </html>
